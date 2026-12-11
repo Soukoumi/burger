@@ -105,6 +105,7 @@ input[type=range]{accent-color:var(--ac);width:100%}
 #boot.out{opacity:0;pointer-events:none}#boot svg{filter:drop-shadow(0 8px 22px #ffffff22)}
 #boot .bite{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .16s cubic-bezier(.3,1.6,.6,1)}#boot .bite.on{transform:scale(1)}
 #boot .bt{color:#9b9baa;font-weight:700;letter-spacing:.5px}
+a.btn:not(.pr){color:var(--tx)}.inst{margin-top:28px}.inst .btn{flex:1 1 180px}.logo-sm{width:40px;height:40px;border-radius:12px;background:#000 url(icon-192.png) center/cover;flex:none}
 #call{position:fixed;inset:0;z-index:80;background:#09090b;display:flex;flex-direction:column;color:#fff;overflow:hidden}
 #call .bgx{position:absolute;inset:-40px;background:center/cover;filter:blur(40px) brightness(.35);transform:scale(1.1)}
 #call .stage{position:relative;flex:1;display:grid;place-items:center;min-height:0}
@@ -400,6 +401,15 @@ function route(){PAGE.forEach(f=>{try{f()}catch{}});PAGE=[];document.body.classL
 addEventListener("hashchange",route);
 
 // ---------- écrans de départ
+// ---------- « Installer l'appli » sur l'écran de connexion (visiteurs venus d'une recherche ou d'un lien)
+let PWA=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();PWA=e;const b=$("#ipwa");if(b)b.hidden=false});
+function installBox(){const ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),win=/Windows/i.test(ua);
+  const pc=`<a class="btn ${win?"pr":""}" href="download/Burger.exe" download>${I("down","s")} Appli PC (Windows)</a>`,an=`<a class="btn ${and?"pr":""}" href="download/Burger.apk" download>${I("down","s")} Appli Android</a>`;
+  return`<div class="panel inst"><div class="row" style="flex-wrap:nowrap;margin-bottom:10px"><span class="logo-sm"></span><div><b>Installe l'appli Burger</b><div class="xs mu">Notifications, appels et messages même appli fermée.</div></div></div>
+   <div class="row">${and?an+pc:pc+an}<button class="btn" id="ipwa" hidden>${I("plus","s")} Installer sur cet appareil</button></div>
+   ${ios?`<div class="xs mu" style="margin-top:10px">Sur iPhone : touche <b>Partager</b> puis <b>Sur l'écran d'accueil</b>.</div>`:""}
+   ${win?`<div class="xs mu" style="margin-top:10px">Si Windows affiche « Windows a protégé votre ordinateur » : <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>.</div>`:and?`<div class="xs mu" style="margin-top:10px">Android te demandera d'autoriser l'installation depuis ton navigateur : accepte, puis <b>Installer</b>.</div>`:""}</div>`}
+document.addEventListener("click",e=>{if(e.target.closest("#ipwa")&&PWA){PWA.prompt();PWA.userChoice.finally(()=>{PWA=null;$("#ipwa")?.setAttribute("hidden","")})}});
 function pSetup(){app.innerHTML=`<div class="login"><div class="logo-big"></div><h1 style="text-align:center">Burger</h1><div class="notice">Burger est presque prêt : il manque encore la configuration Firebase (comptes et messages). Reviens très bientôt !</div></div>`}
 function pLogin(){const inApp=!!APPMODE;
   app.innerHTML=`<div class="login"><div class="logo-big"></div><h1 style="text-align:center;margin-bottom:4px">Burger</h1><p class="mu" style="text-align:center;margin-top:0">Messagerie et bien plus</p>
@@ -407,7 +417,7 @@ function pLogin(){const inApp=!!APPMODE;
    <form id="lf" style="display:grid;gap:10px"><input class="in" type="email" id="le" placeholder="Adresse e-mail" autocomplete="email" required><input class="in" type="password" id="lp" placeholder="Mot de passe" autocomplete="current-password" minlength="6" required>
     <div class="row"><button class="btn pr grow">Se connecter</button><button class="btn grow" type="button" id="lc">Créer un compte</button></div></form>
    <button class="btn sm" id="lfp" style="margin-top:10px;background:none;border:0;color:var(--ac)">Mot de passe oublié ?</button>
-   ${inApp?`<p class="xs mu">Dans l'appli, connecte-toi avec ton e-mail. Compte créé avec Google ? Va sur le site, page Profil, et choisis un mot de passe.</p>`:""}</div>`;
+   ${inApp?`<p class="xs mu">Dans l'appli, connecte-toi avec ton e-mail. Compte créé avec Google ? Va sur le site, page Profil, et choisis un mot de passe.</p>`:installBox()}</div>`;
   const{U,auth}=FB,go=async f=>{app.querySelectorAll("button").forEach(b=>b.disabled=true);try{await f()}catch(e){toast(esc(fbErr(e)));app.querySelectorAll("button").forEach(b=>b.disabled=false)}};
   const lg=$("#lg");if(lg)lg.onclick=()=>go(()=>U.signInWithPopup(auth,new U.GoogleAuthProvider()));
   $("#lf").onsubmit=e=>{e.preventDefault();go(()=>U.signInWithEmailAndPassword(auth,$("#le").value.trim(),$("#lp").value))};
