@@ -55,7 +55,9 @@ namespace Burger
         }
         bool inited, full;
         // F11 : plein écran sans bordure (par-dessus la barre des tâches), F11 ou Échap pour sortir
-        public void SetFull(bool on)
+        public void SetFull(bool on) { SetFull(on, true); }
+        // save = false : plein écran d'une vidéo, qui ne change pas le réglage gardé pour les prochains lancements
+        public void SetFull(bool on, bool save)
         {
             if (on == full) return;
             full = on;
@@ -64,7 +66,7 @@ namespace Burger
             FormBorderStyle = on ? FormBorderStyle.None : FormBorderStyle.Sizable;
             WindowState = FormWindowState.Maximized;
             ResumeLayout();
-            ctx.SetFlag("full", on);
+            if (save) ctx.SetFlag("full", on);
         }
         public bool Background; // fenêtre chargée en cachette pour recevoir les messages
         public void ShowForReal()
@@ -105,6 +107,13 @@ namespace Burger
                 if (!e.Uri.StartsWith("https://" + Host + "/")) { e.Cancel = true; OpenExternal(e.Uri); }
             };
             cw.WebMessageReceived += OnMessage;
+            // bouton plein écran d'une vidéo : tout l'écran, pas seulement la fenêtre
+            bool wasFull = false;
+            cw.ContainsFullScreenElementChanged += delegate
+            {
+                if (cw.ContainsFullScreenElement) { wasFull = full; SetFull(true, false); }
+                else SetFull(wasFull, false);
+            };
             cw.DocumentTitleChanged += delegate { Text = "Burger"; };
             // micro et caméra : autorisés pour les appels (seulement l'interface de Burger) ; le reste est refusé
             cw.PermissionRequested += delegate(object s, CoreWebView2PermissionRequestedEventArgs e)

@@ -401,6 +401,10 @@ function route(){PAGE.forEach(f=>{try{f()}catch{}});PAGE=[];document.body.classL
 addEventListener("hashchange",route);
 
 // ---------- écrans de départ
+// ---------- appli PC : F11 = plein écran, Échap pour sortir
+if(window.burgerDesktop?.fullscreen)addEventListener("keydown",e=>{if(e.key==="F11"){e.preventDefault();burgerDesktop.fullscreen().catch(()=>{})}
+  else if(e.key==="Escape"&&!document.fullscreenElement&&!$(".modal,.sheet,.sv,#call")&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))burgerDesktop.fullscreen(false).catch(()=>{})});
+
 // ---------- « Installer l'appli » sur l'écran de connexion (visiteurs venus d'une recherche ou d'un lien)
 let PWA=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();PWA=e;const b=$("#ipwa");if(b)b.hidden=false});
 function installBox(){const ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),win=/Windows/i.test(ua);
