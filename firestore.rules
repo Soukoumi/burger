@@ -7,7 +7,6 @@ service cloud.firestore {
     function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(me())); }
     function only(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
 
-    // profils publics et pseudos uniques
     match /users/{u} {
       allow read: if signed();
       allow create: if ok() && me() == u;
@@ -19,14 +18,11 @@ service cloud.firestore {
       allow create: if ok() && request.resource.data.uid == me();
       allow delete: if signed() && resource.data.uid == me();
     }
-    // données privées : favoris, personnes bloquées, sons perso
     match /priv/{u} { allow read, write: if signed() && me() == u; }
     match /admins/{u} { allow read: if signed() && me() == u; }
     match /bans/{u} { allow read: if signed() && (me() == u || admin()); allow write: if admin(); }
 
-    // amitiés : demande (wait) puis acceptée (ok)
     match /friends/{f} {
-      // les amitiés acceptées sont visibles (listes d'amis et amis en commun) ; les demandes restent privées
       allow read: if signed() && (me() in resource.data.m || resource.data.st == 'ok');
       allow create: if ok() && request.resource.data.from == me() && request.resource.data.st == 'wait'
         && request.resource.data.m.size() == 2 && me() in request.resource.data.m
@@ -37,7 +33,6 @@ service cloud.firestore {
       allow delete: if signed() && me() in resource.data.m;
     }
 
-    // discussions privées (seulement entre amis) et groupes
     match /chats/{c} {
       function fr(fp) { return get(/databases/$(database)/documents/friends/$(fp)).data; }
       allow read: if signed() && me() in resource.data.m;
@@ -58,7 +53,6 @@ service cloud.firestore {
       }
     }
 
-    // serveurs
     match /servers/{s} {
       allow read: if signed() && (me() in resource.data.m || resource.data.pub == true);
       allow create: if ok() && request.resource.data.owner == me() && request.resource.data.m == [me()];
@@ -81,7 +75,6 @@ service cloud.firestore {
       }
     }
 
-    // fil public : vidéos et photos, moments de jeux, stories
     match /posts/{p} {
       allow read: if signed();
       allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0;
@@ -119,7 +112,6 @@ service cloud.firestore {
       allow delete: if signed() && (resource.data.by == me() || admin());
     }
 
-    // appels entre amis : l'appel ne sert qu'à se trouver, le son et l'image passent d'appareil à appareil
     match /calls/{c} {
       function pair(d) { return d.from < d.to ? d.from + '_' + d.to : d.to + '_' + d.from; }
       allow read: if signed() && me() in resource.data.m;
@@ -133,7 +125,6 @@ service cloud.firestore {
       }
     }
 
-    // abonnements : « je suis » quelqu'un (id = moi_lui)
     match /follows/{f} {
       allow read: if signed();
       allow create: if ok() && request.resource.data.from == me() && request.resource.data.to != me()
@@ -141,7 +132,6 @@ service cloud.firestore {
       allow delete: if signed() && (resource.data.from == me() || resource.data.to == me());
     }
 
-    // signalements : tout le monde peut signaler, seuls les admins lisent
     match /reports/{r} {
       allow create: if ok() && request.resource.data.by == me();
       allow read, delete: if admin();
