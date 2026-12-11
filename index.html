@@ -238,7 +238,7 @@ boot(.15);
 const FBC={apiKey:"AIzaSyDzkKCqvGEVOtY5-zgB0gXvyu1a65ln_eY",authDomain:"burger-e47f0.firebaseapp.com",projectId:"burger-e47f0",storageBucket:"burger-e47f0.firebasestorage.app",messagingSenderId:"1009437711467",appId:"1:1009437711467:web:b397a219f10d4a4c63252e"};
 // limites de l'hébergement Cloudinary gratuit : 100 Mo par vidéo, 10 Mo par fichier.
 // Avec l'offre payante « Plus », mettre maxVid et maxRaw à 1e9 (1 Go) : l'envoi par morceaux est déjà prêt.
-const CLD={cloud:"",preset:"burger",maxVid:100e6,maxRaw:10e6};
+const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
