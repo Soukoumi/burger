@@ -1,0 +1,275 @@
+// Burger pour Windows : vraie appli avec sa fenêtre (moteur Edge WebView2 intégré à Windows),
+// une icône à côté de l'horloge et des notifications Windows pour les messages, même fenêtre fermée.
+// Un seul fichier Burger.exe : au premier lancement il s'installe dans %LOCALAPPDATA%\Programs\Burger
+// (raccourcis menu Démarrer et Bureau, lancement avec Windows). L'interface est embarquée dans l'exe.
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading;
+using System.Web.Script.Serialization;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+[assembly: AssemblyTitle("Burger")]
+[assembly: AssemblyProduct("Burger")]
+[assembly: AssemblyCompany("Saucissonuwu")]
+[assembly: AssemblyCopyright("Saucissonuwu - https://soukoumi.github.io/burger/")]
+[assembly: AssemblyDescription("Burger : messagerie")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+
+namespace Burger
+{
+    static class Program
+    {
+        public const string Version = "1.0.0";
+        public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
+        public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
+        public static string DataDir, BinDir, UiDir;
+        public static string Sfx { get { return Test != "" ? "-test" : ""; } }
+
+        [STAThread]
+        static void Main(string[] args)
+        {
+            Application.EnableVisualStyles();
+            DataDir = Test != "" ? Path.Combine(Test, "data") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Burger");
+            string exe = Application.ExecutablePath;
+            bool installed = Test != "" || string.Equals(Path.GetDirectoryName(exe).TrimEnd('\\'), InstallDir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+            if (Array.IndexOf(args, "--uninstall") >= 0) { QuitRunning(); Uninstall(); return; }
+            if (!installed) { Install(exe); return; }
+
+            bool created;
+            using (Mutex mx = new Mutex(true, "Burger-app-1" + Sfx, out created))
+            {
+                if (!created) { Signal(); return; }
+                BinDir = Path.Combine(Test != "" ? Test : InstallDir, "bin");
+                UiDir = Path.Combine(BinDir, "ui");
+                Directory.CreateDirectory(DataDir);
+                Extract();
+                AppDomain.CurrentDomain.AssemblyResolve += delegate(object s, ResolveEventArgs e)
+                {
+                    string f = Path.Combine(BinDir, new AssemblyName(e.Name).Name + ".dll");
+                    return File.Exists(f) ? Assembly.LoadFrom(f) : null;
+                };
+                Run(Array.IndexOf(args, "--hidden") >= 0);
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void Run(bool hidden) { Application.Run(new AppCtx(hidden)); }
+
+        public static void QuitRunning()
+        {
+            try { using (EventWaitHandle ev = EventWaitHandle.OpenExisting("Burger-quit-1" + Sfx)) { ev.Set(); Thread.Sleep(2000); } } catch { }
+        }
+        static void Signal()
+        {
+            try { using (EventWaitHandle ev = EventWaitHandle.OpenExisting("Burger-show-1" + Sfx)) ev.Set(); } catch { }
+        }
+
+        // fichiers embarqués (moteur WebView2 + interface) copiés dans bin\ à chaque nouvelle version
+        static void Extract()
+        {
+            string vf = Path.Combine(BinDir, "version.txt");
+            if (File.Exists(vf) && File.ReadAllText(vf) == Version && File.Exists(Path.Combine(UiDir, "index.html"))) return;
+            Directory.CreateDirectory(UiDir);
+            Assembly a = Assembly.GetExecutingAssembly();
+            foreach (string r in a.GetManifestResourceNames())
+            {
+                if (!r.StartsWith("bg/")) continue;
+                string dst = Path.Combine(BinDir, r.Substring(3).Replace('/', '\\'));
+                Directory.CreateDirectory(Path.GetDirectoryName(dst));
+                using (Stream s = a.GetManifestResourceStream(r)) using (FileStream f = File.Create(dst)) s.CopyTo(f);
+            }
+            File.WriteAllText(vf, Version);
+        }
+
+        static void Install(string exe)
+        {
+            try
+            {
+                Directory.CreateDirectory(InstallDir);
+                string dst = Path.Combine(InstallDir, "Burger.exe");
+                for (int i = 0; ; i++)
+                {
+                    try { File.Copy(exe, dst, true); break; }
+                    catch (IOException)
+                    {
+                        if (i == 0) { QuitRunning(); continue; }
+                        if (MessageBox.Show("Burger est déjà ouvert. Ferme-le (clic droit sur l'icône burger à côté de l'horloge → Quitter), puis clique sur Réessayer.",
+                            "Mise à jour de Burger", MessageBoxButtons.RetryCancel, MessageBoxIcon.Information) != DialogResult.Retry) return;
+                    }
+                }
+                try { Directory.Delete(Path.Combine(InstallDir, "bin"), true); } catch { }
+                Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Burger.lnk"), dst);
+                Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Burger.lnk"), dst);
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
+                    k.SetValue("Burger", "\"" + dst + "\" --hidden");
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Burger"))
+                {
+                    k.SetValue("DisplayName", "Burger");
+                    k.SetValue("DisplayVersion", Version);
+                    k.SetValue("Publisher", "Saucissonuwu");
+                    k.SetValue("DisplayIcon", dst);
+                    k.SetValue("InstallLocation", InstallDir);
+                    k.SetValue("UninstallString", "\"" + dst + "\" --uninstall");
+                    k.SetValue("NoModify", 1); k.SetValue("NoRepair", 1);
+                }
+                Process.Start(dst);
+            }
+            catch (Exception e) { MessageBox.Show("Installation impossible : " + e.Message, "Burger", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        public static void Uninstall()
+        {
+            if (MessageBox.Show("Désinstaller Burger ? Ton compte et tes messages restent en ligne : tu les retrouveras en te reconnectant.", "Burger",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true)) if (k != null) k.DeleteValue("Burger", false); } catch { }
+            try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Burger", false); } catch { }
+            try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Burger.lnk")); } catch { }
+            try { File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Burger.lnk")); } catch { }
+            try { Directory.Delete(DataDir, true); } catch { }
+            Process.Start(new ProcessStartInfo("cmd.exe", "/c timeout /t 2 >nul & rmdir /s /q \"" + InstallDir + "\"") { WindowStyle = ProcessWindowStyle.Hidden, CreateNoWindow = true });
+            MessageBox.Show("Burger est désinstallé.", "Burger");
+        }
+
+        static void Shortcut(string lnk, string target)
+        {
+            try
+            {
+                Type t = Type.GetTypeFromProgID("WScript.Shell");
+                object sh = Activator.CreateInstance(t);
+                object sc = t.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, sh, new object[] { lnk });
+                Type st = sc.GetType();
+                st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
+                st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(target) });
+                st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "Burger : messagerie" });
+                st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
+            }
+            catch { }
+        }
+    }
+
+    // l'appli tourne à côté de l'horloge ; la fenêtre n'est créée que quand on l'ouvre
+    // (ou en cachette au démarrage de Windows si on est connecté, pour recevoir les messages)
+    class AppCtx : ApplicationContext
+    {
+        const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        readonly NotifyIcon tray;
+        readonly SynchronizationContext ui;
+        readonly JavaScriptSerializer js = new JavaScriptSerializer();
+        readonly object lk = new object();
+        Dictionary<string, object> settings = new Dictionary<string, object>();
+        MainForm form;
+        string clickHash = "";
+        ToolStripMenuItem autoItem;
+
+        public AppCtx(bool hidden)
+        {
+            ui = new WindowsFormsSynchronizationContext();
+            try { if (File.Exists(P("settings.json"))) settings = js.Deserialize<Dictionary<string, object>>(File.ReadAllText(P("settings.json"), Encoding.UTF8)) ?? settings; } catch { }
+
+            tray = new NotifyIcon();
+            tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            tray.Text = "Burger";
+            tray.Visible = true;
+            tray.BalloonTipClicked += delegate { ShowWin(clickHash); };
+            tray.MouseClick += delegate(object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) ShowWin(""); };
+            ContextMenuStrip m = new ContextMenuStrip();
+            ToolStripItem open = m.Items.Add("Ouvrir Burger", null, delegate { ShowWin(""); });
+            open.Font = new Font(m.Font, FontStyle.Bold);
+            autoItem = new ToolStripMenuItem("Lancer au démarrage de Windows", null, delegate { SetAuto(!IsAuto()); });
+            m.Items.Add(autoItem);
+            m.Items.Add(new ToolStripSeparator());
+            m.Items.Add("Quitter", null, delegate { Quit(); });
+            m.Opening += delegate { autoItem.Checked = IsAuto(); };
+            tray.ContextMenuStrip = m;
+
+            EventWaitHandle showEv = new EventWaitHandle(false, EventResetMode.AutoReset, "Burger-show-1" + Program.Sfx);
+            Thread w = new Thread(delegate() { while (true) { showEv.WaitOne(); ui.Post(delegate { ShowWin(""); }, null); } });
+            w.IsBackground = true; w.Start();
+            EventWaitHandle quitEv = new EventWaitHandle(false, EventResetMode.AutoReset, "Burger-quit-1" + Program.Sfx);
+            Thread q = new Thread(delegate() { quitEv.WaitOne(); ui.Post(delegate { Quit(); }, null); });
+            q.IsBackground = true; q.Start();
+
+            if (!hidden) ShowWin("");
+            else if (GetFlag("social"))
+            {
+                System.Windows.Forms.Timer bg = new System.Windows.Forms.Timer();
+                bg.Interval = 15000;
+                bg.Tick += delegate { bg.Stop(); bg.Dispose(); StartBackground(); };
+                bg.Start();
+            }
+        }
+
+        public void ShowWin(string hash)
+        {
+            if (form == null || form.IsDisposed) { form = new MainForm(this, hash); form.Show(); }
+            else
+            {
+                form.ShowForReal();
+                if (hash != "") form.Go(hash);
+                form.Show();
+                if (form.WindowState == FormWindowState.Minimized) form.WindowState = FormWindowState.Maximized;
+                form.Activate();
+            }
+        }
+        void StartBackground()
+        {
+            if (form != null && !form.IsDisposed) return;
+            form = new MainForm(this, "");
+            form.Background = true;
+            form.WindowState = FormWindowState.Normal;
+            form.Opacity = 0;
+            form.StartPosition = FormStartPosition.Manual;
+            form.Location = new Point(-32000, -32000);
+            form.Show(); form.Hide();
+        }
+        public void FormClosedToTray()
+        {
+            if (!GetFlag("toldTray"))
+            {
+                SetFlag("toldTray", true);
+                Notify("Burger reste ouvert", "Je suis à côté de l'horloge pour te prévenir des nouveaux messages. Clic droit sur l'icône pour quitter.", "");
+            }
+        }
+        public void Notify(string title, string text, string hash)
+        {
+            ui.Post(delegate
+            {
+                clickHash = hash;
+                tray.BalloonTipTitle = title;
+                tray.BalloonTipText = text.Length > 200 ? text.Substring(0, 200) + "…" : text;
+                tray.BalloonTipIcon = ToolTipIcon.None;
+                tray.ShowBalloonTip(8000);
+            }, null);
+        }
+        public void Quit() { tray.Visible = false; if (form != null) form.ReallyClose(); ExitThread(); Environment.Exit(0); }
+
+        string P(string f) { return Path.Combine(Program.DataDir, f); }
+        public bool GetFlag(string k) { lock (lk) { return settings.ContainsKey(k) && settings[k] is bool && (bool)settings[k]; } }
+        public void SetFlag(string k, bool on)
+        {
+            lock (lk) { settings[k] = on; try { File.WriteAllText(P("settings.json"), js.Serialize(settings), Encoding.UTF8); } catch { } }
+        }
+        public bool IsAuto() { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) { return k != null && k.GetValue("Burger") != null; } }
+        public void SetAuto(bool on)
+        {
+            if (Program.Test != "") return;
+            try
+            {
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
+                {
+                    if (on) k.SetValue("Burger", "\"" + Application.ExecutablePath + "\" --hidden");
+                    else k.DeleteValue("Burger", false);
+                }
+            }
+            catch { }
+        }
+    }
+}

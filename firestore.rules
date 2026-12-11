@@ -1,0 +1,150 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function ok() { return signed() && !exists(/databases/$(database)/documents/bans/$(me())); }
+    function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(me())); }
+    function only(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // profils publics et pseudos uniques
+    match /users/{u} {
+      allow read: if signed();
+      allow create: if ok() && me() == u;
+      allow update: if (ok() && me() == u && !('ban' in request.resource.data.diff(resource.data).affectedKeys())) || admin();
+      allow delete: if signed() && (me() == u || admin());
+    }
+    match /names/{n} {
+      allow read: if signed();
+      allow create: if ok() && request.resource.data.uid == me();
+      allow delete: if signed() && resource.data.uid == me();
+    }
+    // données privées : favoris, personnes bloquées, sons perso
+    match /priv/{u} { allow read, write: if signed() && me() == u; }
+    match /admins/{u} { allow read: if signed() && me() == u; }
+    match /bans/{u} { allow read: if signed() && (me() == u || admin()); allow write: if admin(); }
+
+    // amitiés : demande (wait) puis acceptée (ok)
+    match /friends/{f} {
+      // les amitiés acceptées sont visibles (listes d'amis et amis en commun) ; les demandes restent privées
+      allow read: if signed() && (me() in resource.data.m || resource.data.st == 'ok');
+      allow create: if ok() && request.resource.data.from == me() && request.resource.data.st == 'wait'
+        && request.resource.data.m.size() == 2 && me() in request.resource.data.m
+        && request.resource.data.m[0] < request.resource.data.m[1]
+        && f == request.resource.data.m[0] + '_' + request.resource.data.m[1];
+      allow update: if ok() && me() in resource.data.m && me() != resource.data.from
+        && only(['st', 'at']) && request.resource.data.st == 'ok';
+      allow delete: if signed() && me() in resource.data.m;
+    }
+
+    // discussions privées (seulement entre amis) et groupes
+    match /chats/{c} {
+      function fr(fp) { return get(/databases/$(database)/documents/friends/$(fp)).data; }
+      allow read: if signed() && me() in resource.data.m;
+      allow create: if ok() && me() in request.resource.data.m && (
+        (request.resource.data.type == 'group' && request.resource.data.owner == me() && request.resource.data.m.size() <= 50) ||
+        (request.resource.data.type == 'dm' && c == 'dm_' + request.resource.data.fp && fr(request.resource.data.fp).st == 'ok'
+          && request.resource.data.m.toSet() == fr(request.resource.data.fp).m.toSet()));
+      allow update: if ok() && me() in resource.data.m && (
+        (resource.data.type == 'group' && request.resource.data.m.size() <= 50) || only(['last', 'at', 'read', 'typ', 'bl', 'dlv']));
+      allow delete: if signed() && resource.data.type == 'group' && resource.data.owner == me();
+      match /msgs/{x} {
+        function chat() { return get(/databases/$(database)/documents/chats/$(c)).data; }
+        allow read: if signed() && me() in chat().m;
+        allow create: if ok() && me() in chat().m && request.resource.data.by == me() && !(me() in chat().get('bl', []))
+          && request.resource.data.get('t', '').size() <= 5000;
+        allow update: if ok() && me() in chat().m && (resource.data.by == me() || only(['re']) || admin());
+        allow delete: if signed() && (resource.data.by == me() || admin());
+      }
+    }
+
+    // serveurs
+    match /servers/{s} {
+      allow read: if signed() && (me() in resource.data.m || resource.data.pub == true);
+      allow create: if ok() && request.resource.data.owner == me() && request.resource.data.m == [me()];
+      allow update: if ok() && (
+        resource.data.owner == me() ||
+        (me() in resource.data.m && only(['la'])) ||
+        (me() in resource.data.m && only(['m']) && resource.data.m.toSet().difference(request.resource.data.m.toSet()) == [me()].toSet()
+          && request.resource.data.m.toSet().difference(resource.data.m.toSet()).size() == 0) ||
+        (!(me() in resource.data.m) && only(['m', 'j'])
+          && request.resource.data.m.toSet() == resource.data.m.toSet().union([me()].toSet())
+          && (resource.data.pub == true || request.resource.data.j == resource.data.inv)
+          && !(me() in resource.data.get('ban', []))));
+      allow delete: if signed() && (resource.data.owner == me() || admin());
+      match /c/{ch}/msgs/{x} {
+        function sv() { return get(/databases/$(database)/documents/servers/$(s)).data; }
+        allow read: if signed() && me() in sv().m;
+        allow create: if ok() && me() in sv().m && request.resource.data.by == me() && request.resource.data.get('t', '').size() <= 5000;
+        allow update: if ok() && me() in sv().m && (resource.data.by == me() || only(['re']) || sv().owner == me() || admin());
+        allow delete: if signed() && (resource.data.by == me() || sv().owner == me() || admin());
+      }
+    }
+
+    // fil public : vidéos et photos, moments de jeux, stories
+    match /posts/{p} {
+      allow read: if signed();
+      allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0;
+      allow update: if ok() && ((resource.data.by == me() && only(['t'])) || admin()
+        || (only(['lk']) && (request.resource.data.lk - resource.data.lk) in [1, -1])
+        || (only(['cm']) && (request.resource.data.cm - resource.data.cm) in [1, -1])
+        || (only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
+      allow delete: if signed() && (resource.data.by == me() || admin());
+      match /lk/{u} { allow read: if signed(); allow create, delete: if ok() && me() == u; }
+      match /cm/{x} {
+        allow read: if signed();
+        allow create: if ok() && request.resource.data.by == me() && request.resource.data.t.size() <= 500;
+        allow delete: if signed() && (resource.data.by == me() || get(/databases/$(database)/documents/posts/$(p)).data.by == me() || admin());
+      }
+    }
+    match /clips/{p} {
+      allow read: if signed();
+      allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0;
+      allow update: if ok() && ((resource.data.by == me() && only(['t'])) || admin()
+        || (only(['lk']) && (request.resource.data.lk - resource.data.lk) in [1, -1])
+        || (only(['cm']) && (request.resource.data.cm - resource.data.cm) in [1, -1])
+        || (only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
+      allow delete: if signed() && (resource.data.by == me() || admin());
+      match /lk/{u} { allow read: if signed(); allow create, delete: if ok() && me() == u; }
+      match /cm/{x} {
+        allow read: if signed();
+        allow create: if ok() && request.resource.data.by == me() && request.resource.data.t.size() <= 500;
+        allow delete: if signed() && (resource.data.by == me() || get(/databases/$(database)/documents/clips/$(p)).data.by == me() || admin());
+      }
+    }
+    match /stories/{p} {
+      allow read: if signed();
+      allow create: if ok() && request.resource.data.by == me() && request.resource.data.rep == 0;
+      allow update: if ok() && (admin() || (only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
+      allow delete: if signed() && (resource.data.by == me() || admin());
+    }
+
+    // appels entre amis : l'appel ne sert qu'à se trouver, le son et l'image passent d'appareil à appareil
+    match /calls/{c} {
+      function pair(d) { return d.from < d.to ? d.from + '_' + d.to : d.to + '_' + d.from; }
+      allow read: if signed() && me() in resource.data.m;
+      allow create: if ok() && request.resource.data.from == me() && request.resource.data.st == 'ring'
+        && request.resource.data.m.toSet() == [me(), request.resource.data.to].toSet()
+        && get(/databases/$(database)/documents/friends/$(pair(request.resource.data))).data.st == 'ok';
+      allow update: if signed() && me() in resource.data.m && only(['st', 'answer', 'end']);
+      allow delete: if signed() && me() in resource.data.m;
+      match /{side}/{x} {
+        allow read, create: if signed() && me() in get(/databases/$(database)/documents/calls/$(c)).data.m;
+      }
+    }
+
+    // abonnements : « je suis » quelqu'un (id = moi_lui)
+    match /follows/{f} {
+      allow read: if signed();
+      allow create: if ok() && request.resource.data.from == me() && request.resource.data.to != me()
+        && f == me() + '_' + request.resource.data.to;
+      allow delete: if signed() && (resource.data.from == me() || resource.data.to == me());
+    }
+
+    // signalements : tout le monde peut signaler, seuls les admins lisent
+    match /reports/{r} {
+      allow create: if ok() && request.resource.data.by == me();
+      allow read, delete: if admin();
+    }
+  }
+}
