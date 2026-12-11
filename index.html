@@ -488,7 +488,10 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   const q=S.query(ref,S.orderBy("at","desc"),S.limit(80));
   PAGE.push(S.onSnapshot(q,s=>{const fresh=[];
     if(!first)s.docChanges().forEach(ch=>{if(ch.type==="added"){const m=ch.doc.data({serverTimestamps:"estimate"});if(m.snd&&m.by!==me.uid&&now()-msOf(m.at)<20000)fresh.push(m.snd)}});
-    docs=s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return{id:d.id,...x,at:msOf(x.at)}}).reverse();render().then(()=>{first=false});fresh.forEach(playSound);markRead()},e=>{list.innerHTML=`<div class="empty">${esc(fbErr(e))}</div>`}));
+    docs=s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return{id:d.id,...x,at:msOf(x.at)}}).reverse();render().then(()=>{first=false});fresh.forEach(playSound);markRead();
+    // l'aperçu de la liste en retard sur le dernier message (envoi coupé…) : on le remet à jour
+    if(!isSrv&&!s.metadata?.hasPendingWrites){const n=[...docs].reverse().find(m=>!m.del),c=CH.find(x=>x.id===cid);
+      if(n&&c&&n.at>(c.last?.at||0)+1500)S.updateDoc(D("chats",cid),{last:{t:msgPreview(n).slice(0,90),by:n.by,at:n.at},at:n.at}).catch(()=>{})}},e=>{list.innerHTML=`<div class="empty">${esc(fbErr(e))}</div>`}));
   var RD={},DL={};function paintSeen(){const e=$("#seen");if(!e)return;const at=+e.dataset.at,oth=(meta.m||[]).filter(x=>x!==me.uid),vu=oth.filter(x=>(RD[x]||0)>=at),rm=oth.filter(x=>(DL[x]||0)>=at||(RD[x]||0)>=at);
     if(meta.type==="group"){e.innerHTML=vu.length?(vu.length===oth.length?`<span style="color:var(--ac2)">Vu par tous ✓✓</span>`:`<span style="color:var(--ac2)">Vu par ${vu.length}</span>`):rm.length?"Remis ✓✓":"Envoyé ✓";return}
     e.innerHTML=vu.length?`<span style="color:var(--ac2)">Vu ✓✓</span>`:rm.length?"Remis ✓✓":"Envoyé ✓"}
