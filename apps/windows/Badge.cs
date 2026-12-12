@@ -84,7 +84,9 @@ namespace Burger
             public int dwInfoFlags; public Guid guidItem; public IntPtr hBalloonIcon;
         }
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)] static extern bool Shell_NotifyIcon(int msg, ref NotifyData d);
-        public static bool SilentBalloon(NotifyIcon t, string title, string text)
+        public static bool ClearBalloon(NotifyIcon t) { return Balloon(t, "", ""); } // texte vide : Windows retire la notification
+        public static bool SilentBalloon(NotifyIcon t, string title, string text) { return Balloon(t, title, text.Length == 0 ? " " : text); }
+        static bool Balloon(NotifyIcon t, string title, string text)
         {
             try
             {
@@ -94,7 +96,7 @@ namespace Burger
                 d.hWnd = ((NativeWindow)typeof(NotifyIcon).GetField("window", F).GetValue(t)).Handle;
                 d.uID = (int)typeof(NotifyIcon).GetField("id", F).GetValue(t);
                 d.uFlags = 0x10; d.dwInfoFlags = 0x10; d.uTimeout = 8000; d.szTip = "";
-                d.szInfo = text.Length == 0 ? " " : text; d.szInfoTitle = title.Length > 60 ? title.Substring(0, 60) : title;
+                d.szInfo = text; d.szInfoTitle = title.Length > 60 ? title.Substring(0, 60) : title;
                 return Shell_NotifyIcon(1, ref d);
             }
             catch { return false; }

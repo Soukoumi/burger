@@ -29,7 +29,7 @@ namespace Burger
         const string BridgeJs = @"(()=>{let n=0;const p={};
  window.chrome.webview.addEventListener('message',e=>{const d=e.data;if(d&&d.rid&&p[d.rid]){p[d.rid](d.res);delete p[d.rid]}});
  const call=(cmd,...a)=>new Promise(r=>{const rid='r'+(++n);p[rid]=r;window.chrome.webview.postMessage(JSON.stringify({rid,cmd,a}))});
- window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o)};})();";
+ window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),clear:h=>call('clear',String(h)),game:l=>call('game',l)};})();";
 
         public MainForm(AppCtx c, string hash)
         {
@@ -45,6 +45,7 @@ namespace Burger
             if (Program.Test == "") WindowState = FormWindowState.Maximized; // toujours en grand
             if (Program.Test != "") { StartPosition = FormStartPosition.Manual; Location = new Point(-5000, -5000); ShowInTaskbar = false; } // essai : fenêtre hors de l'écran
             NewView();
+            Activated += delegate { if (Core != null) try { wv.Focus(); } catch { } }; // fenêtre au premier plan : la page doit le savoir
             Load += async delegate { if (!Background && ctx.GetFlag("full")) SetFull(true); if (inited) return; inited = true; await Init(); };
             FormClosing += delegate(object s, FormClosingEventArgs e)
             {
@@ -224,6 +225,13 @@ namespace Burger
                 else if (cmd == "fullscreen") { SetFull(a.Length > 0 && a[0] is bool ? (bool)a[0] : !full); res = full; }
                 else if (cmd == "social") { ctx.SetFlag("social", (bool)a[0]); res = true; }
                 else if (cmd == "autostart") { ctx.SetAuto((bool)a[0]); res = ctx.IsAuto(); }
+                else if (cmd == "clear") { ctx.ClearNotif(a[0].ToString()); res = true; }
+                else if (cmd == "game")
+                {
+                    List<string> names = new List<string>();
+                    foreach (object o in (System.Collections.ArrayList)a[0]) names.Add(o.ToString());
+                    res = await Task.Run(() => Games.Running(names));
+                }
                 else if (cmd == "update") res = await Task.Run(() => DownloadUpdate());
             }
             catch { res = false; }

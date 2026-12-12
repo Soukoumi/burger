@@ -13,4 +13,4 @@ set ROOT=%~dp0..\..
  /resource:"%ROOT%\index.html",bg/ui/index.html ^
  /resource:"%ROOT%\icon-192.png",bg/ui/icon-192.png ^
  /resource:"%ROOT%\icon-512.png",bg/ui/icon-512.png ^
- Burger.cs MainForm.cs Update.cs Volume.cs Badge.cs
+ Burger.cs MainForm.cs Update.cs Volume.cs Badge.cs Games.cs

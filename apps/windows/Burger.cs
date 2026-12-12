@@ -20,14 +20,14 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Saucissonuwu")]
 [assembly: AssemblyCopyright("Saucissonuwu - https://soukoumi.github.io/burger/")]
 [assembly: AssemblyDescription("Burger : messagerie")]
-[assembly: AssemblyVersion("1.4.7.0")]
-[assembly: AssemblyFileVersion("1.4.7.0")]
+[assembly: AssemblyVersion("1.4.8.0")]
+[assembly: AssemblyFileVersion("1.4.8.0")]
 
 namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.7";
+        public const string Version = "1.4.8";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
         public static string DataDir, BinDir, UiDir;
@@ -287,6 +287,11 @@ namespace Burger
                 tray.BalloonTipIcon = ToolTipIcon.None;
                 tray.ShowBalloonTip(8000);
             }, null);
+        }
+        // la discussion est lue : sa notification encore affichée s'enlève
+        public void ClearNotif(string hash)
+        {
+            ui.Post(delegate { if (hash != "" && hash == clickHash) { clickHash = ""; Badge.ClearBalloon(tray); } }, null);
         }
         // nombre de messages non lus : sur l'icône à côté de l'horloge et sur le bouton de la barre des tâches
         int badge; Icon baseIcon, badgeIcon;

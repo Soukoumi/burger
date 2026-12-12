@@ -324,6 +324,10 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .logo-big{width:88px;height:88px;border-radius:24px;background:#000 url(icon-512.png) center/cover;margin:0 auto 14px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{margin-top:3px;accent-color:var(--ac)}
 /* story : appareil photo et texte */
+.gfl{flex:1;min-height:0;overflow:auto;padding:8px 12px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;align-content:start}.gfl button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;height:110px;background:var(--bg3);cursor:pointer}.gfl img{width:100%;height:100%;object-fit:cover;display:block}.gfl .sbdel{top:5px;right:5px}#gfb b,.gfi{font-size:11px;font-weight:800;letter-spacing:.02em;border:2px solid currentColor;border-radius:6px;padding:1px 4px;line-height:1.3}
+.gm{position:fixed;inset:0;z-index:49;background:var(--bg);overflow:auto}.gmi{max-width:520px;min-height:100%;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}.gmi header{display:flex;align-items:center;gap:8px}.gmi h2{margin:0}.gmc{display:grid;gap:12px}.gmc>*{display:grid;justify-items:center;gap:6px;padding:26px 12px;border-radius:20px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);cursor:pointer;font-size:16px;text-align:center}.gmc .ic{width:32px;height:32px;color:var(--ac)}.gmc span{font-size:13px;color:var(--mu)}
+.gmv{flex:1;min-height:180px;display:grid;place-items:center;background:#000;border-radius:18px;overflow:hidden;position:relative}.gmv video,.gmv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.gmv p{padding:20px;text-align:center}.gml{display:grid;gap:8px;font-size:14px}.gml input{accent-color:var(--ac);width:100%}.gmi .seg{display:flex}.gmi .seg button{flex:1}.gmw{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.gmw .seg{flex:1;min-width:200px}.gmco{display:flex;gap:8px}.gmco button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer}.gmco .on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ac)}.gmi>.btn{padding:14px}
+.gmb{display:flex;justify-content:space-around;align-items:center}.gmb .shut{width:76px;height:76px;border-radius:50%;border:5px solid var(--tx);padding:4px;background:#ff4757 content-box;cursor:pointer}.gmb.rec .shut{border-color:#0000;padding:17px;background:linear-gradient(#ff4757,#ff4757) content-box,conic-gradient(#ff4757 var(--p,0%),#8886 0) border-box}.gmb.rec .ibtn{visibility:hidden}
 .mob{display:none!important}.se{position:fixed;inset:0;z-index:49;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 .se .stg{position:absolute;left:50%;top:env(safe-area-inset-top);transform:translateX(-50%);width:min(100%,calc((100 * var(--dv) / var(--z,1) - env(safe-area-inset-top)) * .5625));aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#111}
 .se canvas,.se video{width:100%;height:100%;display:block;object-fit:cover;touch-action:none}.se video.mir{transform:scaleX(-1)}
@@ -357,7 +361,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
  #tabs a.plus{flex:none;width:54px;height:42px;border-radius:16px;margin:0 6px}#tabs .badge{top:-2px;right:calc(50% - 24px)}
  /* discussions */
  .chat>header{padding-left:4px!important;padding-right:4px!important;gap:6px!important}.chat>header .ibtn{width:40px;flex:none}.chat>header .grow{min-width:0}
- .atts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}.atts button{display:grid;justify-items:center;gap:8px;padding:18px 4px;border-radius:18px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);font-size:14px}.atts button:active{background:var(--bg4)}.atts .ic{width:28px;height:28px;color:var(--ac)}
+ #gfb{display:none}.atts .gfi{font-size:13px;color:var(--ac);line-height:22px;height:28px;box-sizing:border-box}.atts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:8px}.atts button{display:grid;justify-items:center;gap:8px;padding:18px 4px;border-radius:18px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);font-size:14px}.atts button:active{background:var(--bg4)}.atts .ic{width:28px;height:28px;color:var(--ac)}
  .side{background:none;border-right:0}.side .head,.side .li,.side .st,.side .chn,.side .lbl{text-shadow:0 1px 3px #000b}.side .av,.side .badge{text-shadow:none}.bgi .side :is(.li,.chn){background:#000a;margin-bottom:6px}.bgi .side .mu,.bgi .side .lbl{color:#fffd}.bgi .side .head .ibtn{background:#0009;color:#fff}
  .chat{min-width:0}.comp{padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.comp .box .ibtn{width:38px;height:40px;flex:none}.comp textarea{padding:8px 2px}
  .comp>.ibtn{width:46px;height:46px;flex:none}.comp:has(#mt:placeholder-shown) .send{display:none}.comp:not(:has(#mt:placeholder-shown)) #vcb{display:none}
@@ -407,7 +411,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.7",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.8",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -430,7 +434,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.7";
+const VERSION="1.4.8";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -507,8 +511,13 @@ const bdOk=u=>u?.bd&&u.bd.d>=1&&u.bd.d<=31&&u.bd.m>=1&&u.bd.m<=12,bdToday=u=>{if
 const bdTxt=u=>{if(!bdOk(u))return"";const{d,m,y}=u.bd,n=new Date(),a=+y?n.getFullYear()-y-(n.getMonth()+1<m||n.getMonth()+1===m&&n.getDate()<d?1:0):0;return`${d===1?"1er":+d} ${MOIS[m-1]}${a>0&&a<120?` ${+y} (${a} ans)`:""}`};
 const PRES={on:"En ligne",away:"Absent",dnd:"Ne pas déranger",off:"Hors ligne"};
 const presOf=u=>!u||u.gone||u.pres==="inv"||!u.seen||now()-u.seen>3*60000?"off":(u.pres||"on");
-const presTxt=u=>{const p=presOf(u);return p==="off"&&u?.seen&&u.pres!=="inv"?"Vu "+ago(u.seen):PRES[p]};
-function paintPres(uid){document.querySelectorAll(uid?`[data-pres="${uid}"]`:"[data-pres]").forEach(el=>{const u=UC[el.dataset.pres],p=presOf(u);
+// jeu en cours (donné par l'appli PC, si la personne l'a accepté) : oublié au bout de 4 min sans nouvelles
+const gameOf=u=>u?.game?.n&&presOf(u)!=="off"&&now()-(u.game.h||0)<4*60000?String(u.game.n).slice(0,40):"";
+const gameTxt=u=>{const m=Math.max(0,Math.floor((now()-(u.game.t||now()))/60000));return m<1?"vient de commencer":"depuis "+(m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):""))};
+const gameBox=u=>gameOf(u)?`<span class="k">En train de jouer</span>🎮 <b>${esc(gameOf(u))}</b> <span class="mu">· ${gameTxt(u)}</span>`:"";
+const presTxt=u=>{const p=presOf(u),g=gameOf(u);if(g)return"🎮 Joue à "+g;return p==="off"&&u?.seen&&u.pres!=="inv"?"Vu "+ago(u.seen):PRES[p]};
+function paintPres(uid){document.querySelectorAll(uid?`[data-gm="${uid}"]`:"[data-gm]").forEach(el=>{const h=gameBox(UC[el.dataset.gm]);el.innerHTML=h;el.hidden=!h});
+  document.querySelectorAll(uid?`[data-pres="${uid}"]`:"[data-pres]").forEach(el=>{const u=UC[el.dataset.pres],p=presOf(u);
   if(el.classList.contains("pd"))el.className="pd p-"+p;else{el.className="stl p-"+p;el.textContent=presTxt(u)}})}
 const avd=(u,sz=40)=>`<span class="avw">${av(u,sz)}<i class="pd p-${presOf(u)}" data-pres="${esc(u?.id||"")}"></i></span>`;
 function av(u,sz=40,sq=""){const n=(u?.name||"?").trim();return u?.av?`<span class="av ${sq}" style="width:${sz}px;height:${sz}px;background-image:url('${esc(u.av)}')"></span>`
@@ -590,7 +599,11 @@ const isFriend=uid=>FR.some(f=>f.st==="ok"&&f.m.includes(uid));
 const pairId=(a,b)=>[a,b].sort().join("_");
 
 // Burger est vraiment sous les yeux (ni caché, ni derrière une autre fenêtre)
-const here=()=>!document.hidden&&(APPMODE==="android"||document.hasFocus());
+let ACT=0,READ=null; // dernier geste dans la fenêtre ; « marquer comme lu » de la discussion ouverte
+const here=()=>!document.hidden&&(APPMODE==="android"||document.hasFocus()||now()-ACT<8000);
+for(const t of["pointermove","pointerdown","keydown","wheel"])addEventListener(t,()=>{const was=here();ACT=now();if(!was)READ?.()},{passive:true,capture:true});
+// une discussion lue : sa notification (Windows, Android ou navigateur) s'enlève
+const NTF={};function clearNotif(hash){try{NTF[hash]?.close();delete NTF[hash];window.burgerDesktop?.clear?.(hash).catch(()=>{});window.BurgerApp?.clearNotif?.(hash)}catch{}}
 // ---------- notifications (appli PC / Android, ou navigateur)
 function notify(title,text,hash,force){if(MEP?.pres==="dnd"&&!force)return;if(!LS.get("b_nprev",true)&&!force)text="Nouveau message";
   // appli sous les yeux : petit message dans l'appli ; sinon notification du système (sans son en double quand Burger joue le sien)
@@ -598,9 +611,9 @@ function notify(title,text,hash,force){if(MEP?.pres==="dnd"&&!force)return;if(!L
   if(seen&&APPMODE){if(!force)toast(`<b>${esc(title)}</b><br><span class="sm">${esc(text)}</span>`);return}
   if(window.burgerDesktop?.notify){burgerDesktop.notify(title,text,hash||"",true).catch(()=>{});return}
   if(window.BurgerApp?.showNotif){BurgerApp.showNotif(title,text,hash||"");return}
-  if(document.hidden&&window.Notification&&Notification.permission==="granted"){const n=new Notification(title,{body:text,icon:"icon-192.png"});n.onclick=()=>{focus();if(hash)location.hash=hash};return}
+  if(document.hidden&&window.Notification&&Notification.permission==="granted"){NTF[hash]?.close();const n=NTF[hash]=new Notification(title,{body:text,icon:"icon-192.png"});n.onclick=()=>{focus();if(hash)location.hash=hash};return}
   if(!document.hidden)toast(`<b>${esc(title)}</b><br><span class="sm">${esc(text)}</span>`)}
-const msgPreview=m=>m.call?(m.call.miss?"📞 Appel manqué":"📞 Appel"):m.t?m.t.slice(0,90):m.voc?"🎤 Message vocal":m.img?"📷 Photo":m.vid?"🎬 Vidéo":m.snd?"🔊 "+(m.snd.n||"Son"):m.file?"📎 "+(m.file.n||"Fichier"):m.card?"↗ Publication partagée":"Message";
+const msgPreview=m=>m.call?(m.call.miss?"📞 Appel manqué":"📞 Appel"):m.t?m.t.slice(0,90):m.voc?"🎤 Message vocal":m.gif?"🎞️ GIF":m.img?"📷 Photo":m.vid?"🎬 Vidéo":m.snd?"🔊 "+(m.snd.n||"Son"):m.file?"📎 "+(m.file.n||"Fichier"):m.card?"↗ Publication partagée":"Message";
 
 // ---------- démarrage
 async function start(){
@@ -619,8 +632,19 @@ let FRU={};
 function syncFriendPres(){const want=new Set(FR.filter(f=>f.st==="ok").map(f=>f.m.find(x=>x!==me.uid)));
   for(const id in FRU)if(!want.has(id)){FRU[id]();delete FRU[id]}
   for(const id of want)if(!FRU[id])FRU[id]=FB.S.onSnapshot(D("users",id),s=>{if(s.exists()){UC[id]={id,...s.data()};paintPres(id);const k=new Date().toDateString()+id;if(bdToday(UC[id])&&LS.get("b_bd_"+id,"")!==k){LS.set("b_bd_"+id,k);toast("🎂 C'est l'anniversaire de <b>"+esc(UC[id].name)+"</b> aujourd'hui !",9000)}}},()=>{})}
-function beat(){if(!me||!MEP||document.hidden&&!APPMODE)return;MEP.seen=now();FB.S.updateDoc(D("users",me.uid),{seen:MEP.seen}).catch(()=>{})}
+// ---------- « Joue à… » : l'appli PC cherche parmi ces jeux, ou dans les dossiers de jeux (Steam, Epic, Xbox) ; rien n'est envoyé sans ton accord
+const GAMES={"robloxplayerbeta":"Roblox","robloxstudiobeta":"Roblox Studio","valorant-win64-shipping":"VALORANT","league of legends":"League of Legends","lor":"Legends of Runeterra","2xko":"2XKO","fortniteclient-win64-shipping":"Fortnite","rocketleague":"Rocket League","minecraft.windows":"Minecraft","javaw|minecraft":"Minecraft","minecraftdungeons-win64-shipping":"Minecraft Dungeons","gta5":"Grand Theft Auto V","gta5_enhanced":"Grand Theft Auto V","rdr2":"Red Dead Redemption 2","genshinimpact":"Genshin Impact","starrail":"Honkai: Star Rail","zenlesszonezero":"Zenless Zone Zero","bh3":"Honkai Impact 3rd","client-win64-shipping":"Wuthering Waves","osu!":"osu!","overwatch":"Overwatch 2","hearthstone":"Hearthstone","wow":"World of Warcraft","wowclassic":"World of Warcraft Classic","diablo iv":"Diablo IV","sc2_x64":"StarCraft II","cod":"Call of Duty","rainbowsix":"Rainbow Six Siege","rainbowsix_vulkan":"Rainbow Six Siege","r5apex":"Apex Legends","r5apex_dx12":"Apex Legends","fc24":"EA SPORTS FC 24","fc25":"EA SPORTS FC 25","fc26":"EA SPORTS FC 26","ts4_x64":"Les Sims 4","escapefromtarkov":"Escape from Tarkov","among us":"Among Us","fallguys_client_game":"Fall Guys","cs2":"Counter-Strike 2","dota2":"Dota 2","tslgame":"PUBG","destiny2":"Destiny 2","warframe.x64":"Warframe","worldoftanks":"World of Tanks","aces":"War Thunder","trackmania":"Trackmania","dofus":"DOFUS","geometrydash":"Geometry Dash","terraria":"Terraria","stardew valley":"Stardew Valley","eldenring":"Elden Ring","palworld-win64-shipping":"Palworld"},NOGAME=/^(steamworks|steamvr|steam controller|wallpaper|soundpad|voicemod|vtube|obs|blender|aseprite|krita|godot|rpg ?maker|lossless|borderless|displayfusion|crosshair|launcher|epic|directx|unrealengine|ue_|gamesave)/i;
+let GM=null,GASK=false,GFIRST=true;
+async function gameScan(){if(!me||!MEP||!window.burgerDesktop?.game)return;const ok=LS.get("b_game",null),uid=me.uid;let g=null;
+  if(ok!==false){const L=await burgerDesktop.game(Object.keys(GAMES)).catch(()=>null);if(!Array.isArray(L)||me?.uid!==uid)return;
+    for(const x of L){const n=GAMES[x.k]||(NOGAME.test(x.n||"")?"":String(x.n||"").replace(/[_\s]+/g," ").trim());if(n){g={n:n.slice(0,40),t:+x.t||now()};break}}}
+  if(ok===null){if(g&&!GASK&&here()&&!$(".modal")&&!CALL){GASK=true;LS.set("b_game",await askBox({ic:"🎮",title:"Montrer à quoi tu joues ?",text:`Burger a repéré ${g.n}. Si tu acceptes, le nom du jeu s'affiche sous ton pseudo pendant que tu joues. Rien d'autre n'est envoyé, et tu peux changer d'avis dans Réglages → Préférences.`,ok:"Oui, montrer",no:"Non"}));gameScan()}return}
+  if(MEP.pres==="inv")g=null;
+  if(g?.n===GM?.n&&!(GFIRST&&!g&&MEP.game)){GFIRST=false;return}
+  GFIRST=false;GM=g?{...g,h:now()}:null;MEP.game=GM;UC[uid]=MEP;FB.S.updateDoc(D("users",uid),{game:GM}).catch(()=>{});paintPres(uid)}
+function beat(){if(!me||!MEP||document.hidden&&!APPMODE)return;MEP.seen=now();if(GM)MEP.game=GM={...GM,h:MEP.seen};FB.S.updateDoc(D("users",me.uid),{seen:MEP.seen,...(GM?{game:GM}:{})}).catch(()=>{})}
 function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;firstSV=true;
+  GM=null;GFIRST=true;const gs=setInterval(gameScan,20000),g1=setTimeout(gameScan,4000);UNS.push(()=>{clearInterval(gs);clearTimeout(g1);GM=null});
   beat();const hb=setInterval(beat,60000),pp=setInterval(()=>paintPres(),30000),vis=()=>{if(!document.hidden)beat()};document.addEventListener("visibilitychange",vis);
   UNS.push(()=>{clearInterval(hb);clearInterval(pp);document.removeEventListener("visibilitychange",vis);for(const id in FRU)FRU[id]();FRU={}});
   // appels reçus : la recherche doit porter sur « m » (membres), sinon les règles Firestore la refusent
@@ -644,8 +668,9 @@ function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;firstSV=true;
       user(l.by).then(p=>notify(c.type==="group"?`${p.name} · ${c.name||"Groupe"}`:p.name,l.t||"Nouveau message","#/c/"+c.id))}
     for(const c of CH){const l=c.last;if(l&&l.by!==uid&&l.at>((c.dlv||{})[uid]||0)&&!blocked(l.by))S.updateDoc(D("chats",c.id),{["dlv."+uid]:now()}).catch(()=>{})}
     for(const c of CH)sfxScan(c.id,c.typ,firstCH,(v,u)=>OPENC===c.id||!!(CALL?.t0&&CALL.peer.id===u&&c.type==="dm"));
+    {const c=CH.find(x=>x.id===OPENC);if(c&&newIn(c))READ?.()}
     firstCH=false;autoDM();countUnread();tabs();rail();if(!location.hash||location.hash==="#/"||/^#\/c\//.test(location.hash))refreshList()},()=>{}));
-  UNS.push(S.onSnapshot(S.query(C("servers"),S.where("m","array-contains",uid)),s=>{SV=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0));for(const x of SV)sfxScan(x.id,x.la,firstSV,v=>OPENC===x.id+"/"+v.ch);firstSV=false;rail();
+  UNS.push(S.onSnapshot(S.query(C("servers"),S.where("m","array-contains",uid)),s=>{SV=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0));for(const x of SV)sfxScan(x.id,x.la,firstSV,v=>OPENC===x.id+"/"+v.ch);firstSV=false;if(OPENC?.includes("/"))READ?.();rail();
     if(/^#\/srv\//.test(location.hash))refreshServer()},()=>{}))}
 // nombre de messages non lus (pastille de l'appli et de la barre des tâches) : 1, 2… puis +9
 const UNR={},UNK={},nb9=n=>n>9?"+9":n;
@@ -654,8 +679,9 @@ function countUnread(){const{S}=FB;for(const c of CH){if(!unreadChat(c)){UNR[c.i
   Promise.resolve().then(()=>S.getCountFromServer(S.query(C("chats",c.id,"msgs"),S.where("at",">",S.Timestamp.fromMillis(rd))))).then(s=>{if(UNK[c.id]===k){UNR[c.id]=Math.max(1,s.data().count);tabs();rail()}}).catch(()=>{})}}
 let BDG=-1;function setBadge(n){if(n===BDG)return;BDG=n;try{window.burgerDesktop?.badge?.(n)?.catch?.(()=>{})}catch{}
   if(!APPMODE){document.title=n?`(${nb9(n)}) Burger`:"Burger";try{(n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.())?.catch?.(()=>{})}catch{}}}
-const unreadChat=c=>c.last&&c.last.by!==me.uid&&c.last.at>((c.read||{})[me.uid]||0)&&!blocked(c.last.by);
-const unreadSrv=s=>Object.entries(s.la||{}).some(([ch,t])=>t>(LS.get("b_seen",{})[s.id+"/"+ch]||0));
+const newIn=c=>c.last&&c.last.by!==me.uid&&c.last.at>((c.read||{})[me.uid]||0)&&!blocked(c.last.by);
+const unreadChat=c=>newIn(c)&&!(OPENC===c.id&&here()); // discussion sous les yeux : jamais « non lue »
+const unreadSrv=s=>Object.entries(s.la||{}).some(([ch,t])=>t>(LS.get("b_seen",{})[s.id+"/"+ch]||0)&&!(OPENC===s.id+"/"+ch&&here()));
 const nbReq=()=>FR.filter(f=>f.st==="wait"&&f.from!==me?.uid).length;
 
 // ---------- navigation
@@ -788,14 +814,16 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
      ${!isSrv&&meta.type==="group"?`<button class="ibtn" id="gset" title="Réglages du groupe">${I("gear")}</button>`:""}${other?`<button class="ibtn" id="dmore" title="Plus">${I("more")}</button>`:""}${opt.right||""}</header>
     <div class="msgs" id="msgs"><div class="mu sm" style="margin:auto">Chargement…</div></div><div class="typing" id="typ"></div><div id="rpb"></div><div id="sbx"></div><div id="emx"></div>
     <form class="comp" id="comp"><div class="box"><label class="ibtn" title="Photo, vidéo ou fichier">${I("clip")}<input type="file" id="att" hidden></label>
-     <textarea id="mt" rows="1" maxlength="5000" placeholder="${isSrv?"Écrire dans #"+esc(opt.chName):"Message…"}"></textarea><button type="button" class="ibtn" id="emb" title="Emojis">${I("smile")}</button><button type="button" class="ibtn" id="sbb" title="Soundboard">${I("sound")}</button></div><button type="button" class="ibtn" id="vcb" title="Message vocal">${I("mic")}</button><button class="ibtn send" title="Envoyer">${I("send")}</button></form>`;
-  if(!isSrv&&$("#cback"))$("#cback").onclick=e=>{if(innerWidth>760){e.preventDefault()}};
+     <textarea id="mt" rows="1" maxlength="5000" placeholder="${isSrv?"Écrire dans #"+esc(opt.chName):"Message…"}"></textarea><button type="button" class="ibtn" id="emb" title="Emojis">${I("smile")}</button><button type="button" class="ibtn" id="gfb" title="GIF"><b>GIF</b></button><button type="button" class="ibtn" id="sbb" title="Soundboard">${I("sound")}</button></div><button type="button" class="ibtn" id="vcb" title="Message vocal">${I("mic")}</button><button class="ibtn send" title="Envoyer">${I("send")}</button></form>`;
   const ref=C(...path,"msgs"),list=$("#msgs"),mt=$("#mt");let first=true,docs=[],lastSeen=0;
-  const markRead=()=>{if(isSrv){const k=LS.get("b_seen",{});k[cid+"/"+opt.ch]=now();LS.set("b_seen",k);rail();tabs()}
-    else if(here()){clearTimeout(mkT);const w=4000-(now()-lastSeen);if(w>0){mkT=setTimeout(markRead,w+50);return}lastSeen=now();S.updateDoc(D("chats",cid),{["read."+me.uid]:now()}).catch(()=>{})}};
-  // de retour sur Burger avec la discussion ouverte : les messages arrivés entre-temps sont lus
-  let mkT=0;if(!isSrv){const back=()=>{const c=CH.find(x=>x.id===cid);if(here()&&c&&unreadChat(c))markRead()};addEventListener("focus",back);document.addEventListener("visibilitychange",back);
-    PAGE.push(()=>{clearTimeout(mkT);removeEventListener("focus",back);document.removeEventListener("visibilitychange",back)})}
+  let mkT=0;const doRead=()=>{clearTimeout(mkT);mkT=0;lastSeen=now();const c=CH.find(x=>x.id===cid),t=Math.max(now(),c?.last?.at||0,docs.at(-1)?.at||0); // les horloges des amis peuvent avancer
+      if(c)c.read={...c.read,[me.uid]:t};S.updateDoc(D("chats",cid),{["read."+me.uid]:t}).catch(()=>{});countUnread();tabs();rail();refreshList();clearNotif("#/c/"+cid)},
+    markRead=()=>{if(!here())return;if(isSrv){const la=SV.find(x=>x.id===cid)?.la?.[opt.ch]||0,k=LS.get("b_seen",{});k[cid+"/"+opt.ch]=Math.max(now(),la);LS.set("b_seen",k);rail();tabs();return}
+      const w=4000-(now()-lastSeen);if(w<=0)doRead();else if(!mkT)mkT=setTimeout(()=>{mkT=0;if(here())doRead()},w+50)};
+  // de retour sur Burger avec la discussion ouverte : les messages arrivés entre-temps sont lus ; en la quittant, on enregistre tout de suite
+  const back=()=>{if(here()){const c=CH.find(x=>x.id===cid);if(isSrv||c&&newIn(c))markRead();tabs();rail();if(!isSrv)refreshList()}};
+  READ=back;addEventListener("focus",back);document.addEventListener("visibilitychange",back);
+  PAGE.push(()=>{if(READ===back)READ=null;removeEventListener("focus",back);document.removeEventListener("visibilitychange",back);if(mkT&&me)doRead()});
   const render=async()=>{const need=docs.map(d=>d.by);if(isSrv)(await users(need)).forEach(u=>us[u.id]=u);else(await users(need.filter(x=>!us[x]))).forEach(u=>us[u.id]=u);
     const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<120;let h="",prev=null,pd="";const LAY=LS.get("b_lay","bubl"),L=LAY==="lines",BL=LAY==="bubl",names=L||BL||isSrv||meta.type==="group";list.classList.toggle("lines",L);list.classList.toggle("bubl",BL);
     const lm=[...docs].reverse().find(m=>!m.del&&!blocked(m.by)),lastMine=lm&&lm.by===me.uid?lm:null;
@@ -814,7 +842,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
         ${m.file?`<a class="filec" href="${esc(m.file.u)}" target="_blank" rel="noopener" download><span class="ci">${I("clip","s")}</span><span style="min-width:0;flex:1"><b class="ell" style="display:block">${esc(m.file.n||"Fichier")}</b><span class="xs" style="opacity:.75">${sizeLbl(m.file.sz||0)} · Télécharger</span></span></a>`:""}
         ${m.card?`<a class="card" href="#/p/${esc(m.card.c)}/${esc(m.card.id)}">${m.card.th?`<img src="${esc(m.card.th)}">`:""}<div class="grow"><div class="b sm">${m.card.c==="clips"?"🎮 Moment de jeu":"🎬 Publication"}</div><div class="sm mu">${esc(m.card.t||"")}</div></div></a>`:""}`}<span class="when">${hh(t)}</span></div>
         ${re.length?`<div class="res">${re.map(([e,a])=>`<button data-re="${m.id}|${e}" class="${a.includes(me.uid)?"me":""}">${e} ${a.length}</button>`).join("")}</div>`:""}${m===lastMine&&!isSrv?`<div class="seen" id="seen" data-at="${t}"></div>`:""}</div>
-        ${m.del?"":`<div class="acts"><button data-reply="${m.id}" title="Répondre">↩</button>${["❤️","😂","😮","😢","🔥","👍"].map(e=>`<button data-re="${m.id}|${e}">${e}</button>`).join("")}${m.by===me.uid?`<button data-del="${m.id}" title="Supprimer">🗑</button>`:`<button data-rep="${m.id}" title="Signaler">🚩</button>`}</div>`}</div>`}
+        ${m.del?"":`<div class="acts"><button data-reply="${m.id}" title="Répondre">↩</button>${["❤️","😂","😮","😢","🔥","👍"].map(e=>`<button data-re="${m.id}|${e}">${e}</button>`).join("")}${m.by===me.uid?`<button data-del="${m.id}" title="Supprimer">🗑</button>`:`<button data-rep="${m.id}" title="Signaler">🚩</button>`}${m.gif&&VOCU(m.img)&&!(PRIV.gif||[]).some(g=>g.u===m.img)?`<button data-gsv="${m.id}" title="Garder ce GIF">⭐</button>`:""}</div>`}</div>`}
     list.innerHTML=h||`<div class="empty">${other?avd(other,72):I("chat","l")}<div>Dis bonjour ! 👋</div></div>`;paintSeen();vocPaint();if(atBottom||first)list.scrollTop=list.scrollHeight;
     list.querySelectorAll("img.media").forEach(i=>{i.onload=()=>{if(atBottom||first)list.scrollTop=list.scrollHeight};i.onclick=()=>open(i.dataset.full,"_blank")})};
   const q=S.query(ref,S.orderBy("at","desc"),S.limit(80));const oc=OPENC=isSrv?cid+"/"+opt.ch:cid;PAGE.push(()=>{if(OPENC===oc)OPENC=null});
@@ -830,7 +858,6 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   if(!isSrv){PAGE.push(S.onSnapshot(D("chats",cid),s=>{const c=s.data()||{};RD=c.read||{};DL=c.dlv||{};paintSeen();const t=Object.entries(c.typ||{}).filter(([u,t])=>u!==me.uid&&now()-t<6000).map(([u])=>us[u]?.name||"Quelqu'un");
     $("#typ")&&($("#typ").textContent=t.length?t.join(", ")+(t.length>1?" écrivent…":" écrit…"):"")},()=>{}));
     const iv=setInterval(()=>{const el=$("#typ");if(el&&el.textContent){const c=CH.find(x=>x.id===cid);const t=Object.entries(c?.typ||{}).filter(([u,t])=>u!==me.uid&&now()-t<6000);if(!t.length)el.textContent=""}},2000);PAGE.push(()=>clearInterval(iv))}
-  const onVis=()=>{if(!document.hidden)markRead()};document.addEventListener("visibilitychange",onVis);PAGE.push(()=>document.removeEventListener("visibilitychange",onVis));
   // envoi
   const touch=t=>{if(isSrv)S.updateDoc(D("servers",cid),{["la."+opt.ch]:now()}).catch(()=>{});else S.updateDoc(D("chats",cid),{last:{t:t.slice(0,90),by:me.uid,at:now()},at:now(),["read."+me.uid]:now()}).catch(()=>{})};
   let RP=null;const setRP=m=>{RP=m?{id:m.id,by:m.by,t:msgPreview(m).slice(0,90)}:null;const b=$("#rpb");if(!b)return;
@@ -840,12 +867,12 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   mt.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&innerWidth>760&&LS.get("b_enter",true)){e.preventDefault();$("#comp").requestSubmit()}if(e.key==="Escape"&&RP){e.stopPropagation();setRP(null)}};
   $("#comp").onsubmit=e=>{e.preventDefault();const t=mt.value.trim();if(!t)return;mt.value="";mt.style.height="";send({t,...emOf(t)});if(!isSrv)S.updateDoc(D("chats",cid),{["typ."+me.uid]:0}).catch(()=>{})};
   // sur téléphone, le trombone propose : appareil photo, galerie ou fichier (sur PC, il ouvre directement les fichiers)
-  const att=$("#att"),sendAtt=async f=>{try{const up=await uploadMedia(f,{maxDur:0,any:1});send(up.file?{file:{u:up.url,n:f.name.slice(0,120),sz:f.size}}:up.vid?{vid:up.url,th:up.th}:{img:up.url})}catch(er){toast(esc(er.message||er))}};
+  const att=$("#att"),sendAtt=async f=>{try{const up=await uploadMedia(f,{maxDur:0,any:1});send(up.file?{file:{u:up.url,n:f.name.slice(0,120),sz:f.size}}:up.vid?{vid:up.url,th:up.th}:{img:up.url,...(f.type==="image/gif"?{gif:1}:{})})}catch(er){toast(esc(er.message||er))}};
   att.onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)sendAtt(f)};
   att.parentNode.onclick=e=>{if(e.target===att||!matchMedia("(max-width:760px)").matches)return;e.preventDefault();$("#mt").blur();const d=document.createElement("div");d.className="sheet";
-    d.innerHTML=`<div class="in2"><div class="b" style="margin:0 6px 12px">Envoyer</div><div class="atts"><button data-k="cam">${I("camera")}<b>Caméra</b></button><button data-k="gal">${I("image")}<b>Galerie</b></button><button data-k="file">${I("clip")}<b>Fichier</b></button></div><button class="li mu" data-x>Annuler</button></div>`;
+    d.innerHTML=`<div class="in2"><div class="b" style="margin:0 6px 12px">Envoyer</div><div class="atts"><button data-k="cam">${I("camera")}<b>Caméra</b></button><button data-k="gal">${I("image")}<b>Galerie</b></button><button data-k="gif"><b class="gfi">GIF</b><b>GIF</b></button><button data-k="file">${I("clip")}<b>Fichier</b></button></div><button class="li mu" data-x>Annuler</button></div>`;
     document.body.append(d);PAGE.push(()=>d.remove());d.onclick=async x=>{const k=x.target.closest("[data-k]")?.dataset.k;if(!k){if(x.target===d||x.target.closest("[data-x]"))d.remove();return}d.remove();
-      if(k==="cam"){const r=await storyEdit({cam:1});if(r&&att.isConnected)sendAtt(r.file);return}if(k==="gal")att.accept="image/*,video/*";else att.removeAttribute("accept");att.click()}};
+      if(k==="cam"){const r=await storyEdit({cam:1});if(r&&att.isConnected)sendAtt(r.file);return}if(k==="gif")return gfDraw();if(k==="gal")att.accept="image/*,video/*";else att.removeAttribute("accept");att.click()}};
   // soundboard
   // sons de l'appli enlevés : liste gardée sur le compte (« klaxon,prout ») ; ses propres sons se suppriment vraiment
   let sbLast=0,sbEd=false;const sbHid=()=>new Set(String(LS.get("b_sbh","")).split(",").filter(Boolean));
@@ -874,8 +901,19 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
     const f=$("#emup");if(f)f.onchange=async e=>{const g=e.target.files[0];e.target.value="";if(!g)return;try{if(await addEmoji(g))emBody()}catch(er){toast(esc(er.message||er))}}};
   const emDraw=()=>{const x=$("#emx");if(!x)return;if(!$("#embd")){emQ="";const t=LS.get("b_tone","");x.innerHTML=`<div class="emp"><div class="emh"><input type="search" class="in" id="emq" placeholder="Chercher un emoji…" autocomplete="off" enterkeyhint="search"><button type="button" class="ibtn" data-tone title="Couleur de peau">✋${t}</button></div><div class="emt" hidden>${["","🏻","🏼","🏽","🏾","🏿"].map(v=>`<button type="button" data-tn="${v}">✋${v}</button>`).join("")}</div><div class="emn">${emCats().filter(c=>c[1].length).map(([n])=>`<button type="button" data-go="${n}" title="${n}">${EMI[n]}</button>`).join("")}</div><div id="embd"></div></div>`;
       const q=$("#emq");q.oninput=()=>{emQ=q.value;emBody()};q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#embd .emg button")?.click()}};if(matchMedia("(hover:hover)").matches)q.focus()}emBody()};
-  $("#emb").onclick=()=>{const x=$("#emx");$("#sbx").innerHTML="";emEd=false;if(x.innerHTML)x.innerHTML="";else emDraw()};
-  $("#emx").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if("tone"in b.dataset){const t=$("#emx .emt");t.hidden=!t.hidden;return}
+  $("#emb").onclick=()=>{const x=$("#emx");$("#sbx").innerHTML="";emEd=false;if($("#embd"))x.innerHTML="";else emDraw()};
+  // GIF : les siens (gardés sur le compte), en importer, en créer
+  let gfEd=false;const gfSend=async(f,go)=>{try{const up=await uploadMedia(f);await keepGif(up.url);if(go)send({img:up.url,gif:1});else toast("GIF ajouté ! Touche-le pour l'envoyer.");if($("#gfp"))go?$("#emx").innerHTML="":gfDraw()}catch(er){toast(esc(er.message||er))}};
+  const gfDraw=()=>{const x=$("#emx");if(!x)return;$("#sbx").innerHTML="";const L=(PRIV.gif||[]).filter(g=>VOCU(g.u)).reverse();if(!L.length)gfEd=false;
+    x.innerHTML=`<div class="emp" id="gfp"><div class="emh"><button type="button" class="btn pr sm" data-gf="new">＋ Créer un GIF</button><label class="btn sm">Importer<input type="file" accept="image/gif" hidden></label>${L.length?`<button type="button" class="btn sm ${gfEd?"pr":""}" data-gf="ed">${gfEd?"Terminé":"✏️ Modifier"}</button>`:""}<button type="button" class="ibtn" data-gf="x" title="Fermer" style="margin-left:auto">${I("x")}</button></div>
+      <div class="gfl">${L.length?L.map(g=>`<button type="button" data-gf="go" data-u="${esc(g.u)}"><img src="${esc(g.u)}" loading="lazy" alt="GIF">${gfEd?`<i class="sbdel">✕</i>`:""}</button>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:26px 12px;text-align:center">Tes GIF arriveront ici. Crée le premier, ou garde ceux de tes amis avec ⭐ sur leur message.</div>`}</div></div>`;
+    x.querySelector("input").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.type!=="image/gif")return toast("Choisis un fichier GIF.");if(f.size>8e6)return toast("GIF trop lourd (8 Mo max).");gfSend(f)}};
+  const gfClick=async b=>{const k=b.dataset.gf;if(k==="x")return void($("#emx").innerHTML="");if(k==="ed"){gfEd=!gfEd;return gfDraw()}
+    if(k==="new"){const f=await gifMake();if(f&&att.isConnected)gfSend(f,true);return}
+    if(gfEd){if(await ask("Supprimer ce GIF ?","Il sera enlevé de tes GIF. Les messages déjà envoyés ne changent pas.")){const g=(PRIV.gif||[]).find(g=>g.u===b.dataset.u);PRIV.gif=(PRIV.gif||[]).filter(x=>x!==g);S.setDoc(D("priv",me.uid),{gif:S.arrayRemove(g)},{merge:true}).catch(er=>toast(esc(fbErr(er))));gfDraw()}return}
+    $("#emx").innerHTML="";send({img:b.dataset.u,gif:1})};
+  $("#gfb").onclick=()=>{if($("#gfp"))$("#emx").innerHTML="";else{gfEd=false;gfDraw()}};
+  $("#emx").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.gf)return gfClick(b);if("tone"in b.dataset){const t=$("#emx .emt");t.hidden=!t.hidden;return}
     if("tn"in b.dataset){LS.set("b_tone",b.dataset.tn);$("#emx .emt").hidden=true;$("#emx [data-tone]").textContent="✋"+b.dataset.tn;return emBody()}
     if(b.dataset.go){const q=$("#emq");if(emQ){q.value=emQ="";emBody()}const y=$("#embd"),c=y.querySelector(`[data-c="${b.dataset.go}"]`);if(c)y.scrollTop+=c.getBoundingClientRect().top-y.getBoundingClientRect().top;return}
     if("emed"in b.dataset){emEd=!emEd;return emDraw()}
@@ -885,6 +923,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   list.onclick=async e=>{const b=e.target.closest("button");if(!b){const mm=e.target.closest(".m");if(mm&&matchMedia("(hover:none)").matches){list.querySelectorAll(".m.sel").forEach(x=>x!==mm&&x.classList.remove("sel"));mm.classList.toggle("sel")}return}
     if(b.dataset.voc)return vocPlay(b.dataset.voc,docs.find(x=>x.id===b.dataset.voc)?.voc);if("vocsp"in b.dataset)return vocSpeed();
     if(b.dataset.play){const m=docs.find(x=>x.id===b.dataset.play);playSound(m?.snd)}
+    if(b.dataset.gsv){const m=docs.find(x=>x.id===b.dataset.gsv);if(m)keepGif(m.img).then(ok=>{if(ok){b.remove();toast("GIF gardé dans tes GIF ⭐")}});return}
     if(b.dataset.reply){const m=docs.find(x=>x.id===b.dataset.reply);if(m)setRP(m);b.closest(".m")?.classList.remove("sel")}
     if(b.dataset.goto){const el=list.querySelector(`.m[data-id="${CSS.escape(b.dataset.goto)}"]`);if(!el)return toast("Message trop ancien");el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
     if(b.dataset.re){const[id,em]=b.dataset.re.split("|"),m=docs.find(x=>x.id===id),has=(m?.re?.[em]||[]).includes(me.uid);
@@ -919,6 +958,74 @@ async function uploadMedia(f,o={},onp){const t=toastProg();const p=onp||t.set;
     if(o.any){if(BADEXT.test(f.name))throw Error("Ce type de fichier est bloqué pour la sécurité de tous (programmes et scripts).");if(f.size>CLD.maxRaw)throw Error(`Fichier trop lourd (${sizeLbl(CLD.maxRaw)} max).`);
       const r=await cldUp(f,"raw",p);return{url:r.secure_url,file:1}}
     throw Error("Format de fichier non pris en charge.")}finally{t.done()}}
+// ---------- GIF
+async function keepGif(u){if(!VOCU(u))return false;const L=PRIV.gif||[];if(L.some(g=>g.u===u))return true;if(L.length>=80){toast("Tu as déjà 80 GIF : enlèves-en un d'abord.");return false}
+  const g={u};PRIV.gif=[...L,g];try{await FB.S.setDoc(D("priv",me.uid),{gif:FB.S.arrayUnion(g)},{merge:true});return true}catch(e){PRIV.gif=L;toast(esc(fbErr(e)));return false}}
+// fabrique un fichier GIF : 255 couleurs choisies sur toutes les images, et les points qui ne bougent pas ne sont pas réécrits
+async function gifEnc(F,ms,onp){const w=F[0].width,h=F[0].height,N=w*h,px=i=>F[i].getContext("2d").getImageData(0,0,w,h).data,H=new Uint32Array(32768),st=Math.max(1,Math.floor(F.length/12));
+  for(let f=0;f<F.length;f+=st){const d=px(f);for(let i=0;i<N*4;i+=8)H[(d[i]>>3)<<10|(d[i+1]>>3)<<5|d[i+2]>>3]++;await new Promise(r=>setTimeout(r))}
+  const ch=(c,k)=>k===0?c>>10:k===1?c>>5&31:c&31,mk=L=>{let n=0,mn=[31,31,31],mx=[0,0,0];for(const c of L){n+=H[c];for(let k=0;k<3;k++){const v=ch(c,k);if(v<mn[k])mn[k]=v;if(v>mx[k])mx[k]=v}}const R=mx.map((v,k)=>v-mn[k]),k=R.indexOf(Math.max(...R));return{L,n,k,r:R[k],s:L.length<2?0:n*(R[k]+.5)}};
+  const A=[];for(let c=0;c<32768;c++)if(H[c])A.push(c);const B=[mk(A)];
+  while(B.length<255){let bi=-1,bs=0;B.forEach((b,i)=>{if(b.s>bs){bs=b.s;bi=i}});if(bi<0)break;const b=B[bi],L=b.L.sort((x,y)=>ch(x,b.k)-ch(y,b.k));let a=0,i=0;while(i<L.length-1&&(a+=H[L[i]])<b.n/2)i++;i=Math.min(L.length-1,Math.max(1,i));B.splice(bi,1,mk(L.slice(0,i)),mk(L.slice(i)))}
+  const P=B.map(b=>{let r=0,g=0,u=0;for(const c of b.L){const n=H[c];r+=ch(c,0)*n;g+=ch(c,1)*n;u+=ch(c,2)*n}return[r,g,u].map(v=>Math.min(255,Math.round(v/b.n*8.226)))});
+  const M=new Int16Array(32768).fill(-1),near=c=>{if(M[c]>=0)return M[c];const r=ch(c,0)*8.226,g=ch(c,1)*8.226,b=ch(c,2)*8.226;let bi=0,bd=1e9;for(let i=0;i<P.length;i++){const q=P[i],x=(r-q[0])**2*2+(g-q[1])**2*4+(b-q[2])**2*3;if(x<bd){bd=x;bi=i}}return M[c]=bi};
+  let O=new Uint8Array(1<<20),n=0;const by=(...a)=>{if(n+a.length>O.length){const x=new Uint8Array(O.length*2);x.set(O);O=x}for(const v of a)O[n++]=v},wd=v=>by(v&255,v>>8&255);
+  by(71,73,70,56,57,97);wd(w);wd(h);by(0xF7,0,0);for(let i=0;i<256;i++)by(...(P[i]||[0,0,0]));by(33,255,11,78,69,84,83,67,65,80,69,50,46,48,3,1,0,0,0);
+  const T=new Int16Array(1<<20),ix=new Uint8Array(N),sh=new Uint8ClampedArray(N*3),BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];let acc=0;
+  for(let f=0;f<F.length;f++){const d=px(f);
+    for(let i=0,j=0,k=0;i<N;i++,j+=4,k+=3){const r=d[j],g=d[j+1],b=d[j+2];
+      if(f&&Math.abs(r-sh[k])+Math.abs(g-sh[k+1])+Math.abs(b-sh[k+2])<30){ix[i]=255;continue}
+      sh[k]=r;sh[k+1]=g;sh[k+2]=b;const t=(BY[(i/w&3)<<2|i%w&3]-7.5)*.8,q=v=>{v+=t;return v<0?0:v>255?31:v>>3};ix[i]=near(q(r)<<10|q(g)<<5|q(b))}
+    acc+=ms/10;const cs=Math.max(2,Math.round(acc));acc-=cs;by(33,249,4,f?5:4);wd(cs);by(255,0,44,0,0,0,0);wd(w);wd(h);by(0,8);
+    T.fill(0);let bits=9,nx=258,bf=0,bn=0,bl=[];const em=c=>{bf|=c<<bn;bn+=bits;while(bn>=8){bl.push(bf&255);bf>>>=8;bn-=8;if(bl.length===255){by(255,...bl);bl=[]}}};em(256);let pr=ix[0];
+    for(let i=1;i<N;i++){const c=ix[i],k=pr<<8|c;if(T[k]){pr=T[k];continue}em(pr);if(nx===4096){em(256);T.fill(0);bits=9;nx=258}else{if(nx>=1<<bits)bits++;T[k]=nx++}pr=c}
+    em(pr);em(257);if(bn)bl.push(bf&255);if(bl.length)by(bl.length,...bl);by(0);onp?.((f+1)/F.length);await new Promise(r=>setTimeout(r))}
+  by(59);return new File([O.subarray(0,n)],"burger.gif",{type:"image/gif"})}
+// créer un GIF : filmer, partir d'une vidéo ou de photos, puis texte et vitesse. Rend un fichier, ou null.
+function gifMake(){return new Promise(done=>{const d=document.createElement("div");d.className="gm";document.body.append(d);document.activeElement?.blur();
+  const FPS=12,MAXS=5;let F=[],ms=1000/FPS,ls=null,end=false,busy=false,tm=0,face="user",vu="",seq=0,o={t:"",c:"#ffffff",y:2,sp:1,bo:false};
+  const $$=q=>d.querySelector(q),off=()=>{seq++;clearInterval(tm);ls?.getTracks().forEach(t=>t.stop());ls=null;if(vu){URL.revokeObjectURL(vu);vu=""}};
+  history.pushState({se:1},"",location.href);const onPop=()=>{if(end)return;if($$("[data-home]"))return fin(null,true);history.pushState({se:1},"",location.href);back()};addEventListener("popstate",onPop);const gone=()=>fin(null,true);PAGE.push(gone);
+  const onVis=()=>{if(document.hidden&&ls)home()};document.addEventListener("visibilitychange",onVis);const onKey=e=>{if(e.key==="Escape"&&!$(".modal")){e.stopPropagation();back()}};addEventListener("keydown",onKey,true);
+  function fin(r,popped){if(end)return;end=true;off();removeEventListener("popstate",onPop);removeEventListener("keydown",onKey,true);document.removeEventListener("visibilitychange",onVis);d.remove();if(!popped)history.back();done(r)}
+  const back=async()=>{if(busy)return;if($$("[data-home]"))return fin(null);if($$("#gmt")&&!await ask("Recommencer ?","Ce GIF ne sera pas gardé.","Recommencer"))return;home()};
+  const page=(t,h)=>{d.innerHTML=`<div class="gmi"><header><button class="ibtn" data-b title="Retour">${I("back")}</button><h2>${t}</h2></header>${h}</div>`;$$("[data-b]").onclick=back};
+  const dim=(w,h)=>{const k=Math.min(1,Math.sqrt(1e5/(w*h)));return[Math.max(16,Math.round(w*k)),Math.max(16,Math.round(h*k))]};
+  const grab=(src,w,h,[W,H],mir)=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true}),k=Math.max(W/w,H/h);x.fillStyle="#000";x.fillRect(0,0,W,H);if(mir){x.translate(W,0);x.scale(-1,1)}x.imageSmoothingQuality="high";x.drawImage(src,(W-w*k)/2,(H-h*k)/2,w*k,h*k);return c};
+  function home(){off();F=[];page("Créer un GIF",`<div data-home class="gmc"><button data-g="cam">${I("camera")}<b>Filmer</b><span>${MAXS} secondes max</span></button><label>${I("play")}<b>Depuis une vidéo</b><span>Tu choisis le passage</span><input type="file" id="gmv" accept="video/*" hidden></label><label>${I("image")}<b>Depuis des photos</b><span>De 2 à 20 photos</span><input type="file" id="gmp" accept="image/*" multiple hidden></label></div>`);
+    $$("[data-g=cam]").onclick=()=>CALL?toast("Termine ton appel pour utiliser la caméra."):cam();$$("#gmv").onchange=e=>{const f=e.target.files[0];if(f)vid(f)};$$("#gmp").onchange=e=>{const L=[...e.target.files];if(L.length)pics(L)}}
+  async function cam(){off();const my=seq;page("Filmer",`<div class="gmv"><video playsinline muted autoplay></video><p class="mu" hidden></p></div><div class="gmb"><span class="ibtn" style="visibility:hidden"></span><button class="shut vid" title="Filmer"></button><button class="ibtn" data-flip title="Changer de caméra"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>`);
+    const v=$$("video"),b=$$(".shut");$$("[data-flip]").onclick=()=>{if(F.length)return;face=face==="user"?"environment":"user";cam()};
+    try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:720}},audio:false});if(my!==seq||end)return s.getTracks().forEach(t=>t.stop());ls=s;v.srcObject=s;v.style.transform=face==="user"?"scaleX(-1)":"";await v.play().catch(()=>{})}
+    catch(e){if(my!==seq||end)return;v.hidden=true;const p=$$(".gmv p");p.hidden=false;p.textContent=/NotAllowed|Permission|Security/i.test(e.name+e.message)?"Burger n'a pas le droit d'utiliser la caméra. Autorise-la, puis réessaie.":"Aucune caméra disponible. Pars plutôt d'une vidéo ou de photos.";return}
+    b.onclick=()=>{if(!ls||v.videoWidth<16)return;if(F.length){if(F.length>=4)stop();return}const D=dim(v.videoWidth,v.videoHeight),max=FPS*MAXS;$$(".gmb").classList.add("rec");
+      const sn=()=>{F.push(grab(v,v.videoWidth,v.videoHeight,D,face==="user"));b.style.setProperty("--p",F.length/max*100+"%");if(F.length>=max)stop()};const t0=performance.now(),stop=()=>{clearInterval(tm);ms=Math.max(60,(performance.now()-t0)/Math.max(1,F.length-1));off();edit()};sn();tm=setInterval(sn,1000/FPS)}}
+  async function vid(f){off();const my=seq;vu=URL.createObjectURL(f);page("Choisis le passage",`<div class="gmv"><video playsinline muted autoplay src="${vu}"></video></div><label class="gml">Début : <b id="gms">0:00</b><input type="range" id="gmr" min="0" max="0" step="0.1" value="0"></label><div class="gml">Durée<div class="seg" id="gmd">${[1,2,3,5].map(n=>`<button data-n="${n}" class="${n===3?"on":""}">${n} s</button>`).join("")}</div></div><button class="btn pr" id="gmn" disabled>Continuer</button>`);
+    const v=$$("video"),r=$$("#gmr");let len=3,dur=0;const bad=()=>{if(my===seq&&!end&&!busy){toast("Cette vidéo ne peut pas être lue ici.");home()}};v.onerror=bad;
+    await new Promise(ok=>{v.onloadeddata=ok;setTimeout(ok,15000)});if(my!==seq||end)return;if(!v.videoWidth)return bad();
+    if(!isFinite(v.duration)){v.currentTime=1e7;await new Promise(ok=>{v.ondurationchange=()=>isFinite(v.duration)&&ok();setTimeout(ok,4000)});v.currentTime=0}if(my!==seq||end)return;dur=isFinite(v.duration)?v.duration:5;
+    const span=()=>Math.min(len,dur),fit=()=>{r.max=Math.max(0,dur-span()).toFixed(1);const t=+r.value;$$("#gms").textContent=VT(Math.floor(t))+(t%1?","+Math.round(t%1*10)%10:"")};fit();$$("#gmn").disabled=false;
+    r.oninput=()=>{fit();v.currentTime=+r.value};v.ontimeupdate=()=>{if(!busy&&(v.currentTime>+r.value+span()||v.currentTime<+r.value-.4))v.currentTime=+r.value};v.onended=()=>{if(!busy){v.currentTime=+r.value;v.play().catch(()=>{})}};
+    $$("#gmd").onclick=e=>{const b=e.target.closest("[data-n]");if(!b||busy)return;len=+b.dataset.n;$$("#gmd").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));fit();v.currentTime=+r.value};
+    $$("#gmn").onclick=async()=>{if(busy)return;busy=true;const b=$$("#gmn"),t0=+r.value,n=Math.max(2,Math.round(span()*FPS)),D=dim(v.videoWidth,v.videoHeight);b.disabled=r.disabled=true;v.pause();
+      for(let i=0;i<n;i++){await new Promise(ok=>{let k=0;const g=()=>{if(!k){k=1;v.removeEventListener("seeked",g);ok()}};v.addEventListener("seeked",g);setTimeout(g,1500);v.currentTime=Math.min(dur-.02,t0+i/FPS+.001)});if(end)return;F.push(grab(v,v.videoWidth,v.videoHeight,D));b.textContent=`Préparation… ${Math.round((i+1)/n*100)} %`}
+      busy=false;ms=1000/FPS;off();edit()}}
+  async function pics(L){if(L.length<2)return toast("Choisis au moins 2 photos.");if(L.length>20)toast("Seules les 20 premières photos sont gardées.");const my=seq;let D=null;
+    for(const f of L.slice(0,20)){const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await im.decode();if(my!==seq||end)return;D=D||dim(im.naturalWidth,im.naturalHeight);F.push(grab(im,im.naturalWidth,im.naturalHeight,D))}catch{}finally{URL.revokeObjectURL(u)}}
+    if(F.length<2){F=[];return toast("Ces photos ne peuvent pas être lues.")}ms=500;edit()}
+  const order=()=>o.bo?[...F,...F.slice(1,-1).reverse()]:F;
+  const paint=(x,c)=>{const w=x.canvas.width,h=x.canvas.height;x.drawImage(c,0,0);const t=o.t.trim();if(!t)return;let z=Math.round(w*.13),L;const wrap=()=>{x.font=`800 ${z}px system-ui,"Segoe UI",Roboto,sans-serif`;L=[];for(const p of t.split("\n")){let l="";for(const k of p.split(" ")){const q=l?l+" "+k:k;if(l&&x.measureText(q).width>w*.92){L.push(l);l=k}else l=q}L.push(l)}return L.length*z*1.12<h*.5&&L.every(l=>x.measureText(l).width<=w*.94)};while(!wrap()&&z>12)z--;
+    x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=z*.2;x.strokeStyle=o.c==="#000000"?"#fff":"#000";x.fillStyle=o.c;const H=L.length*z*1.12,y0=o.y===0?z*.35:o.y===1?(h-H)/2:h-H-z*.35;L.forEach((l,i)=>{const y=y0+(i+.5)*z*1.12;x.strokeText(l,w/2,y);x.fillText(l,w/2,y)})};
+  function edit(){const W=F[0].width,H=F[0].height;page("Ton GIF",`<div class="gmv"><canvas id="gmk" width="${W}" height="${H}"></canvas></div><input class="in" id="gmt" maxlength="80" placeholder="Ajoute un texte (facultatif)" autocomplete="off"><div class="gmw"><div class="gmco">${["#ffffff","#ffd93b","#ff4757","#3ecf8e","#4aa3ff","#000000"].map(c=>`<button data-c="${c}" class="${c===o.c?"on":""}" style="background:${c}" title="Couleur"></button>`).join("")}</div><div class="seg" id="gmy">${["Haut","Milieu","Bas"].map((n,i)=>`<button data-y="${i}" class="${i===o.y?"on":""}">${n}</button>`).join("")}</div></div>
+     <div class="gmw"><div class="seg" id="gmx">${[[.5,"Lent"],[1,"Normal"],[2,"Rapide"]].map(([k,n])=>`<button data-s="${k}" class="${k===o.sp?"on":""}">${n}</button>`).join("")}</div><label class="chk"><input type="checkbox" id="gmb" ${o.bo?"checked":""}> Aller-retour</label></div><button class="btn pr" id="gmn">Envoyer le GIF</button>`);
+    const x=$$("#gmk").getContext("2d");let i=0,at=0;const my=++seq,loop=t=>{if(end||my!==seq)return;if(t-at>=ms/o.sp){at=t;const L=order();i=(i+1)%L.length;paint(x,L[i])}requestAnimationFrame(loop)};paint(x,F[0]);requestAnimationFrame(loop);
+    $$("#gmt").value=o.t;$$("#gmt").oninput=e=>{o.t=e.target.value;paint(x,order()[i]||F[0])};$$("#gmb").onchange=e=>o.bo=e.target.checked;const pick=(q,k,fn)=>$$(q).onclick=e=>{const b=e.target.closest("button");if(!b)return;fn(b.dataset[k]);$$(q).querySelectorAll("button").forEach(z=>z.classList.toggle("on",z===b))};
+    pick(".gmco","c",v=>o.c=v);pick("#gmy","y",v=>o.y=+v);pick("#gmx","s",v=>o.sp=+v);
+    $$("#gmn").onclick=async()=>{if(busy)return;busy=true;const b=$$("#gmn");b.disabled=true;d.querySelectorAll("input,.seg button,.gmco button").forEach(z=>z.disabled=true);
+      try{let k=1,f;for(;;){const R=order().map(c=>{const z=document.createElement("canvas");z.width=Math.round(W*k);z.height=Math.round(H*k);const y=z.getContext("2d",{willReadFrequently:true});if(k===1)paint(y,c);else{const q=document.createElement("canvas");q.width=W;q.height=H;paint(q.getContext("2d"),c);y.drawImage(q,0,0,z.width,z.height)}return z});
+          f=await gifEnc(R,ms/o.sp,p=>b.textContent=`Création… ${Math.round(p*100)} %`);if(end)return;if(f.size<7.8e6||k<.5)break;k*=.75}busy=false;fin(f)}
+      catch(e){busy=false;toast("Le GIF n'a pas pu être créé.");edit()}}}
+  home()})}
 // ---------- messages vocaux
 const VOCU=u=>typeof u==="string"&&/^https:\/\/res\.cloudinary\.com\/[\w\-./,]+$/.test(u),VT=x=>{x=Math.max(0,Math.round(x));return`${x/60|0}:${String(x%60).padStart(2,"0")}`};
 let VOC=null,VSP=1,VREC=null;
@@ -1075,6 +1182,7 @@ function profHead(u,mine){return`<div class="prof"><div class="pban" style="back
   <div class="pav" style="box-shadow:0 0 0 3px ${u.col||"transparent"}">${av(u,104)}<i class="pd p-${presOf(u)}" data-pres="${esc(u.id)}"></i>${mine?`<button class="edit" id="peav" title="Changer la photo">${I("camera","s")}</button>`:""}</div>
   <div class="info"><h1 style="margin:0">${esc(u.name)}</h1><div class="mu">@${esc(u.h||"")} · <span class="stl p-${presOf(u)}" data-pres="${esc(u.id)}">${esc(mine&&u.pres==="inv"?"Invisible":presTxt(u))}</span></div>
   ${u.stt||u.ste?`<div class="cst">${esc(u.ste||"")} ${esc(u.stt||"")}</div>`:""}
+  <div class="desc" data-gm="${esc(u.id)}" ${gameOf(u)?"":"hidden"}>${gameBox(u)}</div>
   ${u.bio?`<div class="desc" id="pbio"><span class="k">À propos</span>${linkify(u.bio)}</div>`:""}${bdTxt(u)?`<div class="desc"><span class="k">Anniversaire</span>${bdToday(u)?"🎉 C'est aujourd'hui ! · ":"🎂 "}${bdTxt(u)}</div>`:""}<div id="usoc"></div></div></div>`}
 
 // ---------- appels audio et vidéo entre amis (WebRTC, d'appareil à appareil ; Firestore sert juste à se trouver)
@@ -1575,7 +1683,7 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
     <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","bubl")===k?"on":""}">${n}</button>`).join("")}</div>
     <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label></div></section>
    <section data-ms="pref"><h2>Préférences</h2><div class="panel" style="display:grid;gap:14px">
-    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"]]
+    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"],...(window.burgerDesktop?.game?[["b_game",false,"Montrer aux autres le jeu auquel je joue sur ce PC"]]:[])]
       .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
     ${!APPMODE&&window.Notification?`<button class="btn sm" id="mnot" style="justify-self:start">${I("bell","s")} ${Notification.permission==="granted"?"Notifications activées ✓":"Activer les notifications"}</button>`:""}
     ${APPMODE?"":`<a class="btn sm" href="#/appli" style="justify-self:start">${I("down","s")} Applis PC et Android</a>`}
@@ -1616,7 +1724,7 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
   $("#mbst").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;const k=b.dataset.bs;MEP.bst=k;UC[me.uid]={...(UC[me.uid]||{}),bst:k};$("#mbst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#bprev .bub").className="bub"+(k?" bs-"+k:"");
     FB.S.updateDoc(D("users",me.uid),{bst:k}).then(()=>toast("Style de bulles : "+b.textContent.replace("Salut ! 👋","").trim())).catch(er=>toast(esc(fbErr(er))))};
   $("#mfs").oninput=e=>{LS.set("b_fs",+e.target.value);$("#mfsv").textContent=e.target.value+" %";applyPrefs()};
-  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs()});
+  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs();if(c.dataset.pref==="b_game")gameScan()});
   const mn=$("#mnot");if(mn)mn.onclick=()=>Notification.requestPermission().then(()=>route());
   const bl=$("#mblk");if(bl)users(PRIV.blocked).then(L=>{bl.innerHTML=L.map(x=>`<div class="li">${av(x,32)}<div class="grow">${esc(x.name)}</div><button class="btn sm" data-ub="${x.id}">Débloquer</button></div>`).join("");bl.onclick=e=>{const b=e.target.closest("[data-ub]");if(b)toggleBlock(b.dataset.ub)}});
   const pb=$("#mpwb");if(pb)pb.onclick=async()=>{try{await U.linkWithCredential(me,U.EmailAuthProvider.credential(me.email,$("#mpw").value));toast("Mot de passe enregistré : tu peux te connecter dans les applis.");route()}catch(e){toast(esc(fbErr(e)))}};

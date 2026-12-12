@@ -290,10 +290,17 @@ public class MainActivity extends Activity {
             Sched.schedule(MainActivity.this);
         }
 
+        /** Discussion lue : sa notification s'enlève. */
+        @JavascriptInterface
+        public void clearNotif(String hash) {
+            if (!ours(pageUrl) || hash == null || !hash.startsWith("#/c/")) return;
+            ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(Sched.chatCode(hash));
+        }
+
         @JavascriptInterface
         public void showNotif(String title, String text, String hash) {
             if (!ours(pageUrl)) return;
-            Sched.show(MainActivity.this, 3000 + Math.abs((title + text).hashCode() % 1000), title, text, hash);
+            Sched.show(MainActivity.this, hash != null && hash.startsWith("#/c/") ? Sched.chatCode(hash) : 3000 + Math.abs((title + text).hashCode() % 1000), title, text, hash);
         }
     }
 }

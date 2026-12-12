@@ -81,7 +81,7 @@ final class Sched {
             try { who = str(new JSONObject(http("GET", base + "/users/" + by, null, null, tok)).optJSONObject("fields"), "name"); } catch (Exception ignored) { }
             if ("group".equals(str(f, "type"))) who = who + " · " + (str(f, "name").isEmpty() ? "Groupe" : str(f, "name"));
             String txt = str(last, "t");
-            show(c, 5000 + (cid.hashCode() & 0xfff), who, txt.isEmpty() ? "Nouveau message" : txt, "#/c/" + cid);
+            show(c, chatCode("#/c/" + cid), who, txt.isEmpty() ? "Nouveau message" : txt, "#/c/" + cid);
             seen.put(cid, at);
         }
         s.put("seen", seen);
@@ -110,6 +110,9 @@ final class Sched {
         in.close();
         return b.toString("UTF-8");
     }
+
+    /** Une seule notification par discussion : elle peut être retirée quand la discussion est lue. */
+    static int chatCode(String hash) { return 5000 + (hash.hashCode() & 0xffff); }
 
     static void channel(Context c) {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
