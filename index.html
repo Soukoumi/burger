@@ -323,11 +323,24 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .login{max-width:400px;margin:0 auto;padding:40px 20px}
 .logo-big{width:88px;height:88px;border-radius:24px;background:#000 url(icon-512.png) center/cover;margin:0 auto 14px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{margin-top:3px;accent-color:var(--ac)}
+/* story : appareil photo et texte */
+.mob{display:none!important}.se{position:fixed;inset:0;z-index:49;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.se .stg{position:absolute;left:50%;top:env(safe-area-inset-top);transform:translateX(-50%);width:min(100%,calc((100 * var(--dv) / var(--z,1) - env(safe-area-inset-top)) * .5625));aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#111}
+.se canvas,.se video{width:100%;height:100%;display:block;object-fit:cover;touch-action:none}.se video.mir{transform:scaleX(-1)}
+.se .cer:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:30px;text-align:center;background:#111}
+.se .stop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;z-index:2;pointer-events:none}.se .stop>.ibtn{pointer-events:auto;background:#0009;color:#fff}.se .aa{font-weight:800;font-size:18px}
+.se .sbot{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:2;background:linear-gradient(#0000,#000b)}.se .sbot .btn{flex:1;padding:14px 8px}.se .sbot.cam{justify-content:space-around}.se .sbot .ibtn{background:#0009;color:#fff;width:50px;height:50px}
+.se .shut{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff;background-clip:content-box;padding:5px;flex:none}.se .shut:active{transform:scale(.92)}
+.se .hint:not([hidden]){position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#0008;border-radius:99px;padding:10px 18px;font-weight:600;white-space:nowrap;pointer-events:none}
+.se .bin{position:absolute;left:50%;bottom:9%;width:58px;height:58px;margin-left:-29px;border-radius:50%;display:grid;place-items:center;background:#000a;opacity:0;pointer-events:none;transition:.15s}.se .bin.on{opacity:1}.se .bin.hot{background:#ff4757;transform:scale(1.3)}
+.sw2{position:absolute;inset:0;z-index:3;background:#000b;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;flex-direction:column;gap:12px}.sw2 .row{flex-wrap:nowrap;gap:8px}.sw2 textarea{width:100%;border:0;outline:0;background:none;text-align:center;font-weight:800;line-height:1.25;resize:none;border-radius:16px;padding:12px;user-select:text;-webkit-user-select:text}.sw2 textarea::placeholder{color:#fff8}.sw2 input{width:100%;accent-color:#fff;touch-action:auto}
+.sw2 .cols{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}.sw2 .cols button{aspect-ratio:1;border-radius:50%;border:2px solid #fff6;padding:0;min-width:0}.sw2 .cols .on{border-color:#fff;box-shadow:0 0 0 2px #fff;transform:scale(1.1)}
 /* ===== présentation téléphone : différente du PC ===== */
 :root{--dv:1vh}@supports (height:1dvh){:root{--dv:1dvh}}
 .mtop,.mq,.mnav,.bprev{display:none}
 @media (max-width:760px){
- .desk{display:none!important}
+ .desk{display:none!important}.mob:not([hidden]){display:block!important}
+ #ncam{display:grid!important;place-items:center;gap:8px;width:100%;min-height:200px;margin-top:16px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-size:17px;border:0}#ncam.done{min-height:0;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;padding:12px;font-size:15px}#ncam.done .sm,#ncam.done~#npick{display:none!important}#nprev{text-align:center}#nprev img,#nprev video{max-height:calc(40 * var(--dv) / var(--z,1))!important}#ncam~#npick{min-height:0!important;margin-top:10px!important}#nprev:empty{display:none}#ntxt{width:100%;margin-top:10px;padding:13px}
  html,body{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
  button,a,label,select{touch-action:manipulation}#tabs,.btn,.ibtn,.seg,.mnav{user-select:none;-webkit-user-select:none}
  *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
@@ -390,7 +403,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.5",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.6",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -413,7 +426,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.5";
+const VERSION="1.4.6";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -1408,6 +1421,67 @@ function sharePost(col,p){const link=`${location.origin}${location.pathname}#/p/
       await S.updateDoc(D("chats",b.dataset.to),{last:{t:"↗ Publication partagée",by:me.uid,at:now()},at:now(),["read."+me.uid]:now()});b.textContent="Envoyé ✓";b.disabled=true}catch(er){toast(esc(fbErr(er)))}})})}
 function pPost(col,id){return POSTC[col]?pReel(col,id):pMsgs()}
 
+// ---------- story : appareil photo et texte sur la photo (tout est dessiné dans une image de 1080 × 1920, donc on publie exactement ce qu'on voit)
+const SEC=["#ffffff","#000000","#ff4757","#ff9f43","#feca57","#2ecc71","#1dd1c1","#54a0ff","#a55eea","#ff6bcb"],SEF=["system-ui,sans-serif","Georgia,serif","ui-monospace,Menlo,Consolas,monospace"],SEFN=["Simple","Élégant","Machine"];
+const SEM=["Ombre","Fond","Contour"],seLum=c=>{const n=parseInt(c.slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1e3};
+const seCut=w=>window.Intl?.Segmenter?[...new Intl.Segmenter("fr",{granularity:"grapheme"}).segment(w)].map(x=>x.segment):Array.from(w);
+function seLay(x,t){x.font=`800 ${t.s}px ${SEF[t.f]}`;const M=960,L=[];for(const p of t.t.split("\n")){let l="";for(let w of p.split(/(?<=\s)/)){if(x.measureText((l+w).trimEnd()).width<=M){l+=w;continue}
+    if(l){L.push(l.trimEnd());l=""}if(x.measureText(w.trimEnd()).width<=M){l=w;continue}for(const g of seCut(w)){if(l&&x.measureText(l+g).width>M){L.push(l);l=""}l+=g}}L.push(l.trimEnd())}
+  const W=L.map(l=>x.measureText(l).width),h=t.s*1.25;return{L,W,h,w:Math.max(t.s,...W),H:h*L.length}}
+function seDraw(x,base,T,sel){x.setTransform(1,0,0,1,0,0);x.drawImage(base,0,0);for(const t of T){if(t.hide)continue;const b=seLay(x,t);t.w=b.w;t.h=b.H;x.save();x.translate(t.x,t.y);x.rotate(t.r);x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
+    const p=t.s*.28,y0=-b.H/2;if(t.m===1){x.fillStyle=t.c;x.beginPath();b.L.forEach((l,i)=>{if(!l)return;const X=-b.W[i]/2-p,Y=y0+i*b.h-p*.25,w=b.W[i]+p*2,h=b.h+p*.5,r=t.s*.28;x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()});x.fill()}
+    b.L.forEach((l,i)=>{const y=y0+(i+.5)*b.h;if(t.m===2){x.strokeStyle=seLum(t.c)>140?"#000":"#fff";x.lineWidth=t.s*.16;x.strokeText(l,0,y)}if(t.m===0){x.shadowColor="#000b";x.shadowBlur=t.s*.18;x.shadowOffsetY=t.s*.04}
+      x.fillStyle=t.m===1?(seLum(t.c)>140?"#111":"#fff"):t.c;x.fillText(l,0,y);x.shadowColor="transparent";x.shadowBlur=x.shadowOffsetY=0});
+    if(t===sel){x.setLineDash([18,14]);x.lineWidth=4;x.strokeStyle="#fffc";x.strokeRect(-b.w/2-p*1.6,y0-p,b.w+p*3.2,b.H+p*2);x.setLineDash([])}x.restore()}}
+function seFit(src,sw,sh,mir){const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),cov=Math.max(1080/sw,1920/sh),con=Math.min(1080/sw,1920/sh);x.imageSmoothingQuality="high";
+  const put=(k,s=src)=>x.drawImage(s,(1080-sw*k)/2,(1920-sh*k)/2,sw*k,sh*k);if(mir){x.translate(1080,0);x.scale(-1,1)}
+  if(mir!==undefined||cov/con<1.25)put(cov);else{const m=document.createElement("canvas");m.width=18;m.height=Math.max(1,Math.round(18*sh/sw));m.getContext("2d").drawImage(src,0,0,m.width,m.height);put(cov,m);x.fillStyle="#0006";x.fillRect(0,0,1080,1920);put(con)}return c}
+function storyEdit(o){return new Promise(done=>{if(o.cam&&CALL)return toast("Termine ton appel pour utiliser l'appareil photo."),done(null);
+  const d=document.createElement("div");d.className="se";document.body.append(d);document.activeElement?.blur();let base=o.base||null,T=(o.T||[]).map(t=>({...t})),sel=null,cam=!!o.cam,ls=null,face="environment",end=false,seq=0,dirty=false,draft=null;
+  const $$=q=>d.querySelector(q),camOff=()=>{seq++;ls?.getTracks().forEach(t=>t.stop());ls=null};
+  // le bouton retour du téléphone ferme l'éditeur au lieu de quitter la page
+  history.pushState({se:1},"",location.href);const onPop=()=>{if(end)return;if(draft||!cam){history.pushState({se:1},"",location.href);draft?draft():quit()}else fin(null,true)};addEventListener("popstate",onPop);
+  const onVis=()=>{if(!cam)return;if(document.hidden){if(ls)camOff()}else if(!ls)camOn()};document.addEventListener("visibilitychange",onVis);
+  const gone=()=>fin(null,true);PAGE.push(gone);
+  function fin(r,popped){if(end)return;end=true;camOff();removeEventListener("popstate",onPop);document.removeEventListener("visibilitychange",onVis);d.remove();if(!popped)history.back();done(r)}
+  const quit=()=>dirty||o.cam?ask("Quitter sans garder ?","La photo et le texte seront perdus.","Quitter").then(y=>y&&fin(null)):fin(null);
+  async function camOn(){camOff();const my=seq,er=$$(".cer");if(er)er.hidden=true;try{if(!navigator.mediaDevices?.getUserMedia)throw Error("no");
+      const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920},height:{ideal:1080}},audio:false});if(my!==seq||end)return s.getTracks().forEach(t=>t.stop());
+      ls=s;const v=$$("video");v.srcObject=s;v.classList.toggle("mir",face==="user");await v.play().catch(()=>{})}
+    catch(e){if(my!==seq||end)return;er.hidden=false;er.querySelector("p").textContent=/NotAllowed|Permission|Security/i.test(e.name+e.message)?"Burger n'a pas le droit d'utiliser l'appareil photo. Autorise-le dans les réglages du téléphone, puis réessaie.":/NotFound|no$/i.test(e.name+e.message)?"Aucun appareil photo trouvé.":"L'appareil photo ne répond pas. Ferme les autres applis qui l'utilisent, puis réessaie."}}
+  function showCam(){cam=true;T=[];base=null;dirty=false;d.innerHTML=`<div class="stg"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div class="cer" hidden>${I("camera","l")}<p></p><button class="btn pr" data-re>Réessayer</button></div></div>
+     <div class="stop"><button class="ibtn" data-q title="Fermer">${I("x")}</button></div><div class="sbot cam"><label class="ibtn" title="Galerie">${I("image")}<input type="file" accept="image/*" hidden></label><button class="shut" title="Prendre la photo"></button><button class="ibtn" data-flip title="Changer de caméra"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>`;
+    $$("[data-q]").onclick=()=>fin(null);$$("[data-re]").onclick=camOn;$$("[data-flip]").onclick=()=>{face=face==="user"?"environment":"user";camOn()};$$("input").onchange=e=>{const f=e.target.files[0];if(f)load(f)};
+    $$(".shut").onclick=()=>{const v=$$("video");if(!ls||!v.videoWidth)return;const c=seFit(v,v.videoWidth,v.videoHeight,face==="user");navigator.vibrate?.(15);base=c;showEd()};camOn()}
+  async function load(f){const u=URL.createObjectURL(f),im=new Image();try{await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=u});base=seFit(im,im.naturalWidth,im.naturalHeight);if(!end)showEd()}catch{toast("Image illisible.");if(!cam)fin(null)}finally{URL.revokeObjectURL(u)}}
+  function showEd(){cam=false;camOff();d.innerHTML=`<div class="stg"><canvas width="1080" height="1920"></canvas><div class="hint">Appuie sur la photo pour écrire</div><div class="bin">${I("trash")}</div></div>
+     <div class="stop"><button class="ibtn" data-q title="Fermer">${I("x")}</button><div class="grow"></div><button class="ibtn aa" data-add title="Ajouter du texte">Aa</button></div>
+     <div class="sbot"><button class="btn" data-again>${o.cam?"↺ Reprendre":"Annuler"}</button><button class="btn pr" data-ok>C'est bon ✓</button></div>`;
+    const cv=$$("canvas"),x=cv.getContext("2d"),bin=$$(".bin");let raf=0;const paint=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;seDraw(x,base,T,sel);$$(".hint").hidden=!!T.length||!!draft})};paint();
+    const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*1080,y:(e.clientY-r.top)/r.height*1920}};
+    const hit=p=>{for(let i=T.length-1;i>=0;i--){const t=T[i],a=p.x-t.x,b=p.y-t.y,c=Math.cos(-t.r),s=Math.sin(-t.r),X=a*c-b*s,Y=a*s+b*c;if(Math.abs(X)<t.w/2+50&&Math.abs(Y)<t.h/2+40)return t}return null};
+    const P=new Map();let g=null,tap=null;const two=()=>{const[a,b]=[...P.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,a:Math.atan2(a.y-b.y,a.x-b.x),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+    const inBin=t=>t.y>1640&&Math.abs(t.x-540)<200;
+    const anchor=()=>{if(!sel)return;g.o={x:sel.x,y:sel.y,s:sel.s,r:sel.r};g.p=P.size>1?two():{...[...P.values()][0]}};
+    cv.onpointerdown=e=>{e.preventDefault();tap=null;if(P.size>1)return;try{cv.setPointerCapture(e.pointerId)}catch{}const p=pos(e);P.set(e.pointerId,p);if(P.size===1){sel=hit(p);g={mv:false,s:p}}else{g.mv=true;if(!sel)sel=hit(two())||T[T.length-1]||null}anchor();paint()};
+    cv.onpointermove=e=>{if(!P.has(e.pointerId)||!g)return;const p=pos(e);P.set(e.pointerId,p);if(!g.mv&&Math.hypot(p.x-g.s.x,p.y-g.s.y)<22)return;g.mv=true;if(!sel)return;dirty=true;
+      if(P.size>1){const n=two();sel.s=Math.max(36,Math.min(340,g.o.s*n.d/g.p.d));sel.r=g.o.r+n.a-g.p.a;sel.x=g.o.x+n.x-g.p.x;sel.y=g.o.y+n.y-g.p.y}else{sel.x=g.o.x+p.x-g.p.x;sel.y=g.o.y+p.y-g.p.y}
+      sel.x=Math.max(0,Math.min(1080,sel.x));sel.y=Math.max(60,Math.min(1860,sel.y));const near=Math.round(sel.r/(Math.PI/2))*Math.PI/2;if(P.size>1&&Math.abs(sel.r-near)<.07)sel.r=near;bin.classList.add("on");bin.classList.toggle("hot",P.size===1&&inBin(sel));paint()};
+    cv.onpointerup=cv.onpointercancel=e=>{if(!P.has(e.pointerId))return;const one=P.size===1;P.delete(e.pointerId);if(!one){anchor();return}bin.classList.remove("on");const s=sel;sel=null;
+      if(e.type==="pointerup"&&!g.mv)tap=[s,g.s];else if(s&&bin.classList.contains("hot"))T=T.filter(t=>t!==s);bin.classList.remove("hot");g=null;paint()};
+    cv.onclick=()=>{const t=tap;tap=null;if(t&&!draft)write(t[0],t[1])};
+    function write(t,p){const nw=!t;t=t||{t:"",x:540,y:p?Math.max(200,Math.min(1600,p.y)):800,s:96,r:0,c:"#ffffff",m:0,f:0};const w={...t};t.hide=1;paint();const q=document.createElement("div");q.className="sw2";
+      q.innerHTML=`<div class="row"><button class="btn sm" data-m></button><button class="btn sm" data-f></button><div class="grow"></div><button class="btn sm pr" data-k>OK</button></div><textarea maxlength="150" rows="3" placeholder="Écris ici…"></textarea><input type="range" min="40" max="260" aria-label="Taille du texte"><div class="cols">${SEC.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join("")}</div>`;
+      d.append(q);const ta=q.querySelector("textarea"),rg=q.querySelector("[type=range]");ta.value=w.t;rg.value=w.s;
+      const look=()=>{q.querySelector("[data-m]").textContent=SEM[w.m];q.querySelector("[data-f]").textContent=SEFN[w.f];ta.style.fontFamily=SEF[w.f];ta.style.setProperty("font-size",Math.max(16,Math.min(56,w.s/3.2))+"px","important");const L=seLum(w.c)>140;ta.style.color=w.m===1?(L?"#111":"#fff"):w.c;ta.style.background=w.m===1?w.c:"none";ta.style.webkitTextStroke=w.m===2?"1px "+(L?"#000":"#fff"):"";ta.style.textShadow=w.m===0?"0 1px 5px #000b":"none";
+        q.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===w.c))};look();
+      draft=()=>{draft=null;delete t.hide;const v=ta.value.trim();ta.blur();q.remove();if(v||!nw)dirty=true;if(v){Object.assign(t,{t:v,c:w.c,m:w.m,f:w.f,s:w.s});if(nw)T.push(t)}else if(!nw)T=T.filter(z=>z!==t);paint()};
+      rg.oninput=()=>{w.s=+rg.value;look()};q.onpointerdown=e=>{if(e.target.closest("button"))e.preventDefault()};
+      q.onclick=e=>{const b=e.target.closest("button");if(e.target===q||b?.hasAttribute("data-k"))return draft();if(!b)return;if(b.dataset.c)w.c=b.dataset.c;else if(b.hasAttribute("data-m"))w.m=(w.m+1)%3;else w.f=(w.f+1)%3;look()};ta.focus()}
+    $$("[data-add]").onclick=()=>write(null);$$("[data-q]").onclick=quit;$$("[data-again]").onclick=()=>o.cam?T.length?ask("Reprendre la photo ?","Le texte sera effacé.","Reprendre").then(y=>y&&!end&&showCam()):showCam():quit();
+    $$("[data-ok]").onclick=()=>{const b=$$("[data-ok]");b.disabled=true;seDraw(x,base,T,null);cv.toBlob(bl=>{if(!bl){b.disabled=false;return toast("Impossible de préparer la photo.")}fin({file:new File([bl],"story.jpg",{type:"image/jpeg"}),st:{base,T}})},"image/jpeg",.92)}}
+  if(o.base)showEd();else if(o.file)load(o.file);else showCam()})}
+
 // ---------- publier : story, vidéo, photo, moment de jeu
 function pNew(kind){
   if(!kind){app.innerHTML=`<div class="page"><h1>Publier</h1><div class="pick">
@@ -1418,13 +1492,16 @@ function pNew(kind){
     <p class="xs mu" style="margin-top:18px">Les publications sont visibles par tout le monde sur Burger. Pas de contenu sexuel, choquant ou violent, ni de harcèlement : les publications signalées sont masquées et peuvent être supprimées.</p></div>`;return}
   const T={story:["Nouvelle story","image/*,video/*"],vid:["Nouvelle vidéo","video/*"],img:["Nouvelle photo","image/*"],clip:["Nouveau moment de jeu","video/*,image/*"]}[kind];if(!T)return pNew();
   app.innerHTML=`<div class="page"><div class="row"><a class="ibtn" href="#/new">${I("back")}</a><h1 style="margin:0">${T[0]}</h1></div>
-   <label class="panel" id="npick" style="display:grid;place-items:center;gap:8px;min-height:220px;margin-top:16px;cursor:pointer;text-align:center">${I("plus","l")}<b>Choisir un fichier</b><span class="sm mu">${kind==="img"?"Une image":kind==="story"?"Photo ou vidéo (60 s max)":"Vidéo de 60 s max"}</span><input type="file" id="nf" accept="${T[1]}" hidden></label>
-   <div id="nprev" style="margin-top:12px"></div>${kind==="clip"?`<input class="in" id="ng" maxlength="40" placeholder="Nom du jeu" style="margin-top:12px">`:""}
+   ${kind==="story"?`<button type="button" class="panel mob" id="ncam">${I("camera","l")}<b>Prendre une photo</b><span class="sm">Tu peux écrire dessus juste après</span></button>`:""}<label class="panel" id="npick" style="display:grid;place-items:center;gap:8px;min-height:220px;margin-top:16px;cursor:pointer;text-align:center">${I("plus","l")}<b>Choisir un fichier</b><span class="sm mu">${kind==="img"?"Une image":kind==="story"?"Photo ou vidéo (60 s max)":"Vidéo de 60 s max"}</span><input type="file" id="nf" accept="${T[1]}" hidden></label>
+   <div id="nprev" style="margin-top:12px"></div>${kind==="story"?`<button type="button" class="btn mob" id="ntxt" hidden>✏️ Écrire sur la photo</button>`:""}${kind==="clip"?`<input class="in" id="ng" maxlength="40" placeholder="Nom du jeu" style="margin-top:12px">`:""}
    <textarea class="in" id="nt" rows="3" maxlength="300" placeholder="${kind==="story"?"Un petit texte ? (facultatif)":"Légende (facultatif)"}" style="margin-top:12px;resize:vertical"></textarea>
    <label class="chk" style="margin-top:12px"><input type="checkbox" id="nok"> Ce contenu respecte les règles : rien de sexuel, choquant ou violent, et j'ai le droit de le publier.</label>
    <div class="prog" style="margin-top:12px;display:none" id="npg"><b></b></div><button class="btn pr" id="ngo" style="margin-top:14px;width:100%">Publier</button></div>`;
-  let file=null;$("#nf").onchange=e=>{file=e.target.files[0];if(!file)return;const u=URL.createObjectURL(file);
-    $("#nprev").innerHTML=/^video/.test(file.type)?`<video src="${u}" controls playsinline style="max-width:100%;max-height:420px;border-radius:14px;background:#000"></video>`:`<img src="${u}" style="max-width:100%;max-height:420px;border-radius:14px">`;$("#npick").style.minHeight="0"};
+  let file=null,st=null;const put=f=>{file=f;const u=URL.createObjectURL(file);
+    $("#nprev").innerHTML=/^video/.test(file.type)?`<video src="${u}" controls playsinline style="max-width:100%;max-height:420px;border-radius:14px;background:#000"></video>`:`<img src="${u}" style="max-width:100%;max-height:420px;border-radius:14px">`;$("#npick").style.minHeight="0";const b=$("#ntxt");if(b)b.hidden=!/^image\/(?!gif)/.test(file.type)};
+  $("#nf").onchange=e=>{const f=e.target.files[0];if(!f)return;st=null;put(f)};
+  if(kind==="story"){const mk=async o=>{const r=await storyEdit(o);if(!r||!$("#nprev"))return;st=r.st;put(r.file);$("#ncam").classList.add("done");$("#ncam b").textContent="Prendre une autre photo";app.scrollTop=0};
+    $("#ncam").onclick=()=>mk({cam:1});$("#ntxt").onclick=()=>mk(st||{file})}
   $("#ngo").onclick=async()=>{if(!file)return toast("Choisis d'abord une photo ou une vidéo.");if(!$("#nok").checked)return toast("Coche la case pour confirmer que ça respecte les règles.");
     if(kind==="vid"&&!/^video/.test(file.type))return toast("Choisis une vidéo.");if(kind==="clip"&&!$("#ng").value.trim())return toast("Dis à quel jeu c'est !");
     const b=$("#ngo"),pg=$("#npg");b.disabled=true;pg.style.display="";
