@@ -19,11 +19,11 @@ a{color:var(--ac);text-decoration:none}button,input,textarea,select{font:inherit
 button{cursor:pointer}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
 .ic.s{width:18px;height:18px}.ic.l{width:28px;height:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:10px 17px 12px;border-radius:10px;border:0;background:var(--bg4);box-shadow:inset 0 -3px 0 #00000047;font-weight:650;white-space:nowrap;transition:background .12s}
-.btn:hover{background:color-mix(in srgb,var(--bg4) 86%,#fff)}.btn:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #00000047}.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:11px 17px;border-radius:10px;border:0;background:var(--bg4);font-weight:650;white-space:nowrap;transition:background .12s}
+.btn:hover{background:color-mix(in srgb,var(--bg4) 86%,#fff)}.btn:active{opacity:.75}.btn:disabled{opacity:.5;cursor:default;transform:none}
 .btn.pr{background:var(--ac);color:var(--ona)}.btn.pr:hover{background:color-mix(in srgb,var(--ac) 88%,#fff)}
 .btn.ok{background:#f4f1ea;color:#15120f}.btn.ok:hover{background:#fff}
-.btn.bad{color:var(--bad)}.btn.sm{padding:6px 12px 8px;font-size:13px;border-radius:8px}
+.btn.bad{color:var(--bad)}.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
 .btn:focus-visible,.ibtn:focus-visible,a:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
 .ibtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:0;background:transparent;color:var(--mu);transition:background .15s,color .15s,transform .1s}
 .ibtn:hover{background:var(--bg3);color:var(--tx)}.ibtn:active{transform:scale(.9)}.ibtn.on{color:var(--ac)}
@@ -299,17 +299,26 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .st{display:grid;gap:4px;justify-items:center;width:64px;flex:none;border:0;background:none;color:var(--tx);font-size:11px}
 .st .ring{padding:2px;border-radius:50%;background:var(--ac)}.st .ring.seen{background:var(--line)}
 .st .ring .av{border:2px solid var(--bg2)}
-.sv{position:fixed;inset:0;background:#000;z-index:60;display:grid;place-items:center}
+.sv{position:fixed;inset:0;background:#000;z-index:60;display:grid;grid-template:100%/100%;place-items:center}
 .sv .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:2}.sv .bars i{flex:1;height:3px;background:#ffffff44;border-radius:2px;overflow:hidden}.sv .bars i b{display:block;height:100%;width:0;background:#fff}
 .sv .top{position:absolute;top:22px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:2;color:#fff}
 .sv img,.sv video{max-width:100%;max-height:100%;object-fit:contain}
 .sv .cap{position:absolute;bottom:30px;left:20px;right:20px;text-align:center;color:#fff;text-shadow:0 1px 4px #000;font-size:16px}
-.sv .lk{position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;border:0;border-radius:99px;background:#0008;color:#fff;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:700;font-size:15px}
-.sv .lk .ic{width:26px;height:26px}.sv .lk.on{color:#ff4757}.sv .lk.on .ic{fill:#ff4757;animation:lkpop .3s}@keyframes lkpop{50%{transform:scale(1.35)}}.sv:has(.lk) .cap{left:80px;right:80px}
+.sv .lk{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;border:0;background:none;color:#fff;width:56px;height:56px;display:grid;place-items:center;padding:0}
+.sv .lk .ic{width:34px;height:34px;stroke-width:1.9;filter:drop-shadow(0 1px 3px #000a);transition:transform .12s}.sv .lk:active .ic{transform:scale(.82)}.sv .lk.on .ic{fill:#ff3b4e;stroke:#ff3b4e}
+.sv .lk.pop .ic{animation:lkpop .42s cubic-bezier(.2,1.5,.4,1)}@keyframes lkpop{0%{transform:scale(.4)}45%{transform:scale(1.3)}}.sv .lk i{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6px;color:#ff3b4e;pointer-events:none;animation:lkfly .65s ease-out forwards}.sv .lk i .ic{width:13px;height:13px;fill:#ff3b4e;stroke:none;animation:none;filter:none}@keyframes lkfly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.sv:has(.lk) .cap{left:74px;right:74px}
+.sv .who{position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;border:0;background:none;color:#fff;display:flex;align-items:center;gap:9px;padding:6px 0;max-width:calc(100% - 28px);font-size:14px;font-weight:650;text-align:left;text-shadow:0 1px 4px #000c}.sv .who .ic{width:22px;height:22px;filter:drop-shadow(0 1px 3px #000a)}.sv .who .ic.f{fill:#ff3b4e;stroke:#ff3b4e}
+.sv .who .avs{display:flex}.sv .who .avs .av{border:2px solid #000;box-sizing:content-box;margin-left:-9px}.sv .who .avs .av:first-child{margin-left:0}.sv .who span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sv:has(.who) .cap{bottom:calc(74px + env(safe-area-inset-bottom))}
+.sv .lks{position:absolute;left:0;right:0;bottom:0;max-height:62%;overflow:auto;z-index:4;background:var(--bg2);color:var(--tx);border-radius:14px 14px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom));animation:lksin .18s ease-out}@keyframes lksin{from{transform:translateY(30%);opacity:0}}.sv .lks .h{display:flex;align-items:center;font-weight:750;font-size:16px;padding:0 4px 8px 8px}.sv .lks .li .ic{width:18px;height:18px;fill:#ff3b4e;stroke:#ff3b4e}
+body.calm .sv :is(.lk .ic,.lks){animation:none}body.calm .sv .lk i{display:none}
+.sv~.modal{z-index:65}
+/* PC : la story tient en entier dans la fenêtre, et le nom, les barres et le cœur restent dessus */
+@media (min-width:761px){.sv{container-type:size}.sv>*{--e:max(0px,calc((100cqw - 56.25cqh)/2))}.sv .bars{left:calc(var(--e) + 10px);right:calc(var(--e) + 10px)}.sv .top{left:calc(var(--e) + 12px);right:calc(var(--e) + 12px)}.sv .cap{left:calc(var(--e) + 20px);right:calc(var(--e) + 20px)}.sv .lk{right:calc(var(--e) + 12px)}.sv:has(.lk) .cap{left:calc(var(--e) + 74px);right:calc(var(--e) + 74px)}.sv .who{left:calc(var(--e) + 14px);max-width:calc(100% - 2*var(--e) - 28px)}.sv .lks{left:var(--e);right:var(--e)}}
 .sv .tap{position:absolute;top:70px;bottom:0;width:35%;z-index:1}.sv .tap.l{left:0}.sv .tap.r{right:0}
 /* fil vidéos */
 .reel{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
-.reel .it{height:100%;scroll-snap-align:start;position:relative;display:grid;place-items:center;background:#000}
+.reel .it{height:100%;scroll-snap-align:start;position:relative;display:grid;grid-template:100%/100%;place-items:center;background:#000}
 .reel .it video,.reel .it img{max-width:100%;max-height:100%;object-fit:contain}
 .reel .ov{position:absolute;left:14px;right:84px;bottom:18px;color:#fff;text-shadow:0 1px 4px #000c}
 .reel .ov .game{display:inline-flex;align-items:center;gap:6px;background:#0008;border-radius:999px;padding:3px 10px;font-size:13px;margin-bottom:6px}
@@ -434,7 +443,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.14",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.15",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -457,7 +466,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.14";
+const VERSION="1.4.15";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -613,18 +622,10 @@ const MSN={burger:{n:"Burger",e:"🎶",p:t=>{hit(t,587.3,.34,"bois",{pan:-.12,le
  bulle:{n:"Bulles",e:"💬",p:t=>{drop(t,400,.5,{pan:-.3});drop(t+.085,560,.5,{pan:.3});drop(t+.19,760,.42)}},
  cristal:{n:"Cristal",e:"💎",p:t=>{hit(t,1318.5,.24,"verre",{pan:-.25,wet:.45});hit(t+.09,1975.5,.22,"verre",{pan:.25,wet:.5})}},
  ding:{n:"Ding",e:"🔔",p:t=>{hit(t,1174.7,.4,"verre",{len:1.1,wet:.35});hit(t,1178,.14,"verre",{pan:.3})}},
- carillon:{n:"Carillon",e:"🎐",p:t=>[784,987.8,1174.7,1568].forEach((f,i)=>{hit(t+i*.085,f,.25,"kalimba",{pan:i*.3-.45,wet:.45});hit(t+i*.085,f*2,.05,"verre",{pan:i*.3-.45,wet:.5})})},
- toc:{n:"Toc toc",e:"🚪",p:t=>{for(const[d,f,v]of[[0,205,.7],[.17,196,.85]]){hit(t+d,f,v,"porte",{wet:.3});osc(t+d,[[0,130],[.06,82]],.08,v*.7,{at:.001,wet:.15});nz(t+d,.014,v*.6,1500,.7)}}},
- retro:{n:"Rétro",e:"👾",p:t=>{for(const[d,f,l]of[[0,659.3,.05],[.06,784,.05],[.12,1318.5,.2]]){osc(t+d,f,l,.2,{type:"square",at:.001,hold:.04,lp:5200,wet:.1});osc(t+d,f*1.005,l,.09,{type:"square",at:.001,hold:.04,lp:4000,pan:.4,wet:.1})}}},
- croc:{n:"Croc",e:"🍔",p:t=>{for(const[d,n,v]of[[0,16,1],[.24,12,.75]])for(let i=0;i<n;i++){const u=d+Math.pow(Math.random(),1.6)*.13;nz(t+u,.006+Math.random()*.016,1.5*v*(.35+Math.random()*.65),1100+Math.random()*4200,1.6,"bandpass",{pan:Math.random()*.6-.3,wet:.06})}osc(t,[[0,190],[.07,90]],.07,.3);osc(t+.24,[[0,170],[.07,85]],.07,.22)}},
- // miaou : une voix faite d'ondes pures (aucun souffle, aucun grésillement) ; la bouche s'ouvre sur « mi-a » puis se ferme sur « ou »
- miaou:{n:"Miaou",e:"🐱",p:t=>{const a=ac(),D=.78,N=96,g=a.createGain(),out=OUT(a),w=a.createGain();g.gain.value=1;g.connect(out);w.gain.value=.14;g.connect(w).connect(WET);
-   const at=(P,k)=>{let i=1;while(i<P.length-1&&k>P[i][0])i++;const[x0,y0]=P[i-1],[x1,y1]=P[i],u=Math.min(1,Math.max(0,(k-x0)/(x1-x0)));return y0+(y1-y0)*(1-Math.cos(Math.PI*u))/2};
-   const F0=k=>at([[0,455],[.22,610],[.5,640],[1,395]],k)*(1+.008*Math.sin(k*D*36)*Math.min(1,k*2)),V=k=>at([[0,0],[.2,.55],[.42,1],[.62,.8],[1,0]],k);
-   const M=[[[[0,330],[.4,880],[.62,780],[1,400]],170,1],[[[0,2000],[.4,1500],[.68,1050],[1,760]],240,.5],[[[0,2900],[1,2600]],380,.12]];
-   for(let n=1;n<=9;n++){const f=new Float32Array(N),v=new Float32Array(N);for(let i=0;i<N;i++){const k=i/(N-1),h=F0(k)*n;f[i]=h;let r=.1;for(const[P,b,q]of M)r+=q/(1+((h-at(P,k))/b)**2);v[i]=.5*V(k)*r/n**1.15}v[0]=v[N-1]=0;
-     const x=a.createOscillator(),e=a.createGain();e.gain.value=0;x.frequency.setValueCurveAtTime(f,t,D);e.gain.setValueCurveAtTime(v,t,D);x.connect(e).connect(g);x.start(t);x.stop(t+D+.02)}}}};
-let msnAt=0;function playMsn(force){const m=LS.get("b_msn","burger");if(m==="none"||!force&&Date.now()-msnAt<700)return;msnAt=Date.now();try{
+ toc:{n:"Toc toc",e:"🚪",p:t=>{for(const[d,f,v]of[[0,205,.7],[.17,196,.85]]){hit(t+d,f,v,"porte",{wet:.3});osc(t+d,[[0,130],[.06,82]],.08,v*.7,{at:.001,wet:.15});nz(t+d,.014,v*.6,1500,.7)}}}};
+// un ancien son enlevé (miaou, croc…) redevient celui de Burger
+const msnOf=()=>{const m=String(LS.get("b_msn","burger"));return m==="none"||m.startsWith("u:")||Object.hasOwn(MSN,m)?m:"burger"};
+let msnAt=0;function playMsn(force){const m=msnOf();if(m==="none"||!force&&Date.now()-msnAt<700)return;msnAt=Date.now();try{
   if(String(m).startsWith("u:")){const au=new Audio(m.slice(2));au.volume=Math.min(1,1.3*VOL());au.play().catch(()=>{});return}
   const a=ac();if(a.state==="suspended")a.resume();OUT(a);(MSN[m]||MSN.burger).p(a.currentTime+.03)}catch{}}
 
@@ -699,17 +700,21 @@ function syncFriendPres(){const want=new Set(FR.filter(f=>f.st==="ok").map(f=>f.
 // ---------- « Joue à… » : l'appli PC cherche parmi ces jeux, ou dans les dossiers de jeux (Steam, Epic, Xbox) ; rien n'est envoyé sans ton accord
 const GAMES={"robloxplayerbeta":"Roblox","robloxstudiobeta":"Roblox Studio","valorant-win64-shipping":"VALORANT","league of legends":"League of Legends","lor":"Legends of Runeterra","2xko":"2XKO","fortniteclient-win64-shipping":"Fortnite","rocketleague":"Rocket League","minecraft.windows":"Minecraft","javaw|minecraft":"Minecraft","minecraftdungeons-win64-shipping":"Minecraft Dungeons","gta5":"Grand Theft Auto V","gta5_enhanced":"Grand Theft Auto V","rdr2":"Red Dead Redemption 2","genshinimpact":"Genshin Impact","starrail":"Honkai: Star Rail","zenlesszonezero":"Zenless Zone Zero","bh3":"Honkai Impact 3rd","client-win64-shipping":"Wuthering Waves","osu!":"osu!","overwatch":"Overwatch 2","hearthstone":"Hearthstone","wow":"World of Warcraft","wowclassic":"World of Warcraft Classic","diablo iv":"Diablo IV","sc2_x64":"StarCraft II","cod":"Call of Duty","rainbowsix":"Rainbow Six Siege","rainbowsix_vulkan":"Rainbow Six Siege","r5apex":"Apex Legends","r5apex_dx12":"Apex Legends","fc24":"EA SPORTS FC 24","fc25":"EA SPORTS FC 25","fc26":"EA SPORTS FC 26","ts4_x64":"Les Sims 4","escapefromtarkov":"Escape from Tarkov","among us":"Among Us","fallguys_client_game":"Fall Guys","cs2":"Counter-Strike 2","dota2":"Dota 2","tslgame":"PUBG","destiny2":"Destiny 2","warframe.x64":"Warframe","worldoftanks":"World of Tanks","aces":"War Thunder","trackmania":"Trackmania","dofus":"DOFUS","geometrydash":"Geometry Dash","terraria":"Terraria","stardew valley":"Stardew Valley","eldenring":"Elden Ring","palworld-win64-shipping":"Palworld"},NOGAME=/^(steamworks|steamvr|steam controller|wallpaper|soundpad|voicemod|vtube|obs|blender|aseprite|krita|godot|rpg ?maker|lossless|borderless|displayfusion|crosshair|launcher|epic|directx|unrealengine|ue_|gamesave)/i;
 const GICO={};async function gameIco(b){if(!/^[A-Za-z0-9+\/=]+$/.test(b))return"";if(b in GICO)return GICO[b];try{const im=new Image();im.src="data:image/png;base64,"+b;await im.decode();const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,96,96);let r=c.toDataURL("image/webp",.85);if(r.length>15000)r=c.toDataURL("image/webp",.5);return GICO[b]=r.length<15000?r:""}catch{return GICO[b]=""}}
-let GM=null,GASK=false,GFIRST=true;
-async function gameScan(){if(!me||!MEP||!window.burgerDesktop?.game)return;const ok=LS.get("b_game",null),uid=me.uid;let g=null;
+let GM=null,GASK=false,GFIRST=true,GBUSY=false,GMISS=0;
+// minuterie à part : celle de la page est ralentie (jusqu'à 1 minute) quand la fenêtre est cachée, donc justement pendant qu'on joue
+function steady(ms,f){try{const u=URL.createObjectURL(new Blob([`setInterval(()=>postMessage(0),${ms})`],{type:"text/javascript"})),w=new Worker(u);w.onmessage=f;let iv=0;w.onerror=()=>{iv=iv||setInterval(f,ms)};return()=>{w.terminate();clearInterval(iv);URL.revokeObjectURL(u)}}catch{const iv=setInterval(f,ms);return()=>clearInterval(iv)}}
+async function gameScan(){if(GBUSY)return;GBUSY=true;try{await gameLook()}finally{GBUSY=false}}
+async function gameLook(){if(!me||!MEP||!window.burgerDesktop?.game)return;const ok=LS.get("b_game",null),uid=me.uid;let g=null;
   if(ok!==false){const L=await burgerDesktop.game(Object.keys(GAMES)).catch(()=>null);if(!Array.isArray(L)||me?.uid!==uid)return;
     for(const x of L){const n=GAMES[x.k]||(NOGAME.test(x.n||"")?"":String(x.n||"").replace(/[_\s]+/g," ").trim());if(n){g={n:n.slice(0,40),t:+x.t||now()};const i=typeof x.i==="string"&&x.i?await gameIco(x.i):"";if(i)g.i=i;break}}}
-  if(ok===null){if(g&&!GASK&&here()&&!$(".modal")&&!CALL){GASK=true;LS.set("b_game",await askBox({ic:"🎮",title:"Montrer à quoi tu joues ?",text:`Burger a repéré ${g.n}. Si tu acceptes, le nom et l'image du jeu s'affichent sous ton pseudo pendant que tu joues. Rien d'autre n'est envoyé, et tu peux changer d'avis dans Réglages → Préférences.`,ok:"Oui, montrer",no:"Non"}));gameScan()}return}
+  if(ok===null){if(g&&!GASK&&here()&&!$(".modal")&&!CALL){GASK=true;LS.set("b_game",await askBox({ic:"🎮",title:"Montrer à quoi tu joues ?",text:`Burger a repéré ${g.n}. Si tu acceptes, le nom et l'image du jeu s'affichent sous ton pseudo pendant que tu joues. Rien d'autre n'est envoyé, et tu peux changer d'avis dans Réglages → Préférences.`,ok:"Oui, montrer",no:"Non"}));setTimeout(gameScan,50)}return}
+  if(g)GMISS=0;else if(GM&&ok!==false&&++GMISS<2)return; // la fenêtre d'un jeu peut disparaître un instant (passage en plein écran)
   if(MEP.pres==="inv")g=null;
   if(g?.n===GM?.n&&!!g?.i===!!GM?.i&&!(GFIRST&&!g&&MEP.game)){GFIRST=false;return}
   GFIRST=false;GM=g?{...g,h:now()}:null;MEP.game=GM;UC[uid]=MEP;FB.S.updateDoc(D("users",uid),{game:GM}).catch(()=>{});paintPres(uid)}
 function beat(){if(!me||!MEP||document.hidden&&!APPMODE)return;MEP.seen=now();if(GM){GM={...GM,h:MEP.seen};MEP.game=GM}FB.S.updateDoc(D("users",me.uid),{seen:MEP.seen,...(GM?{"game.h":GM.h}:{})}).catch(()=>{})}
 function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;firstSV=true;
-  GM=null;GFIRST=true;const gs=setInterval(gameScan,20000),g1=setTimeout(gameScan,4000);UNS.push(()=>{clearInterval(gs);clearTimeout(g1);GM=null});
+  GM=null;GFIRST=true;GMISS=0;const gs=window.burgerDesktop?.game?steady(2000,gameScan):()=>{},g1=setTimeout(gameScan,1500);UNS.push(()=>{gs();clearTimeout(g1);GM=null});
   beat();const hb=setInterval(beat,60000),pp=setInterval(()=>paintPres(),30000),vis=()=>{if(!document.hidden)beat()};document.addEventListener("visibilitychange",vis);
   UNS.push(()=>{clearInterval(hb);clearInterval(pp);document.removeEventListener("visibilitychange",vis);for(const id in FRU)FRU[id]();FRU={}});
   // appels reçus : la recherche doit porter sur « m » (membres), sinon les règles Firestore la refusent
@@ -1294,22 +1299,29 @@ function callFull(){const v=$("#crv");if(!v||v.hidden)return;if(document.fullscr
 // ---- partage d'écran (écran entier, fenêtre ou onglet) : remplace l'image envoyée, sans refaire l'appel
 const canShare=()=>!!navigator.mediaDevices?.getDisplayMedia&&APPMODE!=="android"&&!/Android|iPhone|iPad/i.test(navigator.userAgent);
 function callMsg(c){try{if(c.dc?.readyState==="open")c.dc.send(JSON.stringify({sh:c.scr?1:0}))}catch{}}
+// image nette : le meilleur codec que la carte graphique sait faire (sinon VP9), beaucoup de débit, et on garde la pleine définition
+async function shareCodec(cs){const r=x=>/h264/i.test(x.mimeType)?(/profile-level-id=64/i.test(x.sdpFmtpLine)?0:/profile-level-id=4d/i.test(x.sdpFmtpLine)?1:2):/av1/i.test(x.mimeType)?3:/vp9/i.test(x.mimeType)?4:9;
+  const L=cs.filter(x=>/h264|av1|vp9/i.test(x.mimeType)&&!/packetization-mode=0/.test(x.sdpFmtpLine||"")).sort((a,b)=>r(a)-r(b));
+  for(const x of L)try{const i=await navigator.mediaCapabilities.encodingInfo({type:"webrtc",video:{contentType:x.mimeType+(x.sdpFmtpLine?";"+x.sdpFmtpLine:""),width:1920,height:1080,framerate:60,bitrate:12e6}});if(i.supported&&i.powerEfficient)return x}catch{}
+  return L.find(x=>/vp9/i.test(x.mimeType)&&!/profile-id=[1-3]/.test(x.sdpFmtpLine||""))}
+async function shareTune(c){let k;try{k=await shareCodec(c.vs.getParameters().codecs||[])}catch{}
+  for(const cod of k?[k,null]:[null])try{const p=c.vs.getParameters(),e=p.encodings?.[0];if(!e)return;e.maxBitrate=12e6;e.maxFramerate=60;e.priority=e.networkPriority="high";if(cod)e.codec=cod;p.degradationPreference="maintain-resolution";await c.vs.setParameters(p);return}catch{}}
 async function shareScreen(){const c=CALL;if(!c)return;if(c.scr)return stopShare(c);if(!c.t0)return toast("Attends que l'appel soit décroché pour partager ton écran.");
   if(!c.vs||c.dc?.readyState!=="open")return toast(esc(c.peer.name)+" doit mettre Burger à jour (fermer et rouvrir l'appli) pour voir ton écran.");
   if(c.shb)return;c.shb=true;let s;const own=navigator.mediaDevices.getSupportedConstraints().restrictOwnAudio;
-  try{s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:30,max:60},width:{max:1920},height:{max:1080}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(own?{restrictOwnAudio:true}:{})},systemAudio:"include",surfaceSwitching:"include"})}
+  try{s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:60,max:60},width:{max:1920},height:{max:1080}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(own?{restrictOwnAudio:true}:{})},systemAudio:"include",surfaceSwitching:"include"})}
   catch(e){c.shb=false;if(!/NotAllowed|Abort/i.test(e?.name||""))toast("Le partage d'écran n'est pas possible sur cet appareil.");return}
   c.shb=false;if(CALL!==c)return s.getTracks().forEach(t=>t.stop());
   const v=s.getVideoTracks()[0],a=s.getAudioTracks()[0];c.scr=s;v.contentHint="motion";v.onended=()=>stopShare(c);
   try{await c.vs.replaceTrack(v)}catch{stopShare(c);return toast("Le partage d'écran n'a pas pu démarrer.")}
   if(c.scr!==s)return;
-  try{const p=c.vs.getParameters();if(p.encodings?.[0]){p.encodings[0].maxBitrate=6e6;await c.vs.setParameters(p)}}catch{}
+  await shareTune(c);if(c.scr!==s)return;
   // son de ce qui est partagé : mélangé au micro, sauf si la voix de l'autre serait renvoyée en écho
-  if(a&&c.as&&(v.getSettings().displaySurface==="browser"||a.getSettings().restrictOwnAudio===true))try{const x=ac(),o=x.createMediaStreamDestination();x.createMediaStreamSource(new MediaStream(c.ls.getAudioTracks())).connect(o);x.createMediaStreamSource(new MediaStream([a])).connect(o);c.mix=o;await c.as.replaceTrack(o.stream.getAudioTracks()[0])}catch{}
+  if(a&&c.as&&(v.getSettings().displaySurface==="browser"||a.getSettings().restrictOwnAudio===true))try{const x=ac(),o=x.createMediaStreamDestination();x.createMediaStreamSource(new MediaStream(c.ls.getAudioTracks())).connect(o);x.createMediaStreamSource(new MediaStream([a])).connect(o);c.mix=o;await c.as.replaceTrack(o.stream.getAudioTracks()[0]);const p=c.as.getParameters();if(p.encodings?.[0]){p.encodings[0].maxBitrate=16e4;await c.as.setParameters(p)}}catch{}
   else a?.stop();
   callMsg(c);callBar()}
 function stopShare(c){const s=c.scr;if(!s)return;c.scr=null;s.getTracks().forEach(t=>{t.onended=null;t.stop()});
-  if(CALL===c){c.vs?.replaceTrack(c.kind==="video"?c.ls.getVideoTracks()[0]||null:null).catch(()=>{});if(c.mix){c.mix=null;c.as?.replaceTrack(c.ls.getAudioTracks()[0]||null).catch(()=>{})}callMsg(c);callBar()}}
+  if(CALL===c){try{const p=c.vs.getParameters();p.degradationPreference="balanced";c.vs.setParameters(p).catch(()=>{})}catch{}c.vs?.replaceTrack(c.kind==="video"?c.ls.getVideoTracks()[0]||null:null).catch(()=>{});if(c.mix){c.mix=null;c.as?.replaceTrack(c.ls.getAudioTracks()[0]||null).catch(()=>{})}callMsg(c);callBar()}}
 // l'autre commence ou arrête de partager son écran
 function peerShare(c,on){const d=$("#call"),v=$("#crv");if(CALL!==c||!d||!v)return;if(on)toast(esc(c.peer.name)+" partage son écran.");if(c.kind==="video")return;v.hidden=!on;d.classList.toggle("vid",on);
   if(on)v.play().catch(()=>{});else if(document.fullscreenElement===v)document.exitFullscreen().catch(()=>{})}
@@ -1322,6 +1334,7 @@ function callBar(){const c=CALL;if(!c)return;const b=$("#cbar");if(!b)return;
     if(a==="mic"){c.mute=!c.mute;c.ls?.getAudioTracks().forEach(t=>t.enabled=!c.mute);callBar()}
     if(a==="cam"){c.camOff=!c.camOff;c.ls?.getVideoTracks().forEach(t=>t.enabled=!c.camOff);callBar()}}}
 function callStatus(t){const e=$("#cst");if(e)e.textContent=t}
+const hifi=d=>({type:d.type,sdp:d.sdp.replace(/useinbandfec=1(?!;stereo)/g,"useinbandfec=1;stereo=1;sprop-stereo=1")});
 function newPC(c){const pc=new RTCPeerConnection(ICE);c.pc=pc;const{S}=FB;c.ice=[];c.ready=false;
   pc.onicecandidate=e=>{if(!e.candidate)return;const x={c:e.candidate.toJSON()};if(c.ready)S.addDoc(C("calls",c.id,c.dir==="out"?"a":"b"),x).catch(()=>{});else c.ice.push(x)};
   pc.ontrack=e=>{const v=$("#crv");
@@ -1346,7 +1359,7 @@ async function startCall(uid,kind){if(CALL)return toast("Tu es déjà en appel."
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10),c=CALL={id,kind,dir:"out",peer,ls,st:"ring",un:[]};
   callUI(c,peer);callBar();callStatus(presOf(peer)==="off"?"Appel… ("+esc(peer.name)+" est peut-être hors ligne)":"Ça sonne…");if(kind==="video")$("#clv").srcObject=ls;
   c.stopRing=ringTone("out");const pc=newPC(c);
-  try{const of=await pc.createOffer();await pc.setLocalDescription(of);
+  try{const of=hifi(await pc.createOffer());await pc.setLocalDescription(of);
     await S.setDoc(D("calls",id),{from:me.uid,to:uid,m:[me.uid,uid],kind,st:"ring",at:now(),offer:{type:of.type,sdp:of.sdp}});if(CALL!==c)return void S.updateDoc(D("calls",id),{st:"end",end:now()}).catch(()=>{});flushIce(c);listenIce(c)}
   catch(e){toast(esc(fbErr(e)));return endCall("x")}
   c.un.push(S.onSnapshot(D("calls",id),s=>{const d=s.data();if(!d||CALL!==c)return;
@@ -1366,7 +1379,7 @@ async function answerCall(){const c=CALL;if(!c||c.dir!=="in")return;c.stopRing?.
   try{c.ls=await getMedia(c.kind)}catch(e){toast(esc(e.message));return endCall("no")}
   c.st="conn";callBar();callStatus("Connexion…");if(c.kind==="video")$("#clv").srcObject=c.ls;
   const pc=newPC(c);listenIce(c);try{await setRemote(c,c.offer);if(!c.vs){const t=pc.getTransceivers().find(t=>t.receiver.track.kind==="video");if(t){t.direction="sendrecv";t.sender.setStreams?.(c.ls);c.vs=t.sender}}
-    const an=await pc.createAnswer();await pc.setLocalDescription(an);flushIce(c);
+    const an=hifi(await pc.createAnswer());await pc.setLocalDescription(an);flushIce(c);
     await FB.S.updateDoc(D("calls",c.id),{st:"ok",answer:{type:an.type,sdp:an.sdp}})}catch(e){toast(esc(fbErr(e)));endCall()}}
 function endCall(why){const c=CALL;if(!c)return;CALL=null;stopShare(c);c.stopRing?.();clearTimeout(c.timer);clearInterval(c.tick);c.un.forEach(f=>{try{f()}catch{}});
   try{c.pc?.close()}catch{}c.ls?.getTracks().forEach(t=>t.stop());$("#call")?.remove();
@@ -1560,22 +1573,26 @@ const storyLiked=id=>!!MEP?.stl?.[id];
 async function likeStory(id,on){const L={};for(const[k,t]of Object.entries(MEP.stl||{}))if(t>now()-1728e5&&k!==id)L[k]=t;if(on)L[id]=now();const old=MEP.stl;MEP.stl=L;
   try{await FB.S.updateDoc(D("users",me.uid),{stl:L})}catch(e){MEP.stl=old;throw e}}
 async function storyLikes(id){const{S}=FB;try{return(await S.getDocs(S.query(C("users"),S.where("stl."+id,">",0),S.limit(200)))).docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.id!==me.uid&&!blocked(u.id))}catch{return[]}}
-function viewStories(order,ui,by,us){let si=0,tm=null;const seen=LS.get("b_stseen",{});const v=document.createElement("div");v.className="sv";document.body.append(v);
-  const close=()=>{clearTimeout(tm);v.remove();storiesRow()};
-  const show=()=>{clearTimeout(tm);const L=by[order[ui]];if(!L)return close();const s=L[si];if(!s){ui++;si=0;return show()}seen[s.id]=1;LS.set("b_stseen",seen);const u=us[s.by];
+function viewStories(order,ui,by,us){let si=0,an=null;const seen=LS.get("b_stseen",{});const v=document.createElement("div");v.className="sv";document.body.append(v);
+  const stop=()=>{if(an){an.onfinish=null;an.cancel();an=null}},hold=()=>{an?.pause();v.querySelector("video")?.pause()},go=()=>{if(!v.isConnected)return;an?.play();v.querySelector("video")?.play().catch(()=>{})};
+  // ceux qui ont aimé, sur la story elle-même
+  const who=s=>{const e=v.querySelector(".who");if(!e)return;const L=s.lks||[],n=L.length;e.innerHTML=n?`<span class="avs">${L.slice(0,3).map(u=>av(u,28)).join("")}</span><span class="n">${esc(L[0].name)}${n===2?" et "+esc(L[1].name):n>2?` et ${n-1} autres`:""}</span>${I("heart","f")}`:`${I("heart")}<span class="n">Pas encore de j'aime</span>`};
+  const lksOff=()=>{const e=v.querySelector(".lks");if(!e)return false;e.remove();go();return true};
+  const close=()=>{stop();v.remove();storiesRow()};
+  const show=()=>{stop();const L=by[order[ui]];if(!L)return close();const s=L[si];if(!s){ui++;si=0;return show()}seen[s.id]=1;LS.set("b_stseen",seen);const u=us[s.by];
     v.innerHTML=`<div class="bars">${L.map((x,i)=>`<i><b style="width:${i<si?100:0}%"></b></i>`).join("")}</div><div class="top">${av(u,34)}<b>${esc(u.name)}</b><span class="sm" style="opacity:.7">${ago(s.at)}</span><div class="grow"></div>
       ${s.by===me.uid||ADMIN?`<button class="ibtn" data-sdel style="color:#fff">${I("trash")}</button>`:`<button class="ibtn" data-srep style="color:#fff">${I("flag")}</button>`}<button class="ibtn" data-sx style="color:#fff">${I("x")}</button></div>
-      ${s.vid?`<video src="${esc(s.url)}" autoplay playsinline></video>`:`<img src="${esc(s.url)}">`}${s.t?`<div class="cap">${esc(s.t)}</div>`:""}<div class="tap l"></div><div class="tap r"></div>${s.by===me.uid?`<button class="lk" data-who title="Qui a aimé">${I("heart")}<span>…</span></button>`:`<button class="lk ${storyLiked(s.id)?"on":""}" data-slk title="J'aime">${I("heart")}</button>`}`;
-    if(s.by===me.uid)storyLikes(s.id).then(L=>{s.lks=L;const e=v.querySelector("[data-who] span");if(e&&by[order[ui]]?.[si]===s)e.textContent=L.length});
+      ${s.vid?`<video src="${esc(s.url)}" autoplay playsinline></video>`:`<img src="${esc(s.url)}">`}${s.t?`<div class="cap">${esc(s.t)}</div>`:""}<div class="tap l"></div><div class="tap r"></div>${s.by===me.uid?`<button class="who" data-who title="Qui a aimé"></button>`:`<button class="lk ${storyLiked(s.id)?"on":""}" data-slk title="J'aime">${I("heart")}</button>`}`;
+    if(s.by===me.uid)storyLikes(s.id).then(L=>{s.lks=L;if(by[order[ui]]?.[si]===s)who(s)});if(s.lks)who(s);
     const bar=v.querySelectorAll(".bars b")[si],next=()=>{si++;show()};
     if(s.vid){const vd=v.querySelector("video");vd.onended=next;vd.ontimeupdate=()=>bar.style.width=Math.min(100,vd.currentTime/(isFinite(vd.duration)&&vd.duration||60)*100)+"%"}
-    else{bar.style.transition="width 6s linear";requestAnimationFrame(()=>bar.style.width="100%");tm=setTimeout(next,6000)}};
-  v.onclick=e=>{if(e.target.closest("[data-sx]"))return close();if(e.target.closest(".tap.r")){si++;return show()}if(e.target.closest(".tap.l")){if(si>0)si--;else if(ui>0){ui--;si=0}return show()}
-    const L=by[order[ui]],s=L&&L[si];if(!s)return;if(e.target.closest("[data-slk]")){const b=e.target.closest("[data-slk]"),on=!b.classList.contains("on");b.classList.toggle("on",on);return void likeStory(s.id,on).catch(er=>{b.classList.toggle("on",!on);toast(esc(fbErr(er)))})}
-    if(e.target.closest("[data-who]")){const L=s.lks||[];if(!L.length)return toast("Personne n'a encore aimé cette story.");clearTimeout(tm);v.querySelector("video")?.pause();
-      return void modal(`<h2 style="margin-top:0">❤️ ${L.length} j'aime</h2>${L.map(u=>`<a class="li" href="#/u/${esc(u.id)}" data-x>${av(u,36)}<div class="grow b">${esc(u.name)}</div></a>`).join("")}`).addEventListener("click",x=>{if(x.target.closest("a"))close();else show()})}
-    if(e.target.closest("[data-sdel]")){clearTimeout(tm);v.querySelector("video")?.pause();return void ask("Supprimer cette story ?","Elle disparaîtra pour tout le monde.").then(y=>y?FB.S.deleteDoc(D("stories",s.id)).then(close,er=>toast(esc(fbErr(er)))):v.isConnected&&show())}if(e.target.closest("[data-srep]")){clearTimeout(tm);report({k:"post",col:"stories",id:s.id,who:s.by})}};
-  addEventListener("keydown",function k(e){if(!document.body.contains(v))return removeEventListener("keydown",k);if(e.key==="Escape")close();if(e.key==="ArrowRight"){si++;show()}if(e.key==="ArrowLeft"){si=Math.max(0,si-1);show()}});show()}
+    else{an=bar.animate([{width:"0%"},{width:"100%"}],{duration:6000,fill:"forwards"});an.onfinish=next}};
+  v.onclick=e=>{if(e.target.closest("a"))return close();if(v.querySelector(".lks")){if(!e.target.closest(".lks")||e.target.closest("[data-lx]"))lksOff();return}if(e.target.closest("[data-sx]"))return close();if(e.target.closest(".tap.r")){si++;return show()}if(e.target.closest(".tap.l")){if(si>0)si--;else if(ui>0){ui--;si=0}return show()}
+    const L=by[order[ui]],s=L&&L[si];if(!s)return;if(e.target.closest("[data-slk]")){const b=e.target.closest("[data-slk]"),on=!b.classList.contains("on");b.classList.toggle("on",on);b.classList.toggle("pop",on);b.querySelectorAll("i").forEach(x=>x.remove());if(on){navigator.vibrate?.(12);for(let k=0;k<6;k++){const a=-2.6+k*.42,x=document.createElement("i");x.innerHTML=I("heart");x.style.cssText=`--x:${Math.round(Math.cos(a)*44)}px;--y:${Math.round(Math.sin(a)*50)}px;--r:${k*14-35}deg`;b.append(x)}setTimeout(()=>b.querySelectorAll("i").forEach(x=>x.remove()),700)}return void likeStory(s.id,on).catch(er=>{b.classList.toggle("on",!on);toast(esc(fbErr(er)))})}
+    if(e.target.closest("[data-who]")){const L=s.lks||[];if(!L.length)return;hold();const d=document.createElement("div");d.className="lks";
+      d.innerHTML=`<div class="h"><span class="grow">${L.length} j'aime</span><button class="ibtn" data-lx title="Fermer">${I("x")}</button></div>${L.map(u=>`<a class="li" href="#/u/${esc(u.id)}">${av(u,38)}<div class="grow b">${esc(u.name)}</div>${I("heart")}</a>`).join("")}`;v.append(d);return}
+    if(e.target.closest("[data-sdel]")){hold();return void ask("Supprimer cette story ?","Elle disparaîtra pour tout le monde.").then(y=>y?FB.S.deleteDoc(D("stories",s.id)).then(close,er=>toast(esc(fbErr(er)))):go())}if(e.target.closest("[data-srep]")){hold();report({k:"post",col:"stories",id:s.id,who:s.by})}};
+  addEventListener("keydown",function k(e){if(!document.body.contains(v))return removeEventListener("keydown",k);if($(".modal"))return;if(e.key==="Escape")return void(lksOff()||close());if(v.querySelector(".lks"))return;if(e.key==="ArrowRight"){si++;show()}if(e.key==="ArrowLeft"){si=Math.max(0,si-1);show()}});show()}
 
 // ---------- fil vidéos et moments de jeux
 const POSTC={posts:"Vidéos",clips:"Moments de jeux"};
@@ -1777,7 +1794,7 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
     <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","bubl")===k?"on":""}">${n}</button>`).join("")}</div>
     <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label></div></section>
    <section data-ms="pref"><h2>Préférences</h2><div class="panel" style="display:grid;gap:14px">
-    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"],...(window.burgerDesktop?.game?[["b_game",false,"Montrer aux autres le jeu auquel je joue sur ce PC"]]:[])]
+    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"],...(window.burgerDesktop?.game?[["b_game",false,"Montrer aux autres le jeu auquel je joue sur ce PC"]]:[]),...(window.burgerDesktop?.autostart?[["b_auto",false,"Ouvrir Burger quand j'allume le PC (pour recevoir les messages tout de suite)"]]:[])]
       .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
     ${APPMODE==="windows"&&!window.burgerDesktop?.game?`<div class="sm mu">🎮 Pour montrer le jeu auquel tu joues, il faut la nouvelle appli PC. <button class="btn sm" data-nat ${NAT?"":"hidden"}>Télécharger</button></div>`:""}
     ${!APPMODE&&window.Notification?`<button class="btn sm" id="mnot" style="justify-self:start">${I("bell","s")} ${Notification.permission==="granted"?"Notifications activées ✓":"Activer les notifications"}</button>`:""}
@@ -1812,14 +1829,14 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
     if(await save({bd:bd?{d:bd,m:bm,...(by?{y:by}:{})}:null,name:$("#mn").value.trim().slice(0,30)||u.name,bio:$("#mb").value.trim().slice(0,300),...(colN?{col:colN}:{})},"Profil enregistré !"))route()};
   $("#msnd").onchange=e=>LS.set("b_snd",e.target.checked);
   $("#mvol").oninput=e=>{LS.set("b_vol",+e.target.value);$("#mvolv").textContent=e.target.value+" %";if(OG)OG.gain.value=VOL()};$("#mvol").onchange=()=>playSound({id:Object.keys(SB)[0]});
-  const pm=()=>{const v=String(LS.get("b_msn","burger")),o=v.startsWith("u:");$("#mmsn").querySelectorAll("button").forEach(b=>{if(b.dataset.m==="u"){if(o)b.dataset.u=v;b.hidden=!b.dataset.u}b.classList.toggle("on",o?b.dataset.m==="u":b.dataset.m===v)})};pm();
+  const pm=()=>{const v=msnOf(),o=v.startsWith("u:");$("#mmsn").querySelectorAll("button").forEach(b=>{if(b.dataset.m==="u"){if(o)b.dataset.u=v;b.hidden=!b.dataset.u}b.classList.toggle("on",o?b.dataset.m==="u":b.dataset.m===v)})};pm();
   $("#mmsn").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;LS.set("b_msn",b.dataset.m==="u"?b.dataset.u:b.dataset.m);pm();playMsn(true)};
   $("#mmsf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=await addSound(f,{max:5,def:2,name:false});if(!r)return;LS.set("b_msn","u:"+r.u);if($("#mmsn"))pm();playMsn(true);toast("Son des messages changé !")}catch(er){toast(esc(er.message||er))}};
   $("#mlay").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;LS.set("b_lay",b.dataset.l);$("#mlay").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));toast("Présentation : "+b.textContent)};
   $("#mbst").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;const k=b.dataset.bs;MEP.bst=k;UC[me.uid]={...(UC[me.uid]||{}),bst:k};$("#mbst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#bprev .bub").className="bub"+(k?" bs-"+k:"");
     FB.S.updateDoc(D("users",me.uid),{bst:k}).then(()=>toast("Style de bulles : "+b.textContent.replace("Salut ! 👋","").trim())).catch(er=>toast(esc(fbErr(er))))};
   $("#mfs").oninput=e=>{LS.set("b_fs",+e.target.value);$("#mfsv").textContent=e.target.value+" %";applyPrefs()};
-  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs();if(c.dataset.pref==="b_game")gameScan()});
+  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs();if(c.dataset.pref==="b_game")gameScan();if(c.dataset.pref==="b_auto")burgerDesktop.autostart(c.checked).catch(()=>{})});
   const mn=$("#mnot");if(mn)mn.onclick=()=>Notification.requestPermission().then(()=>route());
   const bl=$("#mblk");if(bl)users(PRIV.blocked).then(L=>{bl.innerHTML=L.map(x=>`<div class="li">${av(x,32)}<div class="grow">${esc(x.name)}</div><button class="btn sm" data-ub="${x.id}">Débloquer</button></div>`).join("");bl.onclick=e=>{const b=e.target.closest("[data-ub]");if(b)toggleBlock(b.dataset.ub)}});
   const pb=$("#mpwb");if(pb)pb.onclick=async()=>{try{await U.linkWithCredential(me,U.EmailAuthProvider.credential(me.email,$("#mpw").value));toast("Mot de passe enregistré : tu peux te connecter dans les applis.");route()}catch(e){toast(esc(fbErr(e)))}};
@@ -1888,6 +1905,8 @@ addEventListener("focus",()=>{if(Date.now()-updAt>2*60e3)uiCheck().catch(()=>{})
 {let o=null;try{o=JSON.parse(sessionStorage.getItem("b_upok")||"null");sessionStorage.removeItem("b_upok")}catch{}
   if(o){let n=0;const iv=setInterval(()=>{if(++n>60)return clearInterval(iv);if(!MEP)return;const m=$("#mt");if(o.t&&location.hash===o.h&&!m)return;clearInterval(iv);if(o.t&&m&&!m.value&&location.hash===o.h){m.value=o.t;m.dispatchEvent(new Event("input"))}toast("Burger est à jour ("+VERSION+")")},250)}}
 // le programme installé (PC, Android) est à part : jamais de pop-up tout seul, juste un bouton discret dans Profil quand il en existe un plus récent
+// Burger ne s'ouvre pas tout seul avec Windows, sauf si la personne l'a choisi (l'installateur l'activait d'office : corrigé une fois par version installée)
+(async()=>{if(!window.burgerDesktop?.autostart)return;const st=await burgerDesktop.status();if(LS.get("b_autov","")!==st.v){LS.set("b_autov",st.v);if(!LS.get("b_auto",false)){if(st.autostart)await burgerDesktop.autostart(false);return}}LS.set("b_auto",!!st.autostart)})().catch(()=>{});
 let NAT=null;const natPaint=()=>document.querySelectorAll("[data-nat]").forEach(b=>b.hidden=!NAT);
 async function natCheck(){if(!APPMODE)return;const st=APPMODE==="windows"?await burgerDesktop.status():JSON.parse(BurgerApp.status());
   const v=await fetch("https://soukoumi.github.io/burger/version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),nw=v[APPMODE];NAT=nw&&st?.v&&newer(st.v,nw)?nw:null;natPaint()}

@@ -110,8 +110,6 @@ namespace Burger
                 try { Directory.Delete(Path.Combine(InstallDir, "bin"), true); } catch { }
                 Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Burger.lnk"), dst);
                 Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Burger.lnk"), dst);
-                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
-                    k.SetValue("Burger", "\"" + dst + "\" --hidden");
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Burger"))
                 {
                     k.SetValue("DisplayName", "Burger");

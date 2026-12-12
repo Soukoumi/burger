@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         getWindow().setStatusBarColor(Color.parseColor(BG));
         getWindow().setNavigationBarColor(Color.parseColor(BG));
-        setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor(BG));
         wv = new WebView(this);
@@ -237,6 +237,16 @@ public class MainActivity extends Activity {
         if (hash != null && !opened) startHash = hash;
         else if (hash != null) wv.evaluateJavascript("location.hash=" + org.json.JSONObject.quote(hash), null);
     }
+    /** Boutons de volume : le son normal du téléphone ; celui des appels seulement pendant un appel (ou quand le micro sert). */
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (e.getKeyCode() == android.view.KeyEvent.KEYCODE_VOLUME_UP || e.getKeyCode() == android.view.KeyEvent.KEYCODE_VOLUME_DOWN) {
+            int m = ((AudioManager) getSystemService(AUDIO_SERVICE)).getMode();
+            setVolumeControlStream(m == AudioManager.MODE_IN_COMMUNICATION || m == AudioManager.MODE_IN_CALL ? AudioManager.STREAM_VOICE_CALL : AudioManager.STREAM_MUSIC);
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
     @Override
     protected void onResume() { super.onResume(); Sched.appOpen = true; }
     @Override
