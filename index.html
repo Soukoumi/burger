@@ -136,7 +136,7 @@ a.btn:not(.pr){color:var(--tx)}.inst{margin-top:28px}
 .vrec{display:flex;align-items:center;gap:10px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));flex:none}.vrec .wv{background:var(--bg3);border-radius:22px;height:44px;padding:6px 14px;justify-content:flex-end;color:var(--ac)}.vrec .wv i{opacity:1;flex:none;width:3px}.vrec .rd{width:11px;height:11px;border-radius:50%;background:#ff3b4e;animation:pulse2 1s infinite}@keyframes pulse2{50%{opacity:.25}}.vrec .send{width:44px;height:44px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.comp[hidden]{display:none}
 .cem{width:1.5em;height:1.5em;object-fit:contain;vertical-align:-.4em}.m .big .cem{width:56px;height:56px;vertical-align:middle}.sb .cem,.snd .cem{width:26px;height:26px;vertical-align:middle}
 .emg{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px;padding:4px 12px 8px}.emg button,.emg label{position:relative;border:0;background:none;border-radius:10px;height:42px;font-size:24px;display:grid;place-items:center;cursor:pointer}.emg button:hover,.emg label:hover{background:var(--bg4)}.emg .cem{width:32px;height:32px}
-.emg .sbdel{top:0;right:0}.btn[hidden]{display:none!important}.msgs,#embd,.emp,#clist,#csx{scrollbar-width:thin;scrollbar-color:#ffffff2e transparent}.emp{border-top:1px solid var(--line);background:var(--bg2);height:min(340px,48vh);display:flex;flex-direction:column}#embd{overflow:auto;flex:1;min-height:0}.emh{display:flex;gap:8px;padding:10px 12px 4px;align-items:center}.emh .in{padding:8px 14px;border-radius:99px;min-width:0}.emh .ibtn{font-size:20px;flex:none}.emt{display:flex;justify-content:flex-end;gap:2px;padding:0 12px}.emt[hidden]{display:none}.emt button,.emn button{border:0;background:none;font-size:20px;padding:5px 8px;border-radius:10px}.emn{display:flex;overflow-x:auto;padding:0 8px 4px;border-bottom:1px solid var(--line);flex:none}.emn button{flex:1;opacity:.75}.emt button:hover,.emn button:hover{background:var(--bg4);opacity:1}#csx .b{padding:8px 12px 0}.emp .b{padding:10px 14px 2px;display:flex;align-items:center;gap:10px}
+.emg .sbdel{top:0;right:0}.btn[hidden],.ri[hidden]{display:none!important}#rail .ri.upd{border:0;background:#2ecc71;color:#fff;animation:updp 1.8s ease-in-out infinite}@keyframes updp{50%{box-shadow:0 0 0 6px #2ecc7133}}@media (min-width:761px){.updm{display:none}}.msgs,#embd,.emp,#clist,#csx{scrollbar-width:thin;scrollbar-color:#ffffff2e transparent}.emp{border-top:1px solid var(--line);background:var(--bg2);height:min(340px,48vh);display:flex;flex-direction:column}#embd{overflow:auto;flex:1;min-height:0}.emh{display:flex;gap:8px;padding:10px 12px 4px;align-items:center}.emh .in{padding:8px 14px;border-radius:99px;min-width:0}.emh .ibtn{font-size:20px;flex:none}.emt{display:flex;justify-content:flex-end;gap:2px;padding:0 12px}.emt[hidden]{display:none}.emt button,.emn button{border:0;background:none;font-size:20px;padding:5px 8px;border-radius:10px}.emn{display:flex;overflow-x:auto;padding:0 8px 4px;border-bottom:1px solid var(--line);flex:none}.emn button{flex:1;opacity:.75}.emt button:hover,.emn button:hover{background:var(--bg4);opacity:1}#csx .b{padding:8px 12px 0}.emp .b{padding:10px 14px 2px;display:flex;align-items:center;gap:10px}
 .sb .sbdel,.emg .sbdel{font-style:normal}.emg .sbdel,.sb .sbdel{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bad);color:#fff;font:700 11px/20px system-ui;text-align:center}
 #call.mini{inset:auto 16px 16px auto;width:300px;border-radius:18px;box-shadow:0 12px 40px #000c,0 0 0 1px #ffffff1f;z-index:70}
 #call.mini .stage{flex:none;min-height:64px;cursor:pointer;display:block}#call.mini.vid .stage{height:169px}
@@ -334,6 +334,14 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="main"><div id="app"></div><nav id="tabs"></nav></div>
 <div id="toast"></div>
 <script>
+// mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
+(function(){var BV="1.4.3",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+  var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
+  if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
+  window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
+  document.write('<plaintext style="display:none">')}catch(e){}})();
+</script>
+<script>
 "use strict";
 // écran de chargement : le burger se fait croquer au fil du chargement ; fini = l'appli est prête
 const BOOT={want:0,shown:0,done:false,t:null};
@@ -350,7 +358,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.2";
+const VERSION="1.4.3";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -582,7 +590,7 @@ function rail(){const r=$("#rail");if(!me||!MEP){r.innerHTML="";setBadge(0);retu
    <a class="ri ${h.startsWith("#/feed")?"on":""}" href="#/feed" title="Vidéos">${I("play")}</a>
    <a class="ri ${h.startsWith("#/clips")?"on":""}" href="#/clips" title="Moments de jeux">${I("game")}</a>
    <a class="ri ${h.startsWith("#/amis")?"on":""}" href="#/amis" title="Amis">${I("users")}${nbReq()?`<span class="badge">${nbReq()}</span>`:""}</a>
-   <div style="flex:1"></div>${ADMIN?`<a class="ri ${h.startsWith("#/admin")?"on":""}" href="#/admin" title="Modération">${I("shield")}</a>`:""}
+   <div style="flex:1"></div><button class="ri upd" data-upd title="Mettre à jour Burger" ${UPD?"":"hidden"}>${I("down")}</button>${ADMIN?`<a class="ri ${h.startsWith("#/admin")?"on":""}" href="#/admin" title="Modération">${I("shield")}</a>`:""}
    <a class="ri ${h.startsWith("#/me")?"on":""}" href="#/me" title="Mon profil" style="background:none">${av(MEP,44)}</a>`}
 function tabs(){const t=$("#tabs");if(!me||!MEP){t.innerHTML="";return}const h=location.hash,un=unreadN(),rq=nbReq();
   t.innerHTML=`<a href="#/" class="${h===""||h==="#/"||h.startsWith("#/c/")||h.startsWith("#/amis")?"on":""}">${I("chat")}<span>Messages</span>${un+rq?`<span class="badge">${nb9(un+rq)}</span>`:""}</a>
@@ -682,7 +690,7 @@ async function listHTML(){const ids=CH.flatMap(c=>c.type==="dm"?c.m:c.last?[c.la
    :`<div class="mu sm" style="padding:16px">Pas encore de discussion. Ajoute des amis, puis écris-leur !</div>`}
 async function refreshList(){const b=$("#clist");if(b)b.innerHTML=await listHTML()}
 async function pMsgs(cid){curChat=cid||null;const reqs=nbReq();
-  app.innerHTML=`<div class="split ${cid?"open":""}"><aside class="side"><div class="head"><h1 style="margin:0;flex:1">Messages</h1>
+  app.innerHTML=`<div class="split ${cid?"open":""}"><aside class="side"><div class="head"><h1 style="margin:0;flex:1">Messages</h1><button class="btn sm pr updm" data-upd ${UPD?"":"hidden"}>${I("down","s")} Mettre à jour</button>
      <a class="ibtn" href="#/amis" title="Amis" style="position:relative">${I("users")}${reqs?`<span class="badge" style="position:absolute;top:0;right:0">${reqs}</span>`:""}</a><a class="ibtn" href="#/grp" title="Nouveau groupe">${I("plus")}</a></div>
      <div class="stories" id="stories"></div><div class="scroll" id="clist"></div></aside><section class="chat" id="chatbox">${cid?"":`<div class="empty">${I("chat","l")}<div>Choisis une discussion, ou écris à un ami depuis la page Amis.</div><a class="btn" href="#/amis">${I("users","s")} Mes amis</a></div>`}</section></div>`;
   app.classList.add("full");refreshList();storiesRow();
@@ -1410,7 +1418,7 @@ async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.provi
     ${!pw&&!APPMODE?`<details><summary class="sm" style="cursor:pointer">Te connecter aussi dans les applis</summary><p class="xs mu">Dans les applis, la connexion Google n'est pas possible : choisis un mot de passe ici, puis connecte-toi avec ton e-mail.</p><div class="row" style="flex-wrap:nowrap"><input class="in" type="password" id="mpw" autocomplete="new-password" placeholder="Nouveau mot de passe (6 min.)"><button class="btn pr sm" id="mpwb">OK</button></div></details>`:""}
     <div class="row"><button class="btn" id="mout">${I("out","s")} Se déconnecter</button><button class="btn bad sm" id="mdel">Supprimer mon compte…</button></div>
     <details><summary class="xs mu" style="cursor:pointer">Mon identifiant technique</summary><code class="xs" style="user-select:all">${esc(me.uid)}</code></details></div>
-   <p class="xs mu" style="text-align:center;margin-top:24px">Burger ${VERSION}</p></div>`;
+   <div style="text-align:center;margin-top:24px"><p class="xs mu">Burger ${VERSION}</p><button class="btn sm" data-updask>${I("down","s")} Mettre à jour Burger</button></div></div>`;
   const grid=async t=>{const g=$("#ugrid");g.innerHTML="";if(t==="favs"){const L=(PRIV.favs||[]).slice().reverse();g.innerHTML=L.length?L.map(f=>`<a href="#/p/${f.c}/${f.id}" style="background-image:url('${esc(f.th)}')"></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Appuie sur ⭐ sous une vidéo pour la garder ici.</div>`;return}
     try{const r=await S.getDocs(S.query(C(t),S.where("by","==",me.uid),S.limit(60)));const L=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
       g.innerHTML=L.length?L.map(p=>`<a href="#/p/${t}/${p.id}" style="background-image:url('${esc(p.th||p.url)}')"><span class="k">${p.vid?"▶ ":""}♥ ${p.lk||0} · 💬 ${p.cm||0}</span></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Tu n'as encore rien publié. <a href="#/new">Publier →</a></div>`}catch(e){g.innerHTML=`<div class="mu sm">${esc(fbErr(e))}</div>`}};
@@ -1474,19 +1482,38 @@ async function pAdmin(){if(!ADMIN)return pMsgs();const{S}=FB;app.innerHTML=`<div
 // ---------- page des applis
 function pAppli(){const R="https://soukoumi.github.io/burger/download/";
   app.innerHTML=`<div class="page"><div class="row"><a class="ibtn" href="#/me">${I("back")}</a><h1 style="margin:0">Applis</h1></div>
-   ${APPMODE?`<div class="notice" style="margin:14px 0">Tu es dans l'appli ${APPMODE==="windows"?"Windows":"Android"} (version ${VERSION}). <button class="btn sm" id="updchk">Chercher une mise à jour</button></div>`:""}
+   ${APPMODE?`<div class="notice" style="margin:14px 0">Tu es dans l'appli ${APPMODE==="windows"?"Windows":"Android"} (version ${VERSION}). <button class="btn sm" data-updask>Mettre à jour</button></div>`:""}
    <div class="pick" style="margin-top:14px"><a class="panel" href="${R}Burger.exe" style="color:var(--tx);display:grid;gap:6px">${I("down","l")}<b>Windows</b><span class="sm mu">Appli PC, avec notifications même fermée (à côté de l'horloge).</span></a>
     <a class="panel" href="${R}Burger.apk" style="color:var(--tx);display:grid;gap:6px">${I("down","l")}<b>Android</b><span class="sm mu">Fichier .apk à installer (autorise « sources inconnues » si on te le demande).</span></a>
-    <div class="panel" style="display:grid;gap:6px">${I("down","l")}<b>iPhone</b><span class="sm mu">Dans ton navigateur : bouton Partager → « Sur l'écran d'accueil ».</span></div></div></div>`;
-  const u=$("#updchk");if(u)u.onclick=()=>checkUpdate(true)}
+    <div class="panel" style="display:grid;gap:6px">${I("down","l")}<b>iPhone</b><span class="sm mu">Dans ton navigateur : bouton Partager → « Sur l'écran d'accueil ».</span></div></div></div>`;}
 
 // ---------- styles de bulles
 const BST=[["","Par défaut"],["neon","Néon"],["shine","Brillant ✨"],["rainbow","Arc-en-ciel"],["fire","En feu"],["snow","Neige"],["galaxy","Galaxie"],["ocean","Océan"],["sunset","Coucher de soleil"],["mint","Menthe"],["grape","Raisin"],["glass","Verre"],["hearts","Cœurs"],["dots","Pois"],["paper","Cahier"],["comic","BD"],["dash","Pointillés"],["gold","Cadre doré"],["pixel","Pixel"],
   ["a-cat","Chat"],["a-dog","Chien"],["a-fox","Renard"],["a-panda","Panda"],["a-bunny","Lapin"],["a-frog","Grenouille"],["a-bee","Abeille"],["a-octo","Pieuvre"],["a-dino","Dino"],["a-unicorn","Licorne"]];
 const bsCls=u=>u?.bst&&BST.some(([k])=>k===u.bst)?" bs-"+u.bst:"";
 function bubblePicker(){return`<div class="bsp" id="mbst">${BST.map(([k,n])=>`<button type="button" data-bs="${k}" class="${(MEP.bst||"")===k?"on":""}"><span class="bub${k?" bs-"+k:""}">Salut ! 👋</span>${n}</button>`).join("")}</div>`}
-// ---------- appli : une nouvelle version est en ligne ? (à l'ouverture puis toutes les 6 h)
+// ---------- appli : une nouvelle version est en ligne ?
 const newer=(a,b)=>{const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((y[i]||0)!==(x[i]||0))return(y[i]||0)>(x[i]||0);return false};
+// l'interface se met à jour sans fermer Burger : un bouton apparaît dès qu'une version est prête
+const SITE=APPMODE?"https://soukoumi.github.io/burger/":"./";let UPD=null,updAt=0,updOn=false;
+const updBtn=()=>document.querySelectorAll("[data-upd]").forEach(b=>b.hidden=!UPD);
+async function uiCheck(){updAt=Date.now();const v=await fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json());if(v.ui&&v.sha&&newer(VERSION,v.ui)){UPD=v;updBtn()}return UPD}
+async function doUpdate(){if(updOn)return;if(CALL)return toast("Termine ton appel avant de mettre à jour.");if(VREC)return toast("Envoie ou annule ton vocal avant de mettre à jour.");updOn=true;
+  const d=document.createElement("div");d.className="modal ask";d.innerHTML=`<div class="panel"><div class="aic">🍔</div><h2>Mise à jour…</h2><p class="sm mu">Burger revient dans un instant.</p></div>`;document.body.append(d);
+  try{const v=await uiCheck();if(!v)throw Error("Tu as déjà la dernière version.");
+    const b=await fetch(SITE+"index.html?v="+v.ui+"-"+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("x");return r.arrayBuffer()});
+    const h=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");
+    if(h!==v.sha)throw Error("La mise à jour n'est pas encore tout à fait en ligne. Réessaie dans une minute.");
+    if(CALL)throw Error("Termine ton appel avant de mettre à jour.");
+    sessionStorage.setItem("b_ui",JSON.stringify({v:v.ui,h:new TextDecoder().decode(b)}));sessionStorage.setItem("b_upok",JSON.stringify({h:location.hash,t:$("#mt")?.value||""}));location.reload()}
+  catch(e){updOn=false;d.remove();toast(esc(/^(Tu as|La mise|Termine)/.test(e.message)?e.message:"La mise à jour n'a pas pu être prise. Vérifie ta connexion et réessaie."))}}
+async function updAsk(){try{if(await uiCheck())return doUpdate()}catch{return toast("Impossible de vérifier pour l'instant.")}if(APPMODE)return checkUpdate(true);toast("✅ Tu as la dernière version.")}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-upd],[data-updask]");if(!b)return;e.preventDefault();"upd"in b.dataset?doUpdate():updAsk()});
+setTimeout(()=>uiCheck().catch(()=>{}),12000);setInterval(()=>uiCheck().catch(()=>{}),10*60e3);
+addEventListener("focus",()=>{if(Date.now()-updAt>2*60e3)uiCheck().catch(()=>{})});
+// juste après une mise à jour : on le dit, et le message en cours d'écriture est remis
+{let o=null;try{o=JSON.parse(sessionStorage.getItem("b_upok")||"null");sessionStorage.removeItem("b_upok")}catch{}
+  if(o){let n=0;const iv=setInterval(()=>{if(++n>60)return clearInterval(iv);if(!MEP)return;const m=$("#mt");if(o.t&&location.hash===o.h&&!m)return;clearInterval(iv);if(o.t&&m&&!m.value&&location.hash===o.h){m.value=o.t;m.dispatchEvent(new Event("input"))}toast("✅ Burger est à jour ("+VERSION+")")},250)}}
 async function checkUpdate(manual){if(!APPMODE)return;try{
   const st=APPMODE==="windows"?await burgerDesktop.status():JSON.parse(BurgerApp.status());
   const v=await fetch("https://soukoumi.github.io/burger/version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),nw=v[APPMODE];
