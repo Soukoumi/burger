@@ -13,6 +13,7 @@ public class CheckReceiver extends BroadcastReceiver {
         if (!a.equals(Intent.ACTION_BOOT_COMPLETED) && !a.equals(Intent.ACTION_MY_PACKAGE_REPLACED) && !a.equals(Sched.CHECK)) return;
         final PendingResult r = goAsync();
         final Context c2 = c.getApplicationContext();
+        Live.sync(c2);
         new Thread(new Runnable() { public void run() { try { Sched.check(c2); } catch (Throwable ignored) { } r.finish(); } }).start();
     }
 }

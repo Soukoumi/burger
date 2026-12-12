@@ -20,7 +20,7 @@ import java.net.URL;
 
 /** Appli fermée : vérifie toutes les 15 min s'il y a des messages non lus, et les notifie (une fois chacun). */
 final class Sched {
-    static final String CHANNEL = "messages2"; // « messages » avait le son du téléphone : un canal ne peut plus changer de son une fois créé
+    static final String CHANNEL = "messages3"; // un canal ne peut plus changer une fois créé : nouveau nom pour le son de Burger, puis pour l'écran verrouillé
     static final String CHECK = "io.github.soukoumi.burger.CHECK";
     static final long CHECK_MS = 15L * 60 * 1000;
     static volatile boolean appOpen; // appli ouverte : c'est l'interface qui notifie
@@ -81,6 +81,7 @@ final class Sched {
             try { who = str(new JSONObject(http("GET", base + "/users/" + by, null, null, tok)).optJSONObject("fields"), "name"); } catch (Exception ignored) { }
             if ("group".equals(str(f, "type"))) who = who + " · " + (str(f, "name").isEmpty() ? "Groupe" : str(f, "name"));
             String txt = str(last, "t");
+            if (s.optBoolean("hide")) txt = ""; // la personne ne veut pas montrer le texte
             show(c, chatCode("#/c/" + cid), who, txt.isEmpty() ? "Nouveau message" : txt, "#/c/" + cid);
             seen.put(cid, at);
         }
@@ -111,6 +112,18 @@ final class Sched {
         return b.toString("UTF-8");
     }
 
+    /** Discussion déjà annoncée jusqu'à maintenant. */
+    static synchronized void seen(Context c, String cid) {
+        try {
+            SharedPreferences p = prefs(c);
+            JSONObject s = new JSONObject(p.getString("acc", ""));
+            JSONObject o = s.optJSONObject("seen");
+            if (o == null) s.put("seen", o = new JSONObject());
+            o.put(cid, System.currentTimeMillis());
+            p.edit().putString("acc", s.toString()).apply();
+        } catch (Exception ignored) { }
+    }
+
     /** Une seule notification par discussion : elle peut être retirée quand la discussion est lue. */
     static int chatCode(String hash) { return 5000 + (hash.hashCode() & 0xffff); }
 
@@ -122,8 +135,12 @@ final class Sched {
             ch.setSound(android.net.Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.burger),
                     new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
                             .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+            ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC); // visible sur l'écran verrouillé
+            ch.enableVibration(true);
+            ch.enableLights(true);
             nm.createNotificationChannel(ch);
             nm.deleteNotificationChannel("messages");
+            nm.deleteNotificationChannel("messages2");
         }
     }
 
@@ -139,6 +156,9 @@ final class Sched {
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(pi)
                 .setAutoCancel(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setCategory(Notification.CATEGORY_MESSAGE)
+                .setShowWhen(true)
                 .build();
         ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(code, n);
     }

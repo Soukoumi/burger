@@ -567,7 +567,7 @@ body:not(.dk) #dock{display:none}#rail:empty{background:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.5.5",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.5.6",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -590,12 +590,12 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.5.5";
+const VERSION="1.5.6";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SYNCK=["b_seen","b_snd","b_stseen","b_mute","b_vol","b_lay","b_fs","b_enter","b_nprev","b_calm","b_cpt","b_24","b_msn","b_sbh","b_tone","b_ring"];
+const SYNCK=["b_seen","b_snd","b_stseen","b_mute","b_vol","b_lay","b_fs","b_enter","b_nprev","b_npub","b_calm","b_cpt","b_24","b_msn","b_sbh","b_tone","b_ring"];
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v,nosync)=>{localStorage.setItem(k,JSON.stringify(v));if(!nosync&&SYNCK.includes(k))pushSync(k,v)}};
 // réglages gardés sur l'appareil : envoyés aussi au compte, pour que tous tes appareils restent pareils
 const SYQ={};function pushSync(k,v){SYQ[k]=v;clearTimeout(pushSync.t);pushSync.t=setTimeout(()=>{if(!me||!FB)return;const q={...SYQ};for(const x in SYQ)delete SYQ[x];
@@ -790,12 +790,14 @@ const pairId=(a,b)=>[a,b].sort().join("_");
 
 // Burger est vraiment sous les yeux (ni caché, ni derrière une autre fenêtre)
 let ACT=0,READ=null; // dernier geste dans la fenêtre ; « marquer comme lu » de la discussion ouverte
+// page cachée de l'appli Android : elle ne fait que recevoir les messages
+const BGP=!!window.BurgerApp?.bg?.();if(BGP)try{Object.defineProperty(document,"hidden",{get:()=>true});Object.defineProperty(document,"visibilityState",{get:()=>"hidden"})}catch{}
 const here=()=>!document.hidden&&(APPMODE==="android"||document.hasFocus()||now()-ACT<8000);
 for(const t of["pointermove","pointerdown","keydown","wheel"])addEventListener(t,()=>{const was=here();ACT=now();if(!was)READ?.()},{passive:true,capture:true});
 // une discussion lue : sa notification (Windows, Android ou navigateur) s'enlève
 const NTF={};function clearNotif(hash){try{NTF[hash]?.close();delete NTF[hash];window.burgerDesktop?.clear?.(hash).catch(()=>{});window.BurgerApp?.clearNotif?.(hash)}catch{}}
 // ---------- notifications (appli PC / Android, ou navigateur)
-function notify(title,text,hash,force){if(MEP?.pres==="dnd"&&!force)return;if(!LS.get("b_nprev",true)&&!force)text="Nouveau message";
+function notify(title,text,hash,force,pub){if(MEP?.pres==="dnd"&&!force)return;if(!LS.get("b_nprev",true)&&!force&&!pub)text="Nouveau message";
   // appli sous les yeux : petit message dans l'appli ; sinon notification du système (sans son en double quand Burger joue le sien)
   const seen=here();if(!force&&(seen||!window.BurgerApp))playMsn();
   if(seen&&APPMODE){if(!force)toast(`<b>${esc(title)}</b><br><span class="sm">${esc(text)}</span>`);return}
@@ -812,9 +814,9 @@ async function start(){
   try{await fb();boot(.5)}catch{boot(1);app.innerHTML=`<div class="empty"><div class="logo-big"></div><div>Impossible de se connecter. Vérifie ta connexion internet.</div><button class="btn" onclick="location.reload()">Réessayer</button></div>`;return}
   FB.U.onAuthStateChanged(FB.auth,async u=>{boot(.75);UNS.forEach(f=>f());UNS=[];me=u||null;MEP=null;FR=[];CH=[];SV=[];
     if(u){try{const s=await FB.S.getDoc(D("users",u.uid));MEP=s.exists()?{id:u.uid,...s.data()}:null}catch{}
-      if(MEP){UC[u.uid]=MEP;listen();try{ADMIN=(await FB.S.getDoc(D("admins",u.uid))).exists()}catch{ADMIN=false}}}
+      if(MEP){UC[u.uid]=MEP;listen();listenPub();try{ADMIN=(await FB.S.getDoc(D("admins",u.uid))).exists()}catch{ADMIN=false}}}
     try{window.burgerDesktop?.social?.(!!u).catch(()=>{})}catch{}
-    try{if(window.BurgerApp?.social)BurgerApp.social(u&&MEP?JSON.stringify({k:FBC.apiKey,p:FBC.projectId,uid:u.uid,rt:u.refreshToken}):"")}catch{}
+    appAcc();
     rail();tabs();route();boot(1)})}
 // écoute en direct : amis, discussions, serveurs, données privées
 let firstFR=true,firstCH=true,firstSV=true;
@@ -869,6 +871,14 @@ function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;firstSV=true;
     groupRings();firstCH=false;autoDM();countUnread();tabs();rail();if(!location.hash||location.hash==="#/"||/^#\/c\//.test(location.hash))refreshList()},()=>{}));
   UNS.push(S.onSnapshot(S.query(C("servers"),S.where("m","array-contains",uid)),s=>{SV=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0));for(const x of SV)sfxScan(x.id,x.la,firstSV,v=>OPENC===x.id+"/"+v.ch);firstSV=false;if(OPENC?.includes("/"))READ?.();rail();
     if(/^#\/srv\//.test(location.hash))refreshServer()},()=>{}))}
+// compte donné à l'appli Android pour sa vérification régulière
+function appAcc(){try{if(window.BurgerApp?.social)BurgerApp.social(me&&MEP?JSON.stringify({k:FBC.apiKey,p:FBC.projectId,uid:me.uid,rt:me.refreshToken,hide:!LS.get("b_nprev",true)}):"")}catch{}}
+// un ami publie une story, une vidéo ou une photo : prévenu une fois (pas pour ce qui était déjà là en ouvrant Burger)
+function listenPub(uid=me.uid){if(me?.uid!==uid)return;if(firstFR)return void setTimeout(listenPub,500,uid);const{S}=FB,t0=Math.max(now()-6*36e5,Math.min(now(),+LS.get("b_pubat",0)||now())),seen=new Set(LS.get("b_pubs",[]));
+  for(const col of["stories","posts","clips"]){let first=true;UNS.push(S.onSnapshot(S.query(C(col),S.where("at",">",t0),S.orderBy("at","desc"),S.limit(15)),s=>{const old=first&&!document.hidden;first=false;
+    for(const ch of s.docChanges()){const p=ch.doc.data(),id=ch.doc.id;if(ch.type!=="added"||seen.has(id))continue;seen.add(id);LS.set("b_pubs",[...seen].slice(-60));LS.set("b_pubat",Math.max(+LS.get("b_pubat",0)||0,Math.min(now(),p.at||0)));
+      if(old||p.by===me?.uid||now()-(p.at||0)>6*36e5||!LS.get("b_npub",true)||blocked(p.by)||!isFriend(p.by))continue;
+      user(p.by).then(u=>notify(u.name+(col==="stories"?" a mis une story":p.vid?" a mis une vidéo":" a mis une photo"),String(p.t||"").slice(0,90)||"Appuie pour voir",col==="stories"?"#/":`#/p/${col}/${id}`,false,true)).catch(()=>{})}},()=>{}))}}
 // nombre de messages non lus (pastille de l'appli et de la barre des tâches) : 1, 2… puis +9
 const UNR={},UNK={},nb9=n=>n>9?"+9":n;
 const unreadN=()=>CH.filter(unreadChat).reduce((a,c)=>a+(UNR[c.id]||1),0);
@@ -1491,7 +1501,7 @@ function ringTone(kind){RING?.();let free,au=null,own=!navigator.locks||kind!=="
     if(m.startsWith("u:")){if(!au){au=ringFile(m);au.loop=true;au.onerror=()=>{au=null;if(!stop)RTN.burger.p(a,a.currentTime+.05)};au.play().catch(()=>{})}}else if(m){OUT(a);RTN[m].p(a,t)}
     else{soft(a,t,349.2,.09,2);soft(a,t+.5,440,.08,2.2)}};
   const take=()=>navigator.locks.request("burger-sonnerie",{ifAvailable:true},l=>{if(!l||stop||own)return;own=true;beep();return new Promise(ok=>free=ok)}).catch(()=>{own=true});
-  const bg=kind==="in"&&!!window.BurgerApp&&!here();if(!bg)beep();const rt=setTimeout(()=>{if(bg||!own)beep()},bg?2500:250),iv=setInterval(beep,(RTN[m]?.d||3.8)*1e3),end=()=>{stop=true;au?.pause();free?.();clearTimeout(rt);clearInterval(iv);if(RING===end)RING=null};return RING=end}
+  const bg=kind==="in"&&!!window.BurgerApp&&!here();if(bg&&BurgerApp.quiet?.())return RING=()=>{RING=null};if(!bg)beep();const rt=setTimeout(()=>{if(bg||!own)beep()},bg?2500:250),iv=setInterval(beep,(RTN[m]?.d||3.8)*1e3),end=()=>{stop=true;au?.pause();free?.();clearTimeout(rt);clearInterval(iv);if(RING===end)RING=null};return RING=end}
 async function getMedia(kind){if(!navigator.mediaDevices?.getUserMedia)throw Error("Les appels ne sont pas possibles sur cet appareil.");
   try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:kind==="video"?{facingMode:"user",width:{ideal:1280},height:{ideal:720}}:false})}
   catch(e){throw Error(/NotAllowed|Permission/i.test(e.name+e.message)?"Autorise le micro"+(kind==="video"?" et la caméra":"")+" pour appeler.":/NotFound/i.test(e.name)?(kind==="video"?"Aucune caméra ou aucun micro trouvé.":"Aucun micro trouvé."):"Micro ou caméra indisponible.")}}
@@ -2277,7 +2287,7 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
     <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","bubl")===k?"on":""}">${n}</button>`).join("")}</div>
     <label class="sm" style="display:grid;gap:6px"><span>Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b></span><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label></div></section>
    <section data-ms="pref"><h2>Préférences</h2><div class="panel" style="display:grid;gap:14px">
-    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"],...(window.burgerDesktop?.game?[["b_game",false,"Montrer aux autres le jeu auquel je joue sur ce PC"]]:[]),...(window.burgerDesktop?.autostart?[["b_auto",false,"Ouvrir Burger quand j'allume le PC (pour recevoir les messages tout de suite)"]]:[])]
+    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_npub",true,"Me prévenir quand un ami met une story ou une vidéo"],...(window.BurgerApp?.live?[["b_live",true,"Recevoir les messages tout de suite, même appli fermée"]]:[]),["b_calm",false,"Réduire les animations"],...(window.burgerDesktop?.game?[["b_game",false,"Montrer aux autres le jeu auquel je joue sur ce PC"]]:[]),...(window.burgerDesktop?.autostart?[["b_auto",false,"Ouvrir Burger quand j'allume le PC (pour recevoir les messages tout de suite)"]]:[])]
       .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
     ${APPMODE==="windows"&&!window.burgerDesktop?.game?`<div class="sm mu">🎮 Pour montrer le jeu auquel tu joues, il faut la nouvelle appli PC. <button class="btn sm" data-nat ${NAT?"":"hidden"}>Télécharger</button></div>`:""}
     ${!APPMODE&&window.Notification?`<button class="btn sm" id="mnot" style="justify-self:start">${I("bell","s")} ${Notification.permission==="granted"?"Notifications activées ✓":"Activer les notifications"}</button>`:""}
@@ -2324,7 +2334,7 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
   $("#mbst").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;const k=b.dataset.bs;MEP.bst=k;UC[me.uid]={...(UC[me.uid]||{}),bst:k};$("#mbst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#bprev .bub").className="bub"+(k?" bs-"+k:"");
     FB.S.updateDoc(D("users",me.uid),{bst:k}).then(()=>toast("Style de bulles : "+b.textContent.replace("Salut ! 👋","").trim())).catch(er=>toast(esc(fbErr(er))))};
   $("#mfs").oninput=e=>{LS.set("b_fs",+e.target.value);$("#mfsv").textContent=e.target.value+" %";applyPrefs()};
-  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs();if(c.dataset.pref==="b_game")gameScan();if(c.dataset.pref==="b_auto")burgerDesktop.autostart(c.checked).catch(()=>{})});
+  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs();if(c.dataset.pref==="b_game")gameScan();if(c.dataset.pref==="b_nprev")appAcc();if(c.dataset.pref==="b_live"){BurgerApp.live(c.checked);if(c.checked)BurgerApp.askFree()}if(c.dataset.pref==="b_auto")burgerDesktop.autostart(c.checked).catch(()=>{})});
   const mn=$("#mnot");if(mn)mn.onclick=()=>Notification.requestPermission().then(()=>route());
   const bl=$("#mblk");if(bl)users(PRIV.blocked).then(L=>{bl.innerHTML=L.map(x=>`<div class="li">${av(x,32)}<div class="grow">${esc(x.name)}</div><button class="btn sm" data-ub="${x.id}">Débloquer</button></div>`).join("");bl.onclick=e=>{const b=e.target.closest("[data-ub]");if(b)toggleBlock(b.dataset.ub)}});
   const cp=$("#mchp");if(cp)cp.onclick=()=>pw?changePw():newPw();
@@ -2404,6 +2414,9 @@ function natAsk(){if($(".modal"))return;const pc=APPMODE==="windows",d=document.
    <div class="row"><button class="btn pr" id="updgo">Télécharger</button><button class="btn" id="updno">Plus tard</button></div></div>`;
   document.body.append(d);$("#updno").onclick=()=>d.remove();
   $("#updgo").onclick=async()=>{$("#updgo").disabled=true;try{if(pc){if(!await burgerDesktop.update())throw 0}else BurgerApp.update()}catch{toast("Le téléchargement n'a pas pu démarrer. Réessaie plus tard.")}d.remove()}}
+// Android : pour que les messages arrivent écran verrouillé, le téléphone doit laisser Burger travailler en arrière-plan (demandé une fois)
+if(window.BurgerApp?.askFree&&!BGP)setTimeout(async function q(){try{const s=JSON.parse(BurgerApp.status());if(!me||!MEP||LS.get("b_live",true)===false||s.free||LS.get("b_freeq",false))return;if(!here()||$(".modal")||CALL)return setTimeout(q,20000);LS.set("b_freeq",true);
+  if(await askBox({title:"Recevoir les messages tout de suite ?",text:"Ton téléphone va te demander de laisser Burger ouvert en arrière-plan. Comme ça les messages arrivent même écran verrouillé.",ok:"D'accord",no:"Plus tard"}))BurgerApp.askFree()}catch{}},6000);
 // appli PC : un court silence au lancement, pour que Burger soit tout de suite dans le mélangeur de volume de Windows
 if(APPMODE==="windows")try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();g.gain.value=0;o.connect(g).connect(a.destination);o.start();setTimeout(()=>a.close(),1500)}catch{}
 if(APPMODE){const c=()=>natCheck().catch(()=>{});setTimeout(c,3000);setInterval(c,6*3600e3)}
