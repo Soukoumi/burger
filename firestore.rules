@@ -132,6 +132,12 @@ service cloud.firestore {
       allow delete: if signed() && (resource.data.from == me() || resource.data.to == me());
     }
 
+    match /links/{c} {
+      allow get, delete: if c.size() == 40;
+      allow create: if signed() && c.size() == 40 && request.resource.data.uid == me()
+        && request.resource.data.keys().hasOnly(['uid', 't', 'at']);
+    }
+
     match /reports/{r} {
       allow create: if ok() && request.resource.data.by == me();
       allow read, delete: if admin();
