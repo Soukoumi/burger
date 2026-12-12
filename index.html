@@ -322,7 +322,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.2.0";
+const VERSION="1.2.1";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -449,8 +449,10 @@ function beat(){if(!me||!MEP||document.hidden&&!APPMODE)return;MEP.seen=now();FB
 function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;
   beat();const hb=setInterval(beat,60000),pp=setInterval(()=>paintPres(),30000),vis=()=>{if(!document.hidden)beat()};document.addEventListener("visibilitychange",vis);
   UNS.push(()=>{clearInterval(hb);clearInterval(pp);document.removeEventListener("visibilitychange",vis);for(const id in FRU)FRU[id]();FRU={}});
-  UNS.push(S.onSnapshot(S.query(C("calls"),S.where("to","==",uid),S.where("st","==","ring")),s=>{s.docChanges().forEach(ch=>{if(ch.type!=="added")return;const c={id:ch.doc.id,...ch.doc.data()};
-    if(now()-(c.at||0)<45000)incomingCall(c)})},()=>{}));
+  // appels reçus : la recherche doit porter sur « m » (membres), sinon les règles Firestore la refusent
+  UNS.push(S.onSnapshot(S.query(C("calls"),S.where("m","array-contains",uid)),s=>{s.docChanges().forEach(ch=>{if(ch.type!=="added")return;const c={id:ch.doc.id,...ch.doc.data()};
+    if(now()-(c.at||0)>(c.st==="ok"?12*36e5:6e5))return void S.deleteDoc(D("calls",c.id)).catch(()=>{});
+    if(c.to===uid&&c.st==="ring"&&now()-(c.at||0)<60000)incomingCall(c)})},e=>console.error("appels",e?.code||e)));
   UNS.push(S.onSnapshot(D("priv",uid),s=>{PRIV={blocked:[],favs:[],...(s.exists()?s.data():{})};
     if(PRIV.look&&JSON.stringify(PRIV.look)!==JSON.stringify(myLook())){LS.set("b_look",PRIV.look);applyLook(PRIV.look)}pullSync(PRIV.sync)},()=>{}));
   // mon profil modifié sur un autre appareil : mis à jour ici aussi
@@ -827,38 +829,45 @@ function newPC(c){const pc=new RTCPeerConnection(ICE);c.pc=pc;const{S}=FB;c.ice=
   pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==="connected")connected();
     if(s==="failed")callStatus("Connexion impossible (réseau trop restrictif).");if(s==="failed"||s==="closed")setTimeout(()=>CALL===c&&endCall(),2500)};
   c.ls.getTracks().forEach(t=>pc.addTrack(t,c.ls));
-  c.un.push(S.onSnapshot(C("calls",c.id,c.dir==="out"?"b":"a"),s=>s.docChanges().forEach(ch=>{if(ch.type==="added")pc.addIceCandidate(ch.doc.data().c).catch(()=>{})}),()=>{}));
-  return pc}
+  c.rq=[];return pc}
+// infos réseau de l'autre : écoutées une fois l'appel créé (sinon refusées), gardées de côté tant que sa réponse n'est pas arrivée
+function listenIce(c){const{S}=FB;c.un.push(S.onSnapshot(C("calls",c.id,c.dir==="out"?"b":"a"),s=>s.docChanges().forEach(ch=>{if(ch.type!=="added")return;const x=ch.doc.data().c;
+  if(c.pc.remoteDescription)c.pc.addIceCandidate(x).catch(()=>{});else c.rq.push(x)}),e=>console.error("appel réseau",e?.code||e)))}
+async function setRemote(c,d){await c.pc.setRemoteDescription(d);c.rq.splice(0).forEach(x=>c.pc.addIceCandidate(x).catch(()=>{}))}
 function flushIce(c){c.ready=true;c.ice.forEach(x=>FB.S.addDoc(C("calls",c.id,c.dir==="out"?"a":"b"),x).catch(()=>{}));c.ice=[]}
 function connected(){const c=CALL;if(!c||c.t0)return;c.t0=now();c.st="ok";c.stopRing?.();const d=$("#call");if(d)d.classList.remove("wait","ring");callBar();
   c.tick=setInterval(()=>callStatus(durLbl((now()-c.t0)/1000)),1000);callStatus("0 s")}
 async function startCall(uid,kind){if(CALL)return toast("Tu es déjà en appel.");if(!isFriend(uid))return toast("Tu peux appeler seulement tes amis.");
   const peer=await user(uid,true),{S}=FB;let ls;try{ls=await getMedia(kind)}catch(e){return toast(esc(e.message))}
+  if(CALL){ls.getTracks().forEach(t=>t.stop());if(CALL.dir==="in"&&CALL.peer.id===uid&&!CALL.answered)answerCall();return} // l'autre a appelé entre-temps : on décroche
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10),c=CALL={id,kind,dir:"out",peer,ls,st:"ring",un:[]};
   callUI(c,peer);callBar();callStatus(presOf(peer)==="off"?"Appel… ("+esc(peer.name)+" est peut-être hors ligne)":"Ça sonne…");if(kind==="video")$("#clv").srcObject=ls;
   c.stopRing=ringTone("out");const pc=newPC(c);
   try{const of=await pc.createOffer();await pc.setLocalDescription(of);
-    await S.setDoc(D("calls",id),{from:me.uid,to:uid,m:[me.uid,uid],kind,st:"ring",at:now(),offer:{type:of.type,sdp:of.sdp}});flushIce(c)}
+    await S.setDoc(D("calls",id),{from:me.uid,to:uid,m:[me.uid,uid],kind,st:"ring",at:now(),offer:{type:of.type,sdp:of.sdp}});if(CALL!==c)return void S.updateDoc(D("calls",id),{st:"end",end:now()}).catch(()=>{});flushIce(c);listenIce(c)}
   catch(e){toast(esc(fbErr(e)));return endCall("x")}
   c.un.push(S.onSnapshot(D("calls",id),s=>{const d=s.data();if(!d||CALL!==c)return;
-    if(d.answer&&!pc.currentRemoteDescription){c.st="conn";callStatus("Connexion…");pc.setRemoteDescription(d.answer).catch(()=>{})}
+    if(d.answer&&!c.ans){c.ans=true;c.st="conn";c.stopRing?.();callStatus("Connexion…");setRemote(c,d.answer).catch(()=>{})}
     if(d.st==="no"){callStatus(`${peer.name} ne peut pas répondre.`);c.stopRing?.();setTimeout(()=>CALL===c&&endCall("miss"),1800)}
     if(d.st==="end")endCall("remote")},()=>{}));
   c.timer=setTimeout(()=>{if(CALL===c&&!c.t0){callStatus("Pas de réponse.");setTimeout(()=>CALL===c&&endCall("miss"),1500)}},40000)}
-async function incomingCall(d){if(CALL||blocked(d.from)){if(blocked(d.from))FB.S.updateDoc(D("calls",d.id),{st:"no"}).catch(()=>{});return}
+async function incomingCall(d){let cross=false;
+  if(CALL&&CALL.dir==="out"&&!CALL.t0&&!CALL.ans&&CALL.peer.id===d.from&&!blocked(d.from)){if(me.uid<d.from)return;const old=CALL.id;endCall("x");FB.S.updateDoc(D("calls",old),{st:"end",end:now()}).catch(()=>{});cross=true}
+  if(CALL||blocked(d.from)){if(blocked(d.from))FB.S.updateDoc(D("calls",d.id),{st:"no"}).catch(()=>{});return}
   const peer=await user(d.from,true);if(CALL)return;const c=CALL={id:d.id,kind:d.kind,dir:"in",peer,offer:d.offer,st:"ring",un:[]};
   callUI(c,peer);callBar();callStatus(d.kind==="video"?"Appel vidéo entrant…":"Appel vocal entrant…");
   if(MEP?.pres!=="dnd")c.stopRing=ringTone("in");notify(d.kind==="video"?"📹 Appel vidéo":"📞 Appel entrant",`${peer.name} t'appelle`,"#/c/dm_"+pairId(me.uid,d.from),true);
   c.un.push(FB.S.onSnapshot(D("calls",d.id),s=>{const x=s.data();if(CALL!==c)return;if(!x||x.st==="end"||(x.st==="ok"&&!c.answered)||x.st==="no")endCall("remote")},()=>{}));
-  c.timer=setTimeout(()=>{if(CALL===c&&c.st==="ring")endCall("remote")},45000)}
+  c.timer=setTimeout(()=>{if(CALL===c&&c.st==="ring")endCall("remote")},45000);if(cross)answerCall()}
 async function answerCall(){const c=CALL;if(!c||c.dir!=="in")return;c.stopRing?.();c.answered=true;
   try{c.ls=await getMedia(c.kind)}catch(e){toast(esc(e.message));return endCall("no")}
   c.st="conn";callBar();callStatus("Connexion…");if(c.kind==="video")$("#clv").srcObject=c.ls;
-  const pc=newPC(c);try{await pc.setRemoteDescription(c.offer);const an=await pc.createAnswer();await pc.setLocalDescription(an);flushIce(c);
+  const pc=newPC(c);listenIce(c);try{await setRemote(c,c.offer);const an=await pc.createAnswer();await pc.setLocalDescription(an);flushIce(c);
     await FB.S.updateDoc(D("calls",c.id),{st:"ok",answer:{type:an.type,sdp:an.sdp}})}catch(e){toast(esc(fbErr(e)));endCall()}}
 function endCall(why){const c=CALL;if(!c)return;CALL=null;c.stopRing?.();clearTimeout(c.timer);clearInterval(c.tick);c.un.forEach(f=>{try{f()}catch{}});
   try{c.pc?.close()}catch{}c.ls?.getTracks().forEach(t=>t.stop());$("#call")?.remove();
   const{S}=FB;if(why!=="remote"&&why!=="x")S.updateDoc(D("calls",c.id),{st:why==="no"?"no":"end",end:now()}).catch(()=>{});
+  if(c.dir==="out")setTimeout(()=>S.deleteDoc(D("calls",c.id)).catch(()=>{}),8000);
   // journal dans la discussion : seulement par l'appelant, pour qu'il n'apparaisse qu'une fois
   if(c.dir==="out"&&why!=="x"){const cid="dm_"+pairId(me.uid,c.peer.id),m={by:me.uid,at:S.serverTimestamp(),call:{k:c.kind,d:c.t0?Math.round((now()-c.t0)/1000):0,miss:!c.t0}};
     S.addDoc(C("chats",cid,"msgs"),m).then(()=>S.updateDoc(D("chats",cid),{last:{t:msgPreview(m),by:me.uid,at:now()},at:now()})).catch(()=>{})}
