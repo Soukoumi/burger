@@ -27,7 +27,7 @@ namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.13";
+        public const string Version = "1.4.14";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
         static string OldDir { get { return Path.Combine(Path.GetDirectoryName(InstallDir), "Burger"); } }
@@ -39,16 +39,17 @@ namespace Burger
         {
             Application.EnableVisualStyles();
             DataDir = Test != "" ? Path.Combine(Test, "data") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Burger");
+            if (Store.On && Test == "") DataDir = Store.Dir();
             string exe = Application.ExecutablePath;
-            bool installed = Test != "" || string.Equals(Path.GetDirectoryName(exe).TrimEnd('\\'), InstallDir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
-            if (Array.IndexOf(args, "--uninstall") >= 0) { QuitRunning(); Uninstall(); return; }
+            bool installed = Test != "" || Store.On || string.Equals(Path.GetDirectoryName(exe).TrimEnd('\\'), InstallDir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+            if (!Store.On && Array.IndexOf(args, "--uninstall") >= 0) { QuitRunning(); Uninstall(); return; }
             if (!installed) { Install(exe); return; }
 
             bool created;
             using (Mutex mx = new Mutex(true, "Burger-app-1" + Sfx, out created))
             {
                 if (!created) { Signal(); return; }
-                BinDir = Path.Combine(Test != "" ? Test : InstallDir, "bin");
+                BinDir = Path.Combine(Test != "" ? Test : Store.On ? DataDir : InstallDir, "bin");
                 UiDir = Path.Combine(BinDir, "ui");
                 Directory.CreateDirectory(DataDir);
                 Extract();
@@ -57,7 +58,7 @@ namespace Burger
                     string f = Path.Combine(BinDir, new AssemblyName(e.Name).Name + ".dll");
                     return File.Exists(f) ? Assembly.LoadFrom(f) : null;
                 };
-                Run(Array.IndexOf(args, "--hidden") >= 0);
+                Run(Array.IndexOf(args, "--hidden") >= 0 || Store.On && Store.AtStartup());
             }
         }
 
@@ -333,10 +334,11 @@ namespace Burger
         {
             lock (lk) { settings[k] = on; try { File.WriteAllText(P("settings.json"), js.Serialize(settings), Encoding.UTF8); } catch { } }
         }
-        public bool IsAuto() { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) { return k != null && k.GetValue("Burger") != null; } }
+        public bool IsAuto() { if (Store.On) return Store.IsAuto(); using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) { return k != null && k.GetValue("Burger") != null; } }
         public void SetAuto(bool on)
         {
             if (Program.Test != "") return;
+            if (Store.On) { Store.SetAuto(on); return; }
             try
             {
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))

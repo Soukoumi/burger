@@ -570,7 +570,7 @@ body:not(.dk) #dock{display:none}#rail:empty{background:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.5.8",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.5.9",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -593,7 +593,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.5.8";
+const VERSION="1.5.9";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -994,7 +994,7 @@ function pLogin(){const inApp=!!APPMODE;
    <form id="lf" style="display:grid;gap:10px"><input class="in" type="email" id="le" placeholder="Adresse e-mail" autocomplete="email" required><input class="in" type="password" id="lp" placeholder="Mot de passe" autocomplete="current-password" minlength="6" required>
     <div class="row"><button class="btn pr grow">Se connecter</button><button class="btn grow" type="button" id="lc">Créer un compte</button></div></form>
    <button class="btn sm" id="lfp" style="margin-top:10px;background:none;border:0;color:var(--act)">Mot de passe oublié ?</button>
-   ${inApp?"":installBox()}</div>`;
+   <p class="xs mu" style="text-align:center;margin:14px 0"><a href="https://soukoumi.github.io/burger/regles.html" target="_blank" rel="noopener">Règles</a> · <a href="https://soukoumi.github.io/burger/confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>${inApp?"":installBox()}</div>`;
   const{U,auth}=FB,go=async f=>{app.querySelectorAll("button").forEach(b=>b.disabled=true);try{await f()}catch(e){toast(esc(fbErr(e)));app.querySelectorAll("button").forEach(b=>b.disabled=false)}};
   const lg=$("#lg");if(lg)lg.onclick=()=>inApp?appGoogle():go(async()=>{try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}
     catch(e){if(/popup-blocked|operation-not-supported/.test(e?.code||""))return U.signInWithRedirect(auth,new U.GoogleAuthProvider());throw e}});
@@ -1846,7 +1846,7 @@ const ask=(title,text="",ok="Supprimer",o={})=>askBox({title,text,ok,bad:1,...o}
 const askText=(title,o={})=>askBox({title,input:1,...o});
 const showLink=(title,l)=>askBox({title,text:"Copie ce lien :",input:1,value:l,max:500,ro:1,ok:"Fermer",no:"",ic:"🔗"});
 function modal(html){const d=document.createElement("div");d.className="modal";d.innerHTML=`<div class="panel">${html}</div>`;document.body.append(d);d.onclick=e=>{if(e.target===d||e.target.closest("[data-x]"))d.remove()};return d}
-function report(o){const d=modal(`<h2 style="margin-top:0">Signaler</h2><p class="sm mu">Dis-nous ce qui ne va pas. Le signalement est anonyme.</p>
+function report(o){const d=modal(`<h2 style="margin-top:0">Signaler</h2><p class="sm mu">Dis-nous ce qui ne va pas. La personne ne saura pas que c'est toi.</p>
    <div style="display:grid;gap:6px">${["Contenu sexuel ou choquant","Harcèlement ou insultes","Violence ou menace","Arnaque ou spam","Autre chose"].map(w=>`<label class="chk"><input type="radio" name="why" value="${w}"> ${w}</label>`).join("")}</div>
    <div class="row" style="margin-top:14px"><button class="btn pr" id="rok">Envoyer</button><button class="btn" data-x>Annuler</button></div>`);
   d.querySelector("#rok").onclick=async()=>{const w=d.querySelector("[name=why]:checked")?.value;if(!w)return toast("Choisis une raison.");const{S}=FB;
@@ -2353,7 +2353,7 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
     ${!pw?`<div class="sm mu">Tu te connectes avec Google, donc tu n'as pas encore de mot de passe Burger.</div><div class="row"><button class="btn" id="mchp">${I("lock","s")} Créer un mot de passe</button></div>`:""}
     <div class="row"><button class="btn" id="mout">${I("out","s")} Se déconnecter</button><button class="btn bad sm" id="mdel">Supprimer mon compte…</button></div>
     <details><summary class="xs mu" style="cursor:pointer">Mon identifiant technique</summary><code class="xs" style="user-select:all">${esc(me.uid)}</code></details></div>
-   <div style="text-align:center;margin-top:24px"><p class="xs mu">Burger ${VERSION}</p><button class="btn sm" data-updask>${I("down","s")} Mettre à jour Burger</button> <button class="btn sm" data-nat ${NAT?"":"hidden"}>Réinstaller l'appli (facultatif)</button></div></section></div>`;
+   <div style="text-align:center;margin-top:24px"><p class="xs mu">Burger ${VERSION}</p><button class="btn sm" data-updask>${I("down","s")} Mettre à jour Burger</button> <button class="btn sm" data-nat ${NAT?"":"hidden"}>Réinstaller l'appli (facultatif)</button><p class="xs mu" style="text-align:center;margin:12px 0 0"><a href="https://soukoumi.github.io/burger/regles.html" target="_blank" rel="noopener">Règles</a> · <a href="https://soukoumi.github.io/burger/confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p></div></section></div>`;
   const grid=async t=>{const g=$("#ugrid");g.innerHTML="";if(t==="favs"){const L=(PRIV.favs||[]).slice().reverse();g.innerHTML=L.length?L.map(f=>`<a href="#/p/${f.c}/${f.id}" style="background-image:url('${esc(f.th)}')"></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Appuie sur ⭐ sous une vidéo pour la garder ici.</div>`;return}
     try{const r=await S.getDocs(S.query(C(t),S.where("by","==",me.uid),S.limit(60)));const L=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
       g.innerHTML=L.length?L.map(p=>`<a href="#/p/${t}/${p.id}" style="background-image:url('${esc(p.th||p.url)}')"><span class="k">${p.vid?"▶ ":""}♥ ${p.lk||0} · 💬 ${p.cm||0}</span></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Tu n'as encore rien publié. <a href="#/new">Publier →</a></div>`}catch(e){g.innerHTML=`<div class="mu sm">${esc(fbErr(e))}</div>`}};
@@ -2462,7 +2462,7 @@ addEventListener("focus",()=>{if(!UPD&&Date.now()-updAt>30e3)uiCheck().catch(()=
 // Burger ne s'ouvre pas tout seul avec Windows, sauf si la personne l'a choisi (l'installateur l'activait d'office : corrigé une fois par version installée)
 (async()=>{if(!window.burgerDesktop?.autostart)return;const st=await burgerDesktop.status();if(LS.get("b_autov","")!==st.v){LS.set("b_autov",st.v);if(!LS.get("b_auto",false)){if(st.autostart)await burgerDesktop.autostart(false);return}}LS.set("b_auto",!!st.autostart)})().catch(()=>{});
 let NAT=null;const natPaint=()=>document.querySelectorAll("[data-nat]").forEach(b=>b.hidden=!NAT);
-async function natCheck(){if(!APPMODE)return;const st=APPMODE==="windows"?await burgerDesktop.status():JSON.parse(BurgerApp.status());
+async function natCheck(){if(!APPMODE)return;const st=APPMODE==="windows"?await burgerDesktop.status():JSON.parse(BurgerApp.status());if(st?.store)return; // version du Microsoft Store : c'est lui qui met l'appli à jour
   const v=await fetch("https://soukoumi.github.io/burger/version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),nw=v[APPMODE];NAT=nw&&st?.v&&newer(st.v,nw)?nw:null;natPaint()}
 function natAsk(){if($(".modal"))return;const pc=APPMODE==="windows",d=document.createElement("div");d.className="modal";
   d.innerHTML=`<div class="panel"><h2 style="margin-top:0">Réinstaller l'appli ${pc?"PC":"Android"}</h2><p>Burger est déjà à jour, tu peux continuer comme ça. Réinstaller l'appli ajoute seulement ce qu'elle fait en dehors de sa fenêtre : ${pc?"afficher le jeu auquel tu joues, les notifications de Windows…":"les notifications du téléphone…"}</p>

@@ -234,7 +234,7 @@ namespace Burger
             object[] a = m.ContainsKey("a") && m["a"] is System.Collections.ArrayList ? ((System.Collections.ArrayList)m["a"]).ToArray() : new object[0];
             try
             {
-                if (cmd == "status") res = new Dictionary<string, object> { { "app", "windows" }, { "v", Program.Version }, { "autostart", ctx.IsAuto() } };
+                if (cmd == "status") res = new Dictionary<string, object> { { "app", "windows" }, { "v", Program.Version }, { "autostart", ctx.IsAuto() }, { "store", Store.On } };
                 else if (cmd == "notify") { ctx.Notify(a[0].ToString(), a[1].ToString(), a[2].ToString(), a.Length > 3 && a[3] is bool && (bool)a[3]); res = true; }
                 else if (cmd == "badge") { ctx.SetBadge(Math.Max(0, Convert.ToInt32(a[0]))); res = true; }
                 else if (cmd == "fullscreen") { SetFull(a.Length > 0 && a[0] is bool ? (bool)a[0] : !full); res = full; }
@@ -291,6 +291,7 @@ namespace Burger
         // (une appli qui télécharge puis lance un .exe toute seule ressemble trop à un virus pour les antivirus)
         static bool DownloadUpdate()
         {
+            if (Store.On) return false; // le Store s'en occupe
             try { Process.Start(new ProcessStartInfo("https://soukoumi.github.io/burger/download/Burger.exe") { UseShellExecute = true }); return true; }
             catch { return false; }
         }
