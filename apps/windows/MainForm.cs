@@ -91,6 +91,7 @@ namespace Burger
             }
             catch (Exception e)
             {
+                if (Program.Test != "") Environment.Exit(3); // essais automatiques : pas de fenêtre à l'écran
                 MessageBox.Show("Le moteur d'affichage Microsoft Edge WebView2 est introuvable. Il est inclus dans Windows 11 ; sur Windows 10, installe « WebView2 Runtime » depuis le site de Microsoft.\n\n" + e.Message,
                     "Burger", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;

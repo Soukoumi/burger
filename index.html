@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Burger</title>
 <meta name="description" content="Burger : messages, serveurs, soundboard, vidéos, stories et moments de jeux entre amis.">
 <link rel="icon" href="icon-192.png">
@@ -97,7 +97,7 @@ input[type=range]{accent-color:var(--ac);width:100%}
 .m .filec .ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffffff26;flex:none}.m:not(.mine) .filec .ci{background:var(--bg4)}
 .mecard{flex:none;margin:8px;border-radius:18px;overflow:hidden;background:var(--bg3);border:1px solid var(--line);color:var(--tx);display:block}
 .mecard .bn{height:58px;background-size:cover!important;background-position:center!important}
-.mecard .bd{display:flex;align-items:flex-end;gap:10px;padding:0 10px 10px;margin-top:-24px}
+.mecard .bd{display:flex;align-items:flex-start;gap:10px;padding:7px 10px 10px}.mecard .bd .avw{margin-top:-30px;flex:none}
 .mecard .bd .avw{padding:3px;background:var(--bg3);border-radius:50%}.mecard .bd .pd{border-color:var(--bg3)}
 .mecard .nm{font-weight:800;line-height:1.2}.mecard:hover{border-color:var(--ac)}
 @media (max-width:760px){.mecard{display:none}}
@@ -272,7 +272,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .sb button span{font-size:22px}.sb button:hover{border-color:var(--ac)}.sb button:active{transform:scale(.96)}
 .daysep{align-self:center;font-size:12px;font-weight:600;color:var(--mu);margin:16px 0 4px;background:var(--bg2);border:1px solid var(--line);padding:3px 12px;border-radius:999px}
 .chn{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;color:var(--mu);font-weight:600;cursor:pointer}.chn:hover,.chn.on{background:var(--bg3);color:var(--tx)}.chn.unread{color:var(--tx)}
-@media (max-width:760px){.split{grid-template-columns:1fr}.split.open .side{display:none}.split:not(.open) .chat{display:none}}
+@media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split.open .side{display:none}.split:not(.open) .chat{display:none}}
 /* stories */
 .stories{display:flex;gap:12px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
 .st{display:grid;gap:4px;justify-items:center;width:64px;flex:none;border:0;background:none;color:var(--tx);font-size:11px}
@@ -323,6 +323,58 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .login{max-width:400px;margin:0 auto;padding:40px 20px}
 .logo-big{width:88px;height:88px;border-radius:24px;background:#000 url(icon-512.png) center/cover;margin:0 auto 14px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{margin-top:3px;accent-color:var(--ac)}
+/* ===== présentation téléphone : différente du PC ===== */
+.mtop,.mq,.mnav,.bprev{display:none}
+@media (max-width:760px){
+ .desk{display:none!important}
+ html,body{height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+ button,a,label,select{touch-action:manipulation}#tabs,.btn,.ibtn,.seg,.mnav{user-select:none;-webkit-user-select:none}
+ *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+ input:not([type=range]):not([type=checkbox]):not([type=color]),textarea,select{font-size:16px!important}
+ /* plus fluide : pas d'effets de flou ni d'ombres lourdes */
+ *{backdrop-filter:none!important}#rail,#tabs{background:color-mix(in srgb,var(--rail) 100%,#0b0b0e)}.btn.pr,.btn.ok,.comp .send{box-shadow:inset 0 1px 0 #ffffff33}:is(#msgs,.bsp) .bub::before,:is(#msgs,.bsp) .bub::after{filter:none!important}
+ .page{padding:calc(14px + env(safe-area-inset-top)) 14px 28px}h1{font-size:26px}h2{font-size:16px;margin:20px 2px 8px}.panel{border-radius:20px;padding:14px}
+ .ibtn{width:44px;height:44px}.li{padding:11px 10px;border-radius:18px}
+ /* barre du bas */
+ #tabs{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}#tabs a{flex:1;font-size:11px;font-weight:600;padding:5px 0;gap:3px}#tabs a .ic{width:24px;height:24px}
+ #tabs a:not(.plus).on{color:var(--ac)}#tabs a:not(.plus).on::before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--ac)}
+ #tabs a.plus{flex:none;width:54px;height:42px;border-radius:16px;margin:0 6px}#tabs .badge{top:-2px;right:calc(50% - 24px)}
+ /* discussions */
+ .chat{min-width:0}.comp{padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.comp .box .ibtn{width:38px;height:40px;flex:none}.comp textarea{padding:8px 2px}
+ .comp>.ibtn{width:46px;height:46px;flex:none}.comp:has(#mt:placeholder-shown) .send{display:none}.comp:not(:has(#mt:placeholder-shown)) #vcb{display:none}
+ .comp #vcb{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.sb{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:42dvh}.sb>*{font-size:11.5px!important;padding:10px 2px!important;white-space:normal!important;text-align:center;min-width:0;line-height:1.2}#sbx{background:var(--bg2)}#mlay{grid-template-columns:repeat(3,minmax(0,1fr))}#mlay button{justify-content:center;text-align:center;font-size:12.5px;padding:12px 4px;line-height:1.2}
+ .emp{height:44dvh}.emn button{padding:6px 0;min-width:0}.chn{padding:13px 12px;font-size:16px;border-radius:14px}.emg{grid-template-columns:repeat(8,minmax(0,1fr));padding:2px 8px 8px}.emg button,.emg label{font-size:27px;height:44px}
+ /* fenêtres : elles montent du bas, à portée de pouce */
+ .modal:not(.ask){place-items:end center;padding:0}.modal:not(.ask)>.panel{max-width:none;border-radius:24px 24px 0 0;max-height:88dvh;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:mup .22s ease-out}@keyframes mup{from{transform:translateY(40px);opacity:.4}}
+ .modal:not(.ask)>.panel .row>.btn{flex:1}.sheet .li{padding:15px 12px;font-size:16px}.sheet .in2{animation:mup .2s ease-out}
+ #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+ /* profil */
+ .prof{margin:calc(-14px - env(safe-area-inset-top)) -14px 4px}.prof .pban{height:calc(150px + env(safe-area-inset-top));border-radius:0 0 26px 26px;border-width:0 0 1px}.prof .pav{left:50%;transform:translateX(-50%);top:calc(88px + env(safe-area-inset-top))}
+ .prof .info{padding:62px 16px 0;text-align:center}.prof .desc{text-align:left}.prof .pban .edit{top:calc(10px + env(safe-area-inset-top))}.prof .pav .edit{width:38px;height:38px;right:-4px;top:-2px}
+ .stats{justify-content:center;flex-wrap:nowrap;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:4px}.stats button{flex:1;display:grid;justify-items:center;font-size:12px;padding:6px 2px}.stats b{margin:0;font-size:18px}.common{text-align:left}
+ .uact{flex-wrap:nowrap;gap:8px;margin:14px 0!important}.uact .btn{flex:1;padding:12px 10px;min-width:0}#ucall,#uvid{flex:none;width:48px;height:46px;padding:0}.page:has(.uact){position:relative}#umore{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));background:#000a;color:#fff}
+ /* mon profil : une page par sujet */
+ .mep>section{display:none}.mep[data-sub=""]>section[data-ms=""],.mep[data-sub=edit]>section[data-ms=edit],.mep[data-sub=perso]>section[data-ms=perso],.mep[data-sub=sons]>section[data-ms=sons],.mep[data-sub=pref]>section[data-ms=pref],.mep[data-sub=compte]>section[data-ms=compte]{display:block}
+ .mep:not([data-sub=""]):not([data-sub=edit])>.prof,.mep[data-sub=edit] #usoc,.mep:not([data-sub=""])>section>h2{display:none}
+ .mep:not([data-sub=""])>.mtop{display:flex}.mtop{align-items:center;gap:4px;margin:-4px 0 12px -8px}.mtop h1{margin:0;font-size:22px}
+ .mep[data-sub=edit]>.mtop{position:absolute;z-index:3;margin:0;left:8px;top:calc(8px + env(safe-area-inset-top))}.mep[data-sub=edit]>.mtop .ibtn{background:#000a;color:#fff}.mep[data-sub=edit]>.mtop h1{display:none}.mep[data-sub=edit]{position:relative;padding-bottom:0}.mep[data-sub=edit] .prof{margin-bottom:16px}
+ .mep[data-sub=""]>.mq{display:flex}.mq{gap:10px;margin:14px 0 0}.mq .btn{flex:1;padding:13px 8px}
+ .mnav{display:grid;margin:14px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden}.mnav a{display:flex;align-items:center;gap:12px;padding:13px 14px;color:var(--tx)}.mnav a+a{border-top:1px solid var(--line)}.mnav a:active{background:var(--bg3)}
+ .mnav .e{width:40px;height:40px;border-radius:13px;background:var(--bg4);display:grid;place-items:center;font-size:20px;flex:none}.mnav b{display:block;font-size:15px}.mnav small{display:block;color:var(--mu);font-size:12px;line-height:1.3}.mnav .ic{transform:rotate(180deg);color:var(--mu)}
+ .mnav .e .ic{transform:none;color:var(--tx)}.mnav a.new{background:#2ecc7122}.mnav a.new .e{background:#2ecc71}.mnav a.new .e .ic{color:#fff}.mnav a.new small{color:#7be3a8}.updm.btn{background:#2ecc71;box-shadow:none}
+ #mpres{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#mpres button{flex-direction:column;justify-content:flex-start;gap:7px;padding:12px 2px 10px;font-size:11.5px;line-height:1.2;text-align:center}
+ #mcol,#lac{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;justify-items:center}#mcol button,#lac button,#lac label{width:46px!important;height:46px!important}
+ .mimg{position:sticky;bottom:0;margin:4px -14px -14px;padding:12px 14px;background:var(--bg2);border-top:1px solid var(--line);border-radius:0 0 20px 20px;z-index:2}.mimg .grow,.mimg #mavb,.mimg #mbnb{display:none}.mimg #msave{flex:1;padding:14px}
+ /* bulles et fonds : on fait défiler sur le côté, l'aperçu reste en haut */
+ #bprev{display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:5;min-height:96px;margin:0 -14px 14px;padding:14px;background:var(--chatbg) center/cover;background-color:var(--bg);border-bottom:1px solid var(--line)}.bprev .bub{font-size:16px;padding:10px 16px}
+ #mbst{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;margin:0 -14px;padding:2px 14px;scroll-snap-type:x proximity}#mbst button{scroll-snap-align:center}
+ .prevw{position:sticky;top:8px;z-index:5;height:128px;box-shadow:0 10px 30px #000a}
+ .looks{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:25%;overflow-x:auto;margin:0 -14px;padding:4px 14px;scroll-snap-type:x proximity}.looks button,.looks label{scroll-snap-align:center;scroll-margin:14px}
+ input[type=range]{height:34px}
+ .chk{flex-direction:row-reverse;justify-content:space-between;align-items:center;font-size:15px;gap:14px;min-height:34px}.chk input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:48px;height:28px;border-radius:99px;background:var(--bg4);position:relative;transition:background .15s}.chk input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}.chk input:checked{background:var(--ac)}.chk input:checked::after{transform:translateX(20px)}
+ .tabsx{overflow-x:auto}.tabsx a{flex:1;text-align:center;white-space:nowrap;padding:10px 8px}.pick{grid-template-columns:1fr 1fr}.pick button{padding:22px 10px;border-radius:20px}.reel .side2{gap:16px;right:8px}
+}
+@media (max-width:760px) and (max-height:480px){.emp{height:60dvh}.prof .pban{height:110px}.prof .pav{top:48px}}
 </style>
 </head>
 <body>
@@ -335,7 +387,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.3",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.4",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -358,7 +410,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.3";
+const VERSION="1.4.4";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -403,7 +455,12 @@ const emTone=x=>{const t=LS.get("b_tone","");return x.t&&t?x.e.replace(/(\p{Emoj
 const emBtn=x=>{const e=emTone(x);return`<button type="button" data-e="${e}" title="${esc(x.n)}">${e}</button>`};
 const emFind=q=>{const w=sna(q).split(/[^a-z0-9]+/).filter(Boolean);if(w.join("").length<2)return[];const L=[];for(const[,c]of emCats())for(const x of c){let p=0;for(const m of w){const r=x.s.includes(" "+m+" ")||x.s.endsWith(" "+m)?4:x.s.includes(" "+m)?3:x.k.includes(" "+m+" ")?3:x.k.includes(" "+m)?2:m.length>2&&x.s.includes(m)?1:0;if(!r){p=0;break}p+=r}if(p)L.push([p,x])}return L.sort((a,b)=>b[0]-a[0]).slice(0,160).map(x=>x[1])};
 const emUsed=e=>LS.set("b_emr",[e,...LS.get("b_emr",[]).filter(x=>x!==e)].slice(0,24));
-const emAll=()=>emCats().map(([n,L])=>`<div class="emc" data-c="${n}"><div class="b sm">${n}</div><div class="emg">${L.map(emBtn).join("")}</div></div>`).join("");
+const emAll=()=>emCats().map(([n,L])=>`<div class="emc" data-c="${n}"><div class="b sm">${n}</div><div class="emg" data-lz="${L.length}"></div></div>`).join("");
+// seules les catégories visibles sont dessinées (1 600 emojis d'un coup, c'est lent sur un téléphone)
+function emLazy(root){const G=root.querySelectorAll("[data-lz]");if(!G.length)return;const cs=getComputedStyle(G[0]),cols=cs.gridTemplateColumns.split(" ").length||8,h=matchMedia("(max-width:760px)").matches?44:42,pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  G.forEach(g=>{const r=Math.ceil(+g.dataset.lz/cols);g.style.height=r*h+(r-1)*2+pad+"px"});
+  const fill=g=>{const L=emCats().find(c=>c[0]===g.parentNode.dataset.c)[1];let i=0;const add=()=>{if(!g.isConnected)return;g.insertAdjacentHTML("beforeend",L.slice(i,i+80).map(emBtn).join(""));i+=80;if(i<L.length)setTimeout(add,16);else g.style.height=""};add()};
+  const see=()=>{const R=root.getBoundingClientRect();G.forEach(g=>{if(g.dataset.ok)return;const r=g.getBoundingClientRect();if(r.bottom>R.top-250&&r.top<R.bottom+250){g.dataset.ok=1;fill(g)}})};root.onscroll=see;see()}
 const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijkmnopqrstuvwxyz23456789"[b%33]).join("");
 
 // ---------- icônes
@@ -597,7 +654,7 @@ function tabs(){const t=$("#tabs");if(!me||!MEP){t.innerHTML="";return}const h=l
    <a href="#/s" class="${h.startsWith("#/s")?"on":""}">${I("server")}<span>Serveurs</span>${SV.some(unreadSrv)?`<span class="badge">•</span>`:""}</a>
    <a href="#/new" class="plus">${I("plus")}</a>
    <a href="#/feed" class="${h.startsWith("#/feed")||h.startsWith("#/clips")?"on":""}">${I("play")}<span>Vidéos</span></a>
-   <a href="#/me" class="${h.startsWith("#/me")||h.startsWith("#/u/")?"on":""}">${I("user")}<span>Profil</span></a>`}
+   <a href="#/me" class="${h.startsWith("#/me")||h.startsWith("#/u/")?"on":""}">${I("user")}<span>Profil</span>${UPD?`<span class="badge" style="background:#2ecc71">↓</span>`:""}</a>`}
 const routes={"":pMsgs,c:pMsgs,amis:pAmis,grp:pNewGroup,s:pServers,srv:pServer,inv:pInvite,feed:()=>pReel("posts"),clips:()=>pReel("clips"),new:pNew,u:pUser,me:pMe,p:pPost,admin:pAdmin,appli:pAppli,look:pLook};
 function route(){PAGE.forEach(f=>{try{f()}catch{}});PAGE=[];document.body.classList.remove("chat-open");app.classList.remove("full");$("#app").scrollTop=0;
   rail();tabs();const[r,...a]=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);
@@ -787,7 +844,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   // emojis : ceux de tout le monde et les siens (images gardées sur le compte)
   let emEd=false,emQ="";const emBody=()=>{const x=$("#embd");if(!x)return;const own=(PRIV.emo||[]),rec=LS.get("b_emr",[]);
     if(emQ.trim()){const q=sna(emQ).trim(),L=emFind(emQ),O=own.filter(e=>e.n.includes(q.replace(/ +/g,"_")));x.innerHTML=L.length||O.length?`<div class="emg">${O.map(e=>`<button type="button" data-em="${esc(e.n)}" title=":${esc(e.n)}:">${EMU(e.u)?emImg(e.n,e.u):"?"}</button>`).join("")}${L.map(emBtn).join("")}</div>`:`<div class="mu sm" style="padding:22px;text-align:center">Aucun emoji trouvé.</div>`;x.scrollTop=0;return}
-    x.innerHTML=`${rec.length?`<div class="b sm">Récents</div><div class="emg">${rec.map(e=>`<button type="button" data-e="${esc(e)}">${esc(e)}</button>`).join("")}</div>`:""}<div class="b sm">Mes emojis <button type="button" class="btn sm ${emEd?"pr":""}" data-emed ${own.length?"":"hidden"}>${emEd?"Terminé":"✏️ Modifier"}</button></div>${emGrid(emEd)}${emAll()}`;
+    x.innerHTML=`${rec.length?`<div class="b sm">Récents</div><div class="emg">${rec.map(e=>`<button type="button" data-e="${esc(e)}">${esc(e)}</button>`).join("")}</div>`:""}<div class="b sm">Mes emojis <button type="button" class="btn sm ${emEd?"pr":""}" data-emed ${own.length?"":"hidden"}>${emEd?"Terminé":"✏️ Modifier"}</button></div>${emGrid(emEd)}${emAll()}`;emLazy(x);
     const f=$("#emup");if(f)f.onchange=async e=>{const g=e.target.files[0];e.target.value="";if(!g)return;try{if(await addEmoji(g))emBody()}catch(er){toast(esc(er.message||er))}}};
   const emDraw=()=>{const x=$("#emx");if(!x)return;if(!$("#embd")){emQ="";const t=LS.get("b_tone","");x.innerHTML=`<div class="emp"><div class="emh"><input type="search" class="in" id="emq" placeholder="Chercher un emoji…" autocomplete="off" enterkeyhint="search"><button type="button" class="ibtn" data-tone title="Couleur de peau">✋${t}</button></div><div class="emt" hidden>${["","🏻","🏼","🏽","🏾","🏿"].map(v=>`<button type="button" data-tn="${v}">✋${v}</button>`).join("")}</div><div class="emn">${emCats().filter(c=>c[1].length).map(([n])=>`<button type="button" data-go="${n}" title="${n}">${EMI[n]}</button>`).join("")}</div><div id="embd"></div></div>`;
       const q=$("#emq");q.oninput=()=>{emQ=q.value;emBody()};q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#embd .emg button")?.click()}};if(matchMedia("(hover:hover)").matches)q.focus()}emBody()};
@@ -877,7 +934,7 @@ async function cutSound(f,{max=0,def=0,name=true}={}){const D0=await mediaDur(f,
       <label class="sm" style="display:grid;gap:6px"><span>Début : <b id="csav"></b></span><input type="range" id="csa" min="0" step="0.1" style="accent-color:var(--ac)"></label>
       <label class="sm" style="display:grid;gap:6px"><span>Durée : <b id="csdv"></b> <span class="mu">(son entier : ${tSec(D0)})</span></span><input type="range" id="csd" min="0.5" step="0.1" style="accent-color:var(--ac)"></label>
       <div class="row" style="gap:8px"><button class="btn sm" id="csp">▶ Écouter</button><div style="flex:1"></div><button class="btn" data-x>Annuler</button><button class="btn pr" id="csok">Ajouter</button></div></div>`);
-    let ico={e:"🔊"};if(name){const c=m.querySelector("#cse"),x=m.querySelector("#csx");c.onclick=()=>{x.hidden=!x.hidden;if(!x.innerHTML)x.innerHTML=`<div class="emg">${(PRIV.emo||[]).map(e=>`<button type="button" data-em="${esc(e.n)}">${EMU(e.u)?emImg(e.n,e.u):"?"}</button>`).join("")}<button type="button" data-e="🔊">🔊</button></div>${emAll()}`};
+    let ico={e:"🔊"};if(name){const c=m.querySelector("#cse"),x=m.querySelector("#csx");c.onclick=()=>{x.hidden=!x.hidden;if(!x.innerHTML)x.innerHTML=`<div class="emg">${(PRIV.emo||[]).map(e=>`<button type="button" data-em="${esc(e.n)}">${EMU(e.u)?emImg(e.n,e.u):"?"}</button>`).join("")}<button type="button" data-e="🔊">🔊</button></div>${emAll()}`;emLazy(x)};
       x.onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=(PRIV.emo||[]).find(y=>y.n===b.dataset.em);ico=p?{e:"🔊",ei:p.u}:{e:b.dataset.e};c.innerHTML=sndE(ico);x.hidden=true}}
     const q=x=>m.querySelector(x),sa=q("#csa"),sd=q("#csd");let pk=null;sa.max=Math.max(0,D0-.5).toFixed(1);sd.max=M.toFixed(1);
     const draw=()=>{q("#csav").textContent=tSec(a);q("#csdv").textContent=tSec(d);sa.value=a;sd.value=d;const c=q("#csw"),g=c.getContext("2d"),W=c.width,H=c.height;g.clearRect(0,0,W,H);
@@ -992,7 +1049,7 @@ function profHead(u,mine){return`<div class="prof"><div class="pban" style="back
   <div class="pav" style="box-shadow:0 0 0 3px ${u.col||"transparent"}">${av(u,104)}<i class="pd p-${presOf(u)}" data-pres="${esc(u.id)}"></i>${mine?`<button class="edit" id="peav" title="Changer la photo">${I("camera","s")}</button>`:""}</div>
   <div class="info"><h1 style="margin:0">${esc(u.name)}</h1><div class="mu">@${esc(u.h||"")} · <span class="stl p-${presOf(u)}" data-pres="${esc(u.id)}">${esc(mine&&u.pres==="inv"?"Invisible":presTxt(u))}</span></div>
   ${u.stt||u.ste?`<div class="cst">${esc(u.ste||"")} ${esc(u.stt||"")}</div>`:""}
-  ${u.bio?`<div class="desc"><span class="k">À propos</span>${linkify(u.bio)}</div>`:""}${bdTxt(u)?`<div class="desc"><span class="k">Anniversaire</span>${bdToday(u)?"🎉 C'est aujourd'hui ! · ":"🎂 "}${bdTxt(u)}</div>`:""}<div id="usoc"></div></div></div>`}
+  ${u.bio?`<div class="desc" id="pbio"><span class="k">À propos</span>${linkify(u.bio)}</div>`:""}${bdTxt(u)?`<div class="desc"><span class="k">Anniversaire</span>${bdToday(u)?"🎉 C'est aujourd'hui ! · ":"🎂 "}${bdTxt(u)}</div>`:""}<div id="usoc"></div></div></div>`}
 
 // ---------- appels audio et vidéo entre amis (WebRTC, d'appareil à appareil ; Firestore sert juste à se trouver)
 const ICE={iceServers:[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}]};
@@ -1146,9 +1203,9 @@ async function pAmis(){const others=FR.map(f=>f.m.find(x=>x!==me.uid)),us={};(aw
   const inc=FR.filter(f=>f.st==="wait"&&f.from!==me.uid),out=FR.filter(f=>f.st==="wait"&&f.from===me.uid),ok=FR.filter(f=>f.st==="ok"&&!blocked(f.m.find(x=>x!==me.uid)));
   const o=f=>us[f.m.find(x=>x!==me.uid)]||{id:"?",name:"?"};
   app.innerHTML=`<div class="page"><div class="row"><a class="ibtn" href="#/">${I("back")}</a><h1 style="margin:0">Amis</h1></div>
-   <form id="af" class="row" style="margin:16px 0;flex-wrap:nowrap"><input class="in" id="aq" placeholder="Ajouter un ami : son @pseudo" autocomplete="off"><button class="btn pr">${I("search","s")} Chercher</button></form><div id="ares"></div>
+   <form id="af" class="row" style="margin:16px 0;flex-wrap:nowrap"><input class="in" id="aq" placeholder="Ajouter un ami : son @pseudo" autocomplete="off"><button class="btn pr">${I("search","s")}<span class="desk"> Chercher</span></button></form><div id="ares"></div>
    <div class="panel sm" style="margin-bottom:8px">Ton pseudo : <b>@${esc(MEP.h)}</b> <button class="btn sm" id="acp">Copier</button> — donne-le à tes amis pour qu'ils t'ajoutent.</div>
-   ${inc.length?`<h2>Demandes reçues <span class="badge">${inc.length}</span></h2><div class="panel" style="padding:6px">${inc.map(f=>`<div class="li"><a href="#/u/${o(f).id}">${av(o(f),44)}</a><div class="grow"><b>${esc(o(f).name)}</b><div class="sm">@${esc(o(f).h||"")} veut être ton ami</div></div><button class="btn pr sm" data-acc="${f.id}">Accepter</button><button class="btn sm" data-rm="${f.id}">Refuser</button></div>`).join("")}</div>`:""}
+   ${inc.length?`<h2>Demandes reçues <span class="badge">${inc.length}</span></h2><div class="panel" style="padding:6px">${inc.map(f=>`<div class="li"><a href="#/u/${o(f).id}">${av(o(f),44)}</a><div class="grow"><b>${esc(o(f).name)}</b><div class="sm ell">@${esc(o(f).h||"")}<span class="desk"> veut être ton ami</span></div></div><button class="btn pr sm" data-acc="${f.id}">Accepter</button><button class="btn sm" data-rm="${f.id}">Refuser</button></div>`).join("")}</div>`:""}
    ${out.length?`<h2>En attente d'acceptation</h2><div class="panel" style="padding:6px">${out.map(f=>`<div class="li"><a href="#/u/${o(f).id}">${av(o(f),44)}</a><div class="grow"><b>${esc(o(f).name)}</b><div class="sm">Demande envoyée, en attente de sa réponse</div></div><button class="btn sm" data-rm="${f.id}">Annuler</button></div>`).join("")}</div>`:""}
    ${(()=>{const rk={on:0,dnd:1,away:2,off:3,inv:3},pr=f=>rk[presOf(o(f))]??3;ok.sort((a,b)=>pr(a)-pr(b)||o(a).name.localeCompare(o(b).name));
      const non=ok.filter(f=>pr(f)<3).length;return non?`<div class="onl">${ok.filter(f=>pr(f)<3).map(f=>`<a href="#/u/${o(f).id}" title="${esc(o(f).name)}">${avd(o(f),52)}<span class="ell">${esc(o(f).name.split(" ")[0])}</span></a>`).join("")}</div>`:""})()}
@@ -1378,7 +1435,7 @@ async function pUser(uid){if(uid===me.uid)return pMe();const u=await user(uid,tr
   const rel=!f?`<button class="btn pr" id="uadd">Ajouter en ami</button>`:f.st==="ok"?`<button class="btn pr" id="udm">${I("chat","s")} Écrire</button>`:f.from===me.uid?`<button class="btn" disabled>⏳ Demande envoyée</button>`:`<button class="btn pr" id="uacc">Accepter sa demande</button>`;
   const fr=f&&f.st==="ok"&&!blocked(uid);let fol=false;try{fol=(await S.getDoc(D("follows",me.uid+"_"+uid))).exists()}catch{}
   app.innerHTML=`<div class="page">${profHead(u,false)}
-   <div class="row" style="margin:14px 6px">${u.gone?"":blocked(uid)?`<button class="btn" id="ublk">Débloquer</button>`:rel}${fr?`<button class="btn" id="ucall">${I("phone","s")} Appeler</button><button class="btn" id="uvid">${I("cam","s")} Vidéo</button>`:""}${u.gone?"":`<button class="btn ${fol?"":"ok"}" id="ufol">${fol?"Abonné ✓":"＋ Suivre"}</button>`}<button class="ibtn fill" id="umore">${I("more")}</button></div>
+   <div class="row uact" style="margin:14px 6px">${u.gone?"":blocked(uid)?`<button class="btn" id="ublk">Débloquer</button>`:rel}${fr?`<button class="btn" id="ucall">${I("phone","s")}<span class="desk"> Appeler</span></button><button class="btn" id="uvid" title="Vidéo">${I("cam","s")}<span class="desk"> Vidéo</span></button>`:""}${u.gone?"":`<button class="btn ${fol?"":"ok"}" id="ufol">${fol?"Abonné ✓":"＋ Suivre"}</button>`}<button class="ibtn fill" id="umore">${I("more")}</button></div>
    <div class="tabsx"><a href="#" data-t="posts" class="on">Vidéos</a><a href="#" data-t="clips">Jeux</a></div><div class="grid3" id="ugrid"></div></div>`;
   const grid=async col=>{$("#ugrid").innerHTML="";try{const r=await S.getDocs(S.query(C(col),S.where("by","==",uid),S.limit(60)));const L=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
     $("#ugrid").innerHTML=L.length?L.map(p=>`<a href="#/p/${col}/${p.id}" style="background-image:url('${esc(p.th||p.url)}')"><span class="k">${p.vid?"▶ ":""}♥ ${p.lk||0}</span></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Rien de publié ici.</div>`}catch(e){$("#ugrid").innerHTML=`<div class="mu sm">${esc(fbErr(e))}</div>`}};
@@ -1387,38 +1444,42 @@ async function pUser(uid){if(uid===me.uid)return pMe();const u=await user(uid,tr
   on("#ufol",async()=>{const b=$("#ufol");b.disabled=true;try{if(fol)await S.deleteDoc(D("follows",me.uid+"_"+uid));else await S.setDoc(D("follows",me.uid+"_"+uid),{from:me.uid,to:uid,at:now()});fol=!fol;
     b.className="btn "+(fol?"":"ok");b.textContent=fol?"Abonné ✓":"＋ Suivre";socialBlock(uid,$("#usoc"))}catch(e){toast(esc(fbErr(e)))}b.disabled=false});on("#uvid",()=>startCall(uid,"video"));
   $("#umore").onclick=()=>sheet([...(f?[["Retirer de mes amis",()=>removeFriend(f.id).then(route)]]:[]),[blocked(uid)?"Débloquer":"Bloquer",()=>toggleBlock(uid)],["Signaler",()=>report({k:"user",who:uid})]],u.name)}
-async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.providerId==="password");
-  app.innerHTML=`<div class="page">${profHead(u,true)}<input type="file" id="ma" accept="image/*" hidden><input type="file" id="mbn" accept="image/*" hidden>
-   <h2>Mon statut</h2><div class="panel" style="display:grid;gap:12px"><div class="seg" id="mpres">${[["on","En ligne"],["away","Absent"],["dnd","Ne pas déranger"],["inv","Invisible"]].map(([k,n])=>`<button data-p="${k}" class="${(u.pres||"on")===k?"on":""}"><i class="pd p-${k==="inv"?"off":k}"></i>${n}</button>`).join("")}</div>
+const MSUB={edit:"Modifier le profil",perso:"Mes messages",sons:"Sons",pref:"Préférences",compte:"Mon compte"};
+async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.providerId==="password");
+  app.innerHTML=`<div class="page mep" data-sub="${sub}"><div class="mtop"><a class="ibtn" href="#/me" title="Retour">${I("back")}</a><h1>${MSUB[sub]||""}</h1></div>${profHead(u,true)}<input type="file" id="ma" accept="image/*" hidden><input type="file" id="mbn" accept="image/*" hidden>
+   <div class="mq"><a class="btn" href="#/me/edit">✏️ Modifier</a><a class="btn pr" href="#/look">🎨 Apparence</a></div>
+   <section data-ms=""><h2>Mon statut</h2><div class="panel" style="display:grid;gap:12px"><div class="seg" id="mpres">${[["on","En ligne"],["away","Absent"],["dnd","Ne pas déranger"],["inv","Invisible"]].map(([k,n])=>`<button data-p="${k}" class="${(u.pres||"on")===k?"on":""}"><i class="pd p-${k==="inv"?"off":k}"></i>${n}</button>`).join("")}</div>
     <div class="xs mu" id="mpresx">${{on:"Tes amis voient que tu es là.",away:"Tes amis voient que tu es absent.",dnd:"Plus de notifications ; les appels arrivent sans sonnerie.",inv:"Tu apparais hors ligne, mais tu peux tout utiliser."}[u.pres||"on"]}</div>
     <div class="lbl">Statut perso</div><div class="row" style="flex-wrap:nowrap"><input class="in" id="mse" maxlength="4" value="${esc(u.ste||"")}" placeholder="🍔" style="width:62px;text-align:center;font-size:18px;padding:8px"><input class="in" id="mst" maxlength="60" value="${esc(u.stt||"")}" placeholder="Ex. : en train de jouer, à la plage…"></div>
     ${u.stt||u.ste?`<div class="row"><button class="btn sm" data-sq="">Effacer mon statut</button></div>`:""}</div>
-   <div class="tabsx"><a href="#" data-t="posts" class="on">Mes vidéos</a><a href="#" data-t="clips">Mes jeux</a><a href="#" data-t="favs">⭐ Favoris</a></div><div class="grid3" id="ugrid"></div>
-   <h2>Mon profil</h2><div class="panel" style="display:grid;gap:10px"><div class="lbl">Nom affiché</div><input class="in" id="mn" maxlength="30" value="${esc(u.name)}" placeholder="Ton nom">
+   <nav class="mnav">${[["#/me/perso","💬","Mes messages","Style des bulles, présentation, taille du texte"],["#/me/sons","🔔","Sons","Soundboard, volume, son des messages"],["#/me/pref","⚙️","Préférences","Affichage, notifications, personnes bloquées"],["#/me/compte","👤","Mon compte","Connexion, déconnexion, suppression"]].map(([h,e,n,t])=>`<a href="${h}"><span class="e">${e}</span><span class="grow"><b>${n}</b><small>${t}</small></span>${I("back","s")}</a>`).join("")}<a href="#/me" data-updask class="${UPD?"new":""}"><span class="e">${I("down")}</span><span class="grow"><b>Mettre à jour Burger</b><small>${UPD?"Nouvelle version prête : appuie ici":"Tu as la version "+VERSION}</small></span>${I("back","s")}</a></nav>
+   <div class="tabsx"><a href="#" data-t="posts" class="on">Mes vidéos</a><a href="#" data-t="clips">Mes jeux</a><a href="#" data-t="favs">⭐ Favoris</a></div><div class="grid3" id="ugrid"></div></section>
+   <section data-ms="edit"><h2>Mon profil</h2><div class="panel" style="display:grid;gap:10px"><div class="lbl">Nom affiché</div><input class="in" id="mn" maxlength="30" value="${esc(u.name)}" placeholder="Ton nom">
     <div class="lbl">Description</div><textarea class="in" id="mb" rows="4" maxlength="300" placeholder="Parle un peu de toi : tes jeux, ta musique, ce que tu aimes…">${esc(u.bio||"")}</textarea><div class="lbl">Date de naissance</div><div class="row" style="flex-wrap:nowrap;gap:8px"><select class="in" id="bdd"><option value="">Jour</option>${Array.from({length:31},(_,i)=>`<option ${u.bd?.d===i+1?"selected":""}>${i+1}</option>`).join("")}</select><select class="in" id="bdm"><option value="">Mois</option>${MOIS.map((m,i)=>`<option value="${i+1}" ${u.bd?.m===i+1?"selected":""}>${m}</option>`).join("")}</select><select class="in" id="bdy"><option value="">Année (facultatif)</option>${Array.from({length:100},(_,i)=>new Date().getFullYear()-5-i).map(y=>`<option ${u.bd?.y===y?"selected":""}>${y}</option>`).join("")}</select></div><div class="xs mu">Visible par tous ceux qui ouvrent ton profil. Sans l'année, ton âge n'est pas montré.</div>
     <div class="lbl">Couleur du profil</div><div class="sw" id="mcol">${PCOL.map(c=>`<button data-c="${c}" class="${(u.col||PCOL[0])===c?"on":""}" style="background:${c}" title="${c}"></button>`).join("")}</div>
-    <div class="xs mu">Astuce : les GIF animés marchent pour la photo et la bannière ✨</div><div class="row"><button class="btn sm" id="mavb">${I("camera","s")} Photo de profil</button><button class="btn sm" id="mbnb">${I("image","s")} Bannière</button><div class="grow"></div><button class="btn pr" id="msave">Enregistrer</button></div></div>
-   <h2>Réglages</h2><div class="panel" style="display:grid;gap:12px"><a class="btn pr sm" href="#/look" style="justify-self:start">🎨 Apparence : fonds et couleurs</a><label class="chk"><input type="checkbox" id="msnd" ${LS.get("b_snd",true)?"checked":""}> Jouer les sons du soundboard</label>
+    <div class="xs mu">Astuce : les GIF animés marchent pour la photo et la bannière ✨</div><div class="row mimg"><button class="btn sm" id="mavb">${I("camera","s")} Photo de profil</button><button class="btn sm" id="mbnb">${I("image","s")} Bannière</button><div class="grow"></div><button class="btn pr" id="msave">Enregistrer</button></div></div></section>
+   <section data-ms="sons"><h2>Réglages</h2><div class="panel" style="display:grid;gap:12px"><a class="btn pr sm desk" href="#/look" style="justify-self:start">🎨 Apparence : fonds et couleurs</a><label class="chk"><input type="checkbox" id="msnd" ${LS.get("b_snd",true)?"checked":""}> Jouer les sons du soundboard</label>
     <label class="sm" style="display:grid;gap:6px">Volume des sons de l'appli (soundboard, sonneries) : <b id="mvolv">${LS.get("b_vol",40)} %</b><input type="range" id="mvol" min="0" max="100" step="5" value="${LS.get("b_vol",40)}" style="accent-color:var(--ac)"></label>${APPMODE==="windows"?`<div class="xs mu">Pour baisser toute l'appli (appels et vidéos compris) : Windows → Paramètres → Son → Mélangeur de volume → Burger.</div>`:""}
     <div class="sm b">Son des messages</div><div class="seg" id="mmsn">${[["none",{n:"Aucun",e:"🔕"}],...Object.entries(MSN)].map(([k,s])=>`<button type="button" data-m="${k}">${s.e} ${s.n}</button>`).join("")}<button type="button" data-m="u" hidden>🎵 Mon son</button></div>
     <label class="btn sm" style="justify-self:start">${I("plus","s")} Choisir mon propre son<input type="file" id="mmsf" accept="audio/*" hidden></label><div class="xs mu">Prends n'importe quel fichier audio : tu choisis le passage (5 secondes maximum).${APPMODE==="android"?" Quand l'appli est en arrière-plan, c'est le son de notification du téléphone.":""}</div>
-    </div>
-   <h2>Personnaliser l'appli</h2><div class="panel" style="display:grid;gap:14px">
+    </div></section>
+   <section data-ms="perso"><h2>Personnaliser l'appli</h2><div class="bsp bprev" id="bprev"><span class="bub${u.bst?" bs-"+u.bst:""}">Voilà mes messages ! 🍔</span></div><div class="panel" style="display:grid;gap:14px">
     <div class="sm b">Style de mes bulles <span class="mu" style="font-weight:400">— tout le monde le voit sur tes messages</span></div>${bubblePicker()}
     <div class="sm b">Présentation des messages</div>
     <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","bubl")===k?"on":""}">${n}</button>`).join("")}</div>
-    <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label>
+    <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label></div></section>
+   <section data-ms="pref"><h2>Préférences</h2><div class="panel" style="display:grid;gap:14px">
     ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"]]
       .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
     ${!APPMODE&&window.Notification?`<button class="btn sm" id="mnot" style="justify-self:start">${I("bell","s")} ${Notification.permission==="granted"?"Notifications activées ✓":"Activer les notifications"}</button>`:""}
     ${APPMODE?"":`<a class="btn sm" href="#/appli" style="justify-self:start">${I("down","s")} Applis PC et Android</a>`}
     ${(PRIV.blocked||[]).length?`<div><div class="sm mu" style="margin-bottom:6px">Personnes bloquées</div><div id="mblk"></div></div>`:""}
-    ${ADMIN?`<a class="btn sm" href="#/admin" style="justify-self:start">${I("shield","s")} Modération</a>`:""}</div>
-   <h2>Mon compte</h2><div class="panel" style="display:grid;gap:10px"><div class="sm">Connecté avec <b>${esc(me.email||"")}</b></div>
+    ${ADMIN?`<a class="btn sm" href="#/admin" style="justify-self:start">${I("shield","s")} Modération</a>`:""}</div></section>
+   <section data-ms="compte"><h2>Mon compte</h2><div class="panel" style="display:grid;gap:10px"><div class="sm">Connecté avec <b>${esc(me.email||"")}</b></div>
     ${!pw&&!APPMODE?`<details><summary class="sm" style="cursor:pointer">Te connecter aussi dans les applis</summary><p class="xs mu">Dans les applis, la connexion Google n'est pas possible : choisis un mot de passe ici, puis connecte-toi avec ton e-mail.</p><div class="row" style="flex-wrap:nowrap"><input class="in" type="password" id="mpw" autocomplete="new-password" placeholder="Nouveau mot de passe (6 min.)"><button class="btn pr sm" id="mpwb">OK</button></div></details>`:""}
     <div class="row"><button class="btn" id="mout">${I("out","s")} Se déconnecter</button><button class="btn bad sm" id="mdel">Supprimer mon compte…</button></div>
     <details><summary class="xs mu" style="cursor:pointer">Mon identifiant technique</summary><code class="xs" style="user-select:all">${esc(me.uid)}</code></details></div>
-   <div style="text-align:center;margin-top:24px"><p class="xs mu">Burger ${VERSION}</p><button class="btn sm" data-updask>${I("down","s")} Mettre à jour Burger</button></div></div>`;
+   <div style="text-align:center;margin-top:24px"><p class="xs mu">Burger ${VERSION}</p><button class="btn sm" data-updask>${I("down","s")} Mettre à jour Burger</button></div></section></div>`;
   const grid=async t=>{const g=$("#ugrid");g.innerHTML="";if(t==="favs"){const L=(PRIV.favs||[]).slice().reverse();g.innerHTML=L.length?L.map(f=>`<a href="#/p/${f.c}/${f.id}" style="background-image:url('${esc(f.th)}')"></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Appuie sur ⭐ sous une vidéo pour la garder ici.</div>`;return}
     try{const r=await S.getDocs(S.query(C(t),S.where("by","==",me.uid),S.limit(60)));const L=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.at-a.at);
       g.innerHTML=L.length?L.map(p=>`<a href="#/p/${t}/${p.id}" style="background-image:url('${esc(p.th||p.url)}')"><span class="k">${p.vid?"▶ ":""}♥ ${p.lk||0} · 💬 ${p.cm||0}</span></a>`).join(""):`<div class="mu sm" style="grid-column:1/-1;padding:20px;text-align:center">Tu n'as encore rien publié. <a href="#/new">Publier →</a></div>`}catch(e){g.innerHTML=`<div class="mu sm">${esc(fbErr(e))}</div>`}};
@@ -1430,6 +1491,9 @@ async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.provi
   $("#mavb").onclick=$("#peav").onclick=pickAv;$("#mbnb").onclick=$("#peban").onclick=pickBn;
   $("#ma").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)try{await save({av:isAnim(f)?await animImg(f,300e3):await cropImg(f,256,256,true)},"Photo de profil mise à jour !");route()}catch(er){if(er.message!=="Annulé.")toast(esc(er.message))}};
   $("#mbn").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)try{await save({ban2:isAnim(f)?await animImg(f,500e3):await cropImg(f,1200,400)},"Bannière mise à jour !");route()}catch(er){if(er.message!=="Annulé.")toast(esc(er.message))}};
+  // l'aperçu en haut suit ce qu'on écrit
+  $("#mn").oninput=e=>{app.querySelector(".prof .info h1").textContent=e.target.value.trim()||u.name};
+  $("#mb").oninput=e=>{let d=$("#pbio");if(!d){d=document.createElement("div");d.className="desc";d.id="pbio";$("#usoc").before(d)}d.hidden=!e.target.value.trim();d.innerHTML=`<span class="k">À propos</span>${linkify(e.target.value)}`};
   let colN=u.col||"";$("#mcol").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;colN=b.dataset.c;$("#mcol").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(!MEP.ban2)$(".prof .pban").style.background=banBg({col:colN})};
   $("#mpres").onclick=async e=>{const b=e.target.closest("[data-p]");if(!b)return;if(await save({pres:b.dataset.p,seen:now()}))route()};
   const saveSt=()=>save({ste:$("#mse").value.trim().slice(0,4),stt:$("#mst").value.trim().slice(0,60)},"Statut mis à jour !").then(route);
@@ -1443,7 +1507,7 @@ async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.provi
   $("#mmsn").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;LS.set("b_msn",b.dataset.m==="u"?b.dataset.u:b.dataset.m);pm();playMsn(true)};
   $("#mmsf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=await addSound(f,{max:5,def:2,name:false});if(!r)return;LS.set("b_msn","u:"+r.u);if($("#mmsn"))pm();playMsn(true);toast("Son des messages changé !")}catch(er){toast(esc(er.message||er))}};
   $("#mlay").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;LS.set("b_lay",b.dataset.l);$("#mlay").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));toast("Présentation : "+b.textContent)};
-  $("#mbst").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;const k=b.dataset.bs;MEP.bst=k;UC[me.uid]={...(UC[me.uid]||{}),bst:k};$("#mbst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#mbst").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;const k=b.dataset.bs;MEP.bst=k;UC[me.uid]={...(UC[me.uid]||{}),bst:k};$("#mbst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#bprev .bub").className="bub"+(k?" bs-"+k:"");
     FB.S.updateDoc(D("users",me.uid),{bst:k}).then(()=>toast("Style de bulles : "+b.textContent.replace("Salut ! 👋","").trim())).catch(er=>toast(esc(fbErr(er))))};
   $("#mfs").oninput=e=>{LS.set("b_fs",+e.target.value);$("#mfsv").textContent=e.target.value+" %";applyPrefs()};
   app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs()});
@@ -1496,7 +1560,7 @@ function bubblePicker(){return`<div class="bsp" id="mbst">${BST.map(([k,n])=>`<b
 const newer=(a,b)=>{const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((y[i]||0)!==(x[i]||0))return(y[i]||0)>(x[i]||0);return false};
 // l'interface se met à jour sans fermer Burger : un bouton apparaît dès qu'une version est prête
 const SITE=APPMODE?"https://soukoumi.github.io/burger/":"./";let UPD=null,updAt=0,updOn=false;
-const updBtn=()=>document.querySelectorAll("[data-upd]").forEach(b=>b.hidden=!UPD);
+const updBtn=()=>{document.querySelectorAll("[data-upd]").forEach(b=>b.hidden=!UPD);const n=$(".mnav [data-updask]");if(n&&UPD){n.classList.add("new");n.querySelector("small").textContent="Nouvelle version prête : appuie ici"}if(me&&MEP)tabs()};
 async function uiCheck(){updAt=Date.now();const v=await fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json());if(v.ui&&v.sha&&newer(VERSION,v.ui)){UPD=v;updBtn()}return UPD}
 async function doUpdate(){if(updOn)return;if(CALL)return toast("Termine ton appel avant de mettre à jour.");if(VREC)return toast("Envoie ou annule ton vocal avant de mettre à jour.");updOn=true;
   const d=document.createElement("div");d.className="modal ask";d.innerHTML=`<div class="panel"><div class="aic">🍔</div><h2>Mise à jour…</h2><p class="sm mu">Burger revient dans un instant.</p></div>`;document.body.append(d);
