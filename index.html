@@ -113,6 +113,7 @@ body.dk:has(#app .side) .dks,body.dk:not(:has(#app .side)) #dkc .mecard{display:
 .chn .che{width:20px;text-align:center;flex:none}.chn .lk0{width:14px;height:14px;opacity:.7}.chg{border:0;background:none;padding:2px;display:grid;color:var(--mu);border-radius:6px}.chg:hover{color:var(--tx)}.chg .ic{width:16px;height:16px}@media (hover:hover){.chn .chg{visibility:hidden}.chn:hover .chg,.chn.on .chg{visibility:visible}}
 .vcm{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 34px;color:var(--mu);font-size:14px;font-weight:600}.vcm:hover{color:var(--tx)}.vcm .ic{width:15px;height:15px}.vcm.sp .av{box-shadow:0 0 0 2px #3ecf8e}.live{font-size:10px;background:#d92f42;color:#fff;border-radius:4px;padding:1px 5px;font-weight:800}
 .nowr{display:flex;gap:8px;align-items:center;justify-content:center;padding:14px;color:var(--mu);font-size:14px;border-top:1px solid var(--line)}.vnow{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#1f7a4d;color:#fff}.vnow[hidden]{display:none}.vnow>b{background:#fff;color:#14532f;border-radius:8px;padding:5px 11px;font-size:13px}
+::view-transition{pointer-events:none}.chdl{position:fixed;z-index:70;background:var(--ac);border-radius:2px;pointer-events:none}.chdg{position:fixed;left:0;top:0;z-index:71;background:var(--bg4);color:var(--tx);border-radius:9px;padding:7px 12px;font-weight:650;pointer-events:none;box-shadow:0 8px 24px #000a;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}body.chd,body.chd *{cursor:grabbing!important;user-select:none!important}
 /* membres */
 .mems{display:none}.split.wm{grid-template-columns:300px minmax(0,1fr) 236px}.split.wm .mems{display:flex;flex-direction:column;min-height:0;background:var(--side);border-left:1px solid var(--line)}.mhd{display:flex;align-items:center;padding:13px 8px 8px 16px}.mls{overflow:auto;flex:1;padding:0 8px 12px}.mls .sec{font-size:12px;font-weight:750;color:var(--mu);padding:12px 8px 4px}.mb{width:100%;border:0;background:none;text-align:left;padding:6px 8px!important;gap:10px}.mb.off{opacity:.5}.mtg{width:auto!important;padding:0 8px;display:flex!important;gap:2px;align-items:center}.arr{transform:rotate(90deg)}.split.wm .arr{transform:rotate(-90deg)}
 @media (min-width:761px) and (max-width:1080px){.split.wm{grid-template-columns:300px minmax(0,1fr) 190px}}
@@ -468,7 +469,7 @@ body.calm .sv :is(.lk .ic,.lks){animation:none}body.calm .sv .lk i{display:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.18",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.19",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -491,7 +492,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.18";
+const VERSION="1.4.19";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -1696,10 +1697,10 @@ async function srvPut(s,patch,msg){try{await FB.S.updateDoc(D("servers",s.id),JS
 function chPut(s,ch,cats,msg){const acc={},wr={};for(const c of ch){const r=c.r||cats.find(k=>k.id===c.cat)?.r;if(r)acc[c.id]=r;if(c.w&&c.k!=="voc")wr[c.id]=c.w}return srvPut(s,{ch,cats,acc,wr},msg)}
 const chIcon=c=>c.e?`<span class="che">${esc(c.e)}</span>`:I(c.k==="voc"?"sound":"hash","s");
 function refreshServer(){const[,,sid,ch]=location.hash.split("/");const s=SV.find(x=>x.id===sid);if(!s)return route();
-  const prev=curSrv,J=x=>JSON.stringify([x.ch,x.cats,x.name,x.icon,x.bn,x.col,x.desc,x.snd,x.roles,(x.mr||{})[me.uid],x.acc,x.wr,x.owner]);curSrv=s;
+  const prev=curSrv,by=(a,b)=>a.id<b.id?-1:1,J=x=>JSON.stringify([(x.ch||[]).map(c=>({...c,cat:0})).sort(by),[...(x.cats||[])].sort(by),x.name,x.icon,x.bn,x.col,x.desc,x.snd,x.roles,(x.mr||{})[me.uid],x.acc||{},x.wr||{},x.owner]);curSrv=s;
   if(!prev||prev.id!==s.id||J(prev)!==J(s))route();else{const l=$("#chlist");if(l)l.innerHTML=chList(s,ch||l.dataset.c);if(JSON.stringify([prev.m,prev.mr])!==JSON.stringify([s.m,s.mr]))memPaint(s)}}
 function chList(s,cur){const man=sPerm(s,"ch"),K=s.cats||[],shut=LS.get("b_shut",{}),L=s.ch.filter(c=>chSee(s,c)),un=c=>c.k!=="voc"&&(s.la||{})[c.id]>(LS.get("b_seen",{})[s.id+"/"+c.id]||0)&&c.id!==cur;
-  const row=c=>`<a class="chn ${c.id===cur?"on":""} ${un(c)?"unread":""}" href="#/srv/${s.id}/${c.id}" ${HEX.test(c.col||"")?`style="color:${c.col}"`:""}>${chIcon(c)}<span class="ell grow">${esc(c.n)}</span>${(s.acc||{})[c.id]?I("lock","s lk0"):""}${man?`<button class="chg" data-chg="${c.id}" title="Paramètres du salon">${I("gear","s")}</button>`:""}</a>${c.k==="voc"?`<div class="vcl" data-vcl="servers/${s.id}/c/${c.id}">${vcList(`servers/${s.id}/c/${c.id}`)}</div>`:""}`;
+  const row=c=>`<a class="chn ${c.id===cur?"on":""} ${un(c)?"unread":""}" href="#/srv/${s.id}/${c.id}" data-cid="${c.id}" ${HEX.test(c.col||"")?`style="color:${c.col}"`:""}>${chIcon(c)}<span class="ell grow">${esc(c.n)}</span>${(s.acc||{})[c.id]?I("lock","s lk0"):""}${man?`<button class="chg" data-chg="${c.id}" title="Paramètres du salon">${I("gear","s")}</button>`:""}</a>${c.k==="voc"?`<div class="vcl" data-vcl="servers/${s.id}/c/${c.id}">${vcList(`servers/${s.id}/c/${c.id}`)}</div>`:""}`;
   const head=(id,n,e,col)=>`<div class="cat ${shut[s.id+id]?"shut":""}"><button class="ctn" data-cat="${id}" ${HEX.test(col||"")?`style="color:${col}"`:""}>${I("chev","s")}<span class="ell">${e?esc(e)+" ":""}${esc(n)}</span></button>${man?`<button class="ibtn" data-cadd="${id}" title="Ajouter un salon ici">${I("plus","s")}</button>${id?`<button class="ibtn" data-cset="${id}" title="Paramètres de la catégorie">${I("gear","s")}</button>`:""}`:""}</div>`;
   const part=(id,list)=>shut[s.id+id]?list.filter(c=>c.id===cur||un(c)):list,free=L.filter(c=>!K.some(k=>k.id===c.cat));
   return(free.length||man&&!K.length?head("","Salons"):"")+part("",free).map(row).join("")+K.map(k=>{const l=L.filter(c=>c.cat===k.id);return l.length||man?head(k.id,k.n,k.e,k.col)+part(k.id,l).map(row).join(""):""}).join("")}
@@ -1722,10 +1723,35 @@ async function pServer(sid,ch){const s=SV.find(x=>x.id===sid);if(!s){app.innerHT
   const on=(q,f)=>{const b=$(q);if(b)b.onclick=f};
   on("#sleave",async()=>{if(!await ask("Quitter "+s.name+" ?","Il te faudra une invitation pour revenir.","Quitter"))return;if(VC?.key.startsWith("servers/"+s.id+"/"))vLeave();await FB.S.updateDoc(D("servers",s.id),{m:FB.S.arrayRemove(me.uid)}).catch(e=>toast(esc(fbErr(e))));location.hash="#/s"});
   on("#sset",()=>serverSettings(srvOf(s)));on("#sadd",()=>sheet([["Salon texte",()=>chEdit(srvOf(s),null,"txt","")],["Salon vocal",()=>chEdit(srvOf(s),null,"voc","")],["Catégorie",()=>catEdit(srvOf(s),null)]],"Créer"));
-  $("#chlist").onclick=e=>{const b=e.target.closest("button");if(!b)return;e.preventDefault();e.stopPropagation();const z=srvOf(s),d=b.dataset;
+  chDrag(s);$("#chlist").onclick=e=>{const b=e.target.closest("button");if(!b)return;e.preventDefault();e.stopPropagation();const z=srvOf(s),d=b.dataset;
     if("cat"in d){const k=LS.get("b_shut",{}),i=s.id+d.cat;if(k[i])delete k[i];else k[i]=1;LS.set("b_shut",k);$("#chlist").innerHTML=chList(z,c?.id)}
     if("cadd"in d)sheet([["Salon texte",()=>chEdit(z,null,"txt",d.cadd)],["Salon vocal",()=>chEdit(z,null,"voc",d.cadd)]],"Nouveau salon");
     if(d.cset)catEdit(z,z.cats.find(k=>k.id===d.cset));if(d.chg)chEdit(z,z.ch.find(k=>k.id===d.chg))}}
+// ---- déplacer un salon ou une catégorie à la souris (sur téléphone : boutons Monter / Descendre dans ses paramètres)
+// [data-cid] = un salon, [data-cat] = le titre d'une catégorie ; le trait montre où il va se poser
+let CHD=null;
+function chDrag(s){const box=$("#chlist");if(!box||!sPerm(s,"ch"))return;box.ondragstart=e=>e.preventDefault();
+  box.onpointerdown=e=>{if(e.pointerType==="touch"||e.button||CHD)return;const a=e.target.closest("[data-cid],[data-cat]");if(!a||e.target.closest(".chg"))return;const id=a.dataset.cid,ct=a.dataset.cat;if(!id&&!ct)return;
+    const x0=e.clientX,y0=e.clientY,d=CHD={id,ct,n:a.innerText.trim(),on:false,to:null};
+    const list=()=>$("#chlist"),head=k=>k.closest("[data-hd]")||k.parentNode,bar=()=>d.l||(d.l=document.body.appendChild(Object.assign(document.createElement("div"),{className:"chdl"})));
+    const mark=(r,side)=>{const l=bar(),z=+document.documentElement.style.zoom||1,v=side==="l"||side==="r";Object.assign(l.style,{left:(side==="r"?r.right+3:side==="l"?r.left-6:r.left)/z+"px",top:(side==="b"?r.bottom-1:side==="t"?r.top-2:r.top)/z+"px",width:v?"3px":r.width/z+"px",height:v?r.height/z+"px":"3px"})};
+    const near=(L,x,y)=>L.reduce((b,k)=>{const r=k.getBoundingClientRect(),q=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));return!b||q<b.q?{k,r,q}:b},null);
+    const aim=(x,y)=>{const w=list();if(!w)return;d.to=null;if(d.ct){ // une catégorie se pose avant ou après une autre, avec tous ses salons
+        const H=[...w.querySelectorAll("[data-cat]")],B=H.map((h,i)=>{const r=head(h).getBoundingClientRect(),n=H[i+1];return{c:h.dataset.cat,left:r.left,right:r.right,top:r.top,bottom:n?head(n).getBoundingClientRect().top:Math.max(r.bottom,[...w.children].at(-1).getBoundingClientRect().bottom)}}).filter(b=>b.c);
+        const b=B.find(b=>y<b.bottom)||B.at(-1);if(!b)return;const af=y>(b.top+b.bottom)/2;d.to={c:b.c,af};mark({...b,width:b.right-b.left,height:2},af?"b":"t");return}
+      const m=near([...w.querySelectorAll("[data-cid]"),...w.querySelectorAll("[data-cat]")].map(k=>k.dataset.cid?k:head(k)),x,y);if(!m)return;const ttl=m.k.dataset.cid?null:m.k.querySelector("[data-cat]")||m.k;
+      if(ttl){d.to={cat:ttl.dataset.cat};mark(m.r,"b");return}const h=m.r.width<w.clientWidth*.6*(+document.documentElement.style.zoom||1),af=h?x>m.r.left+m.r.width/2:y>m.r.top+m.r.height/2;d.to={id:m.k.dataset.cid,af};mark(m.r,h?af?"r":"l":af?"b":"t")};
+    const mv=e=>{if(!d.on){if(Math.hypot(e.clientX-x0,e.clientY-y0)<6)return;d.on=true;d.g=document.body.appendChild(Object.assign(document.createElement("div"),{className:"chdg",textContent:d.n}));document.body.classList.add("chd")}
+      e.preventDefault();const z=+document.documentElement.style.zoom||1,sc=list()?.closest(".scroll,.rs");d.g.style.transform=`translate(${(e.clientX+12)/z}px,${(e.clientY+8)/z}px)`;if(sc){const r=sc.getBoundingClientRect();if(e.clientY<r.top+34)sc.scrollTop-=9;else if(e.clientY>r.bottom-34)sc.scrollTop+=9}aim(e.clientX,e.clientY)};
+    const end=ok=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",no);removeEventListener("blur",no);removeEventListener("keydown",key,true);d.g?.remove();d.l?.remove();document.body.classList.remove("chd");CHD=null;
+        if(!d.on)return;const stop=e=>{e.preventDefault();e.stopPropagation()};addEventListener("click",stop,{capture:true,once:true});setTimeout(()=>removeEventListener("click",stop,true),60);if(ok&&d.to)chDrop(s,d)},
+      up=()=>end(true),no=()=>end(false),key=e=>{if(e.key==="Escape"&&d.on){e.preventDefault();e.stopPropagation();no()}};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",no);addEventListener("blur",no);addEventListener("keydown",key,true)}}
+function chDrop(s,d){const z=srvOf(s),K=[...(z.cats||[])],t=d.to;
+  if(d.ct){if(t.c===d.ct)return;const i=K.findIndex(k=>k.id===d.ct);if(i<0)return;const[k]=K.splice(i,1),j=K.findIndex(x=>x.id===t.c);if(j<0)return;K.splice(j+(t.af?1:0),0,k);if(K.every((k,n)=>k.id===z.cats[n].id))return;return chPut(s,z.ch,K)}
+  if(t.id===d.id)return;const L=[...z.ch],i=L.findIndex(c=>c.id===d.id);if(i<0)return;const c={...L.splice(i,1)[0]},real=x=>K.some(k=>k.id===x)?x:"";let j,cat;
+  if(t.id){j=L.findIndex(x=>x.id===t.id);if(j<0)return;cat=real(L[j].cat);if(t.af)j++}else{cat=t.cat;j=L.findIndex(x=>real(x.cat)===cat);if(j<0)j=L.length}
+  if(cat)c.cat=cat;else delete c.cat;L.splice(j,0,c);if(JSON.stringify(L)!==JSON.stringify(z.ch))chPut(s,L,K)}
 // ---- membres, à droite (tiroir sur téléphone)
 function memShow(on){const p=$(".split"),b=$("#mems");if(!p||!b)return;p.classList.toggle("wm",on);if(on)memPaint(srvOf(curSrv))}
 async function memPaint(s){const b=$("#mems");if(!b||!$(".split.wm"))return;const L=(await users(s.m)).filter(u=>!u.gone);if(!b.isConnected)return;const off=u=>/off|inv/.test(presOf(u)),G=[],done=new Set();
@@ -1770,7 +1796,7 @@ function chEdit(s,c,kind,cat){const nw=!c;c=c||{id:rid(6),n:"",k:kind==="voc"?"v
 function catEdit(s,k){const nw=!k;k=k||{id:rid(6),n:""};const inn=s.ch.filter(c=>c.cat===k.id);
   const d=modal(`<h2 style="margin-top:0">${nw?"Nouvelle catégorie":"Paramètres de la catégorie"}</h2>${fLab("Nom")}<div class="row" style="flex-wrap:nowrap">${emoBox("cae",k.e)}<input class="in" id="can" maxlength="30" placeholder="Jeux" value="${esc(k.n)}"></div>
    ${fLab("Couleur du nom")}${fCol("cao",k.col)}${fLab("Qui peut y entrer ?","Vaut pour tous ses salons, sauf ceux qui ont leur propre réglage.")}${fWho("car",s,k.r,"Tout le monde")}
-   ${fLab("Salons dans cette catégorie")}<div class="fwho">${s.ch.map(c=>`<label class="chk"><input type="checkbox" data-in="${esc(c.id)}" ${c.cat===k.id?"checked":""}><span class="row" style="gap:6px">${I(c.k==="voc"?"sound":"hash","s")} ${esc(c.n)}</span></label>`).join("")}</div>
+   ${fLab("Salons dans cette catégorie","Coche ceux que tu veux y mettre. Les autres restent où ils sont.")}<div class="fwho">${s.ch.map(c=>`<label class="chk"><input type="checkbox" data-in="${esc(c.id)}" ${c.cat===k.id?"checked":""}><span class="row" style="gap:6px">${I(c.k==="voc"?"sound":"hash","s")} ${esc(c.n)}${(x=>x&&x.id!==k.id?`<small class="mu">dans ${esc(x.n)}</small>`:"")((s.cats||[]).find(x=>x.id===c.cat))}</span></label>`).join("")}</div>
    <div class="row" style="margin-top:18px"><button class="btn pr" id="caok">${nw?"Créer":"Enregistrer"}</button><button class="btn" data-x>Annuler</button>${nw?"":fMove("ca")}</div>`);fInit(d);const q=x=>d.querySelector(x);
   q("#caok").onclick=async()=>{const z=srvOf(s),o={id:k.id,n:q("#can").value.trim().slice(0,30)||"Catégorie"},e=oneEmo(q("#cae").value),col=q("#cao").dataset.v,r=whoVal(d,"car");if(e)o.e=e;if(col)o.col=col;if(r)o.r=r;const K=z.cats||[];if(nw&&K.length>=20)return toast("20 catégories maximum.");
     const inc=new Set([...d.querySelectorAll("[data-in]:checked")].map(x=>x.dataset.in)),ch=z.ch.map(c=>{c={...c};if(inc.has(c.id))c.cat=k.id;else if(c.cat===k.id)delete c.cat;return c});if(await chPut(s,ch,nw?[...K,o]:K.map(x=>x.id===k.id?o:x),nw?"Catégorie créée !":"Enregistré !"))d.remove()};
