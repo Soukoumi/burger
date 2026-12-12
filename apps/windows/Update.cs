@@ -74,7 +74,7 @@ namespace Burger
                 int r = 36; p.AddArc(0, 0, r, r, 180, 90); p.AddArc(Width - r, 0, r, r, 270, 90); p.AddArc(Width - r, Height - r, r, r, 0, 90); p.AddArc(0, Height - r, r, r, 90, 90);
                 p.CloseFigure(); Region = new Region(p);
             }
-            t.Interval = 110; t.Tick += delegate { tick++; Invalidate(); }; t.Start();
+            t.Interval = 50; t.Tick += delegate { tick++; Invalidate(); }; t.Start();
         }
         public void Say(string s) { msg = s; Invalidate(); }
         protected override void OnPaint(PaintEventArgs e)
@@ -82,11 +82,18 @@ namespace Burger
             Graphics g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias; g.InterpolationMode = InterpolationMode.HighQualityBicubic;
             const int S = 190; int x = (Width - S) / 2, y = 36;
             if (img != null) g.DrawImage(img, x, y, S, S);
-            int bites = tick % 20; // 15 bouchées, puis une petite pause
-            for (int i = 0; i < Math.Min(bites, 15); i++)
+            // une vraie bouchée à la fois, de droite à gauche : bord dentelé net, et quelques miettes qui tombent
+            int f = tick % 44, k = Math.Min(5, f / 7), since = f - k * 7;
+            if (k > 0) using (Brush bk = new SolidBrush(BackColor))
             {
-                int c = i / 3, l = i % 3; float w = S * .27f;
-                using (Brush bk = new SolidBrush(BackColor)) g.FillEllipse(bk, x + S * (.80f - c * .15f) - w / 2, y + S * (.26f + l * .24f + (c % 2) * .03f) - w / 2, w, w);
+                float edge = x + S * (.86f - k * .14f), r = S * .085f;
+                g.FillRectangle(bk, edge, y, x + S - edge + 1, S);
+                for (int i = 0; i < 5; i++) g.FillEllipse(bk, edge - r * .75f, y + S * (.18f + i * .145f) - r + S * .02f, r * 2, r * 2);
+                if (k < 5 && since < 6) for (int i = 0; i < 4; i++)
+                {
+                    float c = 2.2f + i % 2 * 1.3f, a = since * (5 + i * 2);
+                    g.FillEllipse(Brushes.White, edge + 8 + i * 9 + since * 1.5f, y + S * (.42f + i % 3 * .08f) + a, c * 2, c * 2);
+                }
             }
             TextRenderer.DrawText(g, msg, new Font("Segoe UI", 10.5f, FontStyle.Bold), new Rectangle(0, 246, Width, 30), Color.FromArgb(190, 190, 200), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }

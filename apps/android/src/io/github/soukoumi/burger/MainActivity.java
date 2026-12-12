@@ -171,15 +171,20 @@ public class MainActivity extends Activity {
         protected void onDraw(android.graphics.Canvas g) {
             float d = getResources().getDisplayMetrics().density, s = 190 * d, x = (getWidth() - s) / 2, y = getHeight() / 2f - s * .65f;
             if (img != null) g.drawBitmap(img, null, new android.graphics.RectF(x, y, x + s, y + s), p);
-            int bites = Math.min(15, (int) ((System.currentTimeMillis() - t0) / 110 % 20));
-            for (int i = 0; i < bites; i++) {
-                int c = i / 3, l = i % 3;
-                g.drawCircle(x + s * (.80f - c * .15f), y + s * (.26f + l * .24f + (c % 2) * .03f), s * .135f, bg);
+            // une vraie bouchée à la fois, de droite à gauche : bord dentelé net, et quelques miettes qui tombent
+            int f = (int) ((System.currentTimeMillis() - t0) / 50 % 44), k = Math.min(5, f / 7), since = f - k * 7;
+            if (k > 0) {
+                float edge = x + s * (.86f - k * .14f), r = s * .085f;
+                g.drawRect(edge, y, x + s + 1, y + s, bg);
+                for (int i = 0; i < 5; i++) g.drawCircle(edge + r * .25f, y + s * (.20f + i * .145f), r, bg);
+                p.setColor(0xffffffff);
+                if (k < 5 && since < 6) for (int i = 0; i < 4; i++)
+                    g.drawCircle(edge + (8 + i * 9 + since * 1.5f) * d, y + s * (.42f + i % 3 * .08f) + since * (5 + i * 2) * d, (2.2f + i % 2 * 1.3f) * d, p);
             }
             p.setColor(0xffbebec8); p.setTextSize(15 * d); p.setTextAlign(android.graphics.Paint.Align.CENTER); p.setFakeBoldText(true);
             g.drawText(msg, getWidth() / 2f, y + s + 34 * d, p);
             p.setColor(0xffffffff);
-            postInvalidateDelayed(60);
+            postInvalidateDelayed(40);
         }
     }
 
