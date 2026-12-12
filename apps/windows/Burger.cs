@@ -32,7 +32,7 @@ namespace Burger
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
         static string OldDir { get { return Path.Combine(Path.GetDirectoryName(InstallDir), "Burger"); } }
         public static string DataDir, BinDir, UiDir;
-        public static string Sfx { get { return Test != "" ? "-test" : ""; } }
+        public static string Sfx { get { return Test != "" ? "-test" : Store.On ? "-store" : ""; } }
 
         [STAThread]
         static void Main(string[] args)

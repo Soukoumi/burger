@@ -10,7 +10,7 @@
   <Resources><Resource Language="fr-FR"/></Resources>
   <Applications>
     <Application Id="Burger" Executable="Burger.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="{DisplayName}" Description="Messagerie : discussions, groupes, serveurs, appels." BackgroundColor="transparent" Square150x150Logo="Images\Carre150.png" Square44x44Logo="Images\Carre44.png"/>
+      <uap:VisualElements DisplayName="{DisplayName}" Description="Messagerie : discussions, groupes, serveurs, appels." BackgroundColor="#0a0a0c" Square150x150Logo="Images\Carre150.png" Square44x44Logo="Images\Carre44.png"/>
       <Extensions>
         <desktop:Extension Category="windows.startupTask" Executable="Burger.exe" EntryPoint="Windows.FullTrustApplication">
           <desktop:StartupTask TaskId="BurgerStart" Enabled="false" DisplayName="{DisplayName}"/>
