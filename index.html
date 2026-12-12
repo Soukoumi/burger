@@ -517,7 +517,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   const markRead=()=>{if(isSrv){const k=LS.get("b_seen",{});k[cid+"/"+opt.ch]=now();LS.set("b_seen",k);rail();tabs()}
     else if(now()-lastSeen>4000&&!document.hidden){lastSeen=now();S.updateDoc(D("chats",cid),{["read."+me.uid]:now()}).catch(()=>{})}};
   const render=async()=>{const need=docs.map(d=>d.by);if(isSrv)(await users(need)).forEach(u=>us[u.id]=u);else(await users(need.filter(x=>!us[x]))).forEach(u=>us[u.id]=u);
-    const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<120;let h="",prev=null,pd="";const LAY=LS.get("b_lay","lines"),L=LAY==="lines",BL=LAY==="bubl",names=L||BL||isSrv||meta.type==="group";list.classList.toggle("lines",L);list.classList.toggle("bubl",BL);
+    const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<120;let h="",prev=null,pd="";const LAY=LS.get("b_lay","bubl"),L=LAY==="lines",BL=LAY==="bubl",names=L||BL||isSrv||meta.type==="group";list.classList.toggle("lines",L);list.classList.toggle("bubl",BL);
     const lm=[...docs].reverse().find(m=>!m.del&&!blocked(m.by)),lastMine=lm&&lm.by===me.uid?lm:null;
     for(const m of docs){if(blocked(m.by)){continue}const t=m.at,d=new Date(t).toDateString();if(d!==pd){h+=`<div class="daysep">${dayLbl(t)}</div>`;pd=d;prev=null}
       const grp=prev&&prev.by===m.by&&t-prev.at<5*60000&&!m.rp,u=us[m.by]||{id:m.by,name:"?"};prev=m;
@@ -1027,12 +1027,12 @@ async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.provi
     </div>
    <h2>Personnaliser l'appli</h2><div class="panel" style="display:grid;gap:14px">
     <div class="sm b">Présentation des messages</div>
-    <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","lines")===k?"on":""}">${n}</button>`).join("")}</div>
+    <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","bubl")===k?"on":""}">${n}</button>`).join("")}</div>
     <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label>
     ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"]]
       .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
     ${!APPMODE&&window.Notification?`<button class="btn sm" id="mnot" style="justify-self:start">${I("bell","s")} ${Notification.permission==="granted"?"Notifications activées ✓":"Activer les notifications"}</button>`:""}
-    <a class="btn sm" href="#/appli" style="justify-self:start">${I("down","s")} Applis PC et Android</a>
+    ${APPMODE?"":`<a class="btn sm" href="#/appli" style="justify-self:start">${I("down","s")} Applis PC et Android</a>`}
     ${(PRIV.blocked||[]).length?`<div><div class="sm mu" style="margin-bottom:6px">Personnes bloquées</div><div id="mblk"></div></div>`:""}
     ${ADMIN?`<a class="btn sm" href="#/admin" style="justify-self:start">${I("shield","s")} Modération</a>`:""}</div>
    <h2>Mon compte</h2><div class="panel" style="display:grid;gap:10px"><div class="sm">Connecté avec <b>${esc(me.email||"")}</b></div>
