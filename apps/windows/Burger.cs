@@ -20,14 +20,14 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Saucissonuwu")]
 [assembly: AssemblyCopyright("Saucissonuwu - https://soukoumi.github.io/burger/")]
 [assembly: AssemblyDescription("Burger : messagerie")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
 
 namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
         public static string DataDir, BinDir, UiDir;
@@ -86,6 +86,7 @@ namespace Burger
                 Directory.CreateDirectory(Path.GetDirectoryName(dst));
                 using (Stream s = a.GetManifestResourceStream(r)) using (FileStream f = File.Create(dst)) s.CopyTo(f);
             }
+            File.WriteAllText(Path.Combine(BinDir, "ui-version.txt"), Version); // interface embarquée
             File.WriteAllText(vf, Version);
         }
 
@@ -197,18 +198,54 @@ namespace Burger
             Thread q = new Thread(delegate() { quitEv.WaitOne(); ui.Post(delegate { Quit(); }, null); });
             q.IsBackground = true; q.Start();
 
-            if (!hidden) ShowWin("");
-            else if (GetFlag("social"))
+            // pendant que l'appli reste à côté de l'horloge : mises à jour cherchées toutes les 30 min, seulement fenêtre fermée
+            System.Windows.Forms.Timer up = new System.Windows.Forms.Timer();
+            up.Interval = 30 * 60 * 1000;
+            up.Tick += async delegate
+            {
+                if (!ready || (form != null && !form.IsDisposed && form.Visible)) return;
+                if (form != null && !form.IsDisposed && await form.InCall()) return;
+                bool did = await System.Threading.Tasks.Task.Run(() => UiUpdate.Run(delegate { }));
+                if (did && form != null && !form.IsDisposed && !form.Visible && !await form.InCall()) form.ReloadUi();
+            };
+            up.Start();
+
+            if (!hidden) Open();
+            else Open(GetFlag("social"));
+        }
+        bool ready;
+        // à l'ouverture : petite fenêtre de chargement, mise à jour automatique, puis l'appli
+        async void Open()
+        {
+            Splash sp = new Splash(); sp.Show();
+            DateTime t0 = DateTime.UtcNow;
+            await System.Threading.Tasks.Task.Run(() => UiUpdate.Run(delegate(string m) { ui.Post(delegate { if (!sp.IsDisposed) sp.Say(m); }, null); }));
+            sp.Say("Ouverture…");
+            int left = 1300 - (int)(DateTime.UtcNow - t0).TotalMilliseconds;
+            if (left > 0) await System.Threading.Tasks.Task.Delay(left);
+            ready = true; ShowWin("");
+            sp.Close();
+        }
+        // au démarrage de Windows : pareil, mais sans rien afficher
+        async void Open(bool social)
+        {
+            await System.Threading.Tasks.Task.Delay(social ? 10000 : 1000);
+            await System.Threading.Tasks.Task.Run(() => UiUpdate.Run(delegate { }));
+            ready = true;
+            if (wantShow) { ShowWin(""); return; }
+            if (social)
             {
                 System.Windows.Forms.Timer bg = new System.Windows.Forms.Timer();
-                bg.Interval = 15000;
+                bg.Interval = 5000;
                 bg.Tick += delegate { bg.Stop(); bg.Dispose(); StartBackground(); };
                 bg.Start();
             }
         }
 
+        bool wantShow;
         public void ShowWin(string hash)
         {
+            if (!ready) { wantShow = true; return; }
             if (form == null || form.IsDisposed) { form = new MainForm(this, hash); form.Show(); }
             else
             {

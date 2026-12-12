@@ -85,7 +85,8 @@ namespace Burger
             try
             {
                 CoreWebView2Environment.SetLoaderDllFolderPath(Program.BinDir);
-                CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.DataDir, "WebView2"), null);
+                CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.DataDir, "WebView2"),
+                    new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required")); // la sonnerie d'un appel part toute seule
                 await wv.EnsureCoreWebView2Async(env);
             }
             catch (Exception e)
@@ -122,7 +123,30 @@ namespace Burger
                 e.State = ours && (e.PermissionKind == CoreWebView2PermissionKind.Microphone || e.PermissionKind == CoreWebView2PermissionKind.Camera)
                     ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
             };
-            cw.Navigate(Home + startHash);
+            cw.Navigate(Home + "?v=" + UiUpdate.Current + startHash);
+            // Mélangeur de volume de Windows : nos sessions audio s'appellent « Burger »
+            Timer vol = new Timer(); vol.Interval = 3000; bool busy = false;
+            vol.Tick += async delegate
+            {
+                if (busy) return;
+                busy = true;
+                try
+                {
+                    List<int> pids = new List<int>();
+                    foreach (CoreWebView2ProcessInfo p in wv.CoreWebView2.Environment.GetProcessInfos()) pids.Add(p.ProcessId);
+                    string exe = Application.ExecutablePath;
+                    await Task.Run(() => Volume.Label(pids, "Burger", exe));
+                }
+                catch { }
+                busy = false;
+            };
+            vol.Start();
+            FormClosed += delegate { vol.Dispose(); };
+        }
+        public void ReloadUi() { if (wv.CoreWebView2 != null) wv.CoreWebView2.Navigate(Home + "?v=" + UiUpdate.Current); }
+        public async Task<bool> InCall()
+        {
+            try { return wv.CoreWebView2 != null && await wv.CoreWebView2.ExecuteScriptAsync("typeof CALL!=='undefined'&&!!CALL") == "true"; } catch { return false; }
         }
 
         public void Go(string hash)
