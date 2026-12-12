@@ -60,6 +60,10 @@ class Bridge {
         Sched.show(c, chat ? Sched.chatCode(hash) : 3000 + Math.abs((title + text).hashCode() % 1000), title, text, hash);
     }
 
+    /** Musique en cours dans Spotify (JSON, ou « null »). */
+    @JavascriptInterface
+    public String music() { return MainActivity.ours(url) ? Music.json() : "null"; }
+
     /** Page cachée qui ne sert qu'à recevoir les messages. */
     @JavascriptInterface
     public boolean bg() { return hidden; }

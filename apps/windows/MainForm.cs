@@ -29,7 +29,7 @@ namespace Burger
         const string BridgeJs = @"(()=>{let n=0;const p={};
  window.chrome.webview.addEventListener('message',e=>{const d=e.data;if(d&&d.rid&&p[d.rid]){p[d.rid](d.res);delete p[d.rid]}});
  const call=(cmd,...a)=>new Promise(r=>{const rid='r'+(++n);p[rid]=r;window.chrome.webview.postMessage(JSON.stringify({rid,cmd,a}))});
- window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),clear:h=>call('clear',String(h)),game:l=>call('game',l),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
+ window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),clear:h=>call('clear',String(h)),game:l=>call('game',l),music:k=>call('music',String(k||'')),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
 
         public MainForm(AppCtx c, string hash)
         {
@@ -247,6 +247,7 @@ namespace Burger
                     foreach (object o in (System.Collections.ArrayList)a[0]) names.Add(o.ToString());
                     res = await Task.Run(() => Games.Running(names));
                 }
+                else if (cmd == "music") { string k = a[0].ToString(); res = await Task.Run(() => Music.Now(k)); }
                 else if (cmd == "cap?") res = Burger.Capture.Possible();
                 else if (cmd == "caplist") res = await Task.Run(() => Sources.List(true));
                 else if (cmd == "capstart") res = CapStart(a[0].ToString(), (bool)a[1]);

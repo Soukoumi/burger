@@ -70,6 +70,7 @@ public class Live extends Service {
         try {
             final WebView w = wv = new WebView(this);
             final Bridge b = new Bridge(this, true);
+            Music.page = w; Music.start(this);
             MainActivity.settings(w);
             w.addJavascriptInterface(b, "BurgerApp");
             w.setWebViewClient(new WebViewClient() {
@@ -85,7 +86,7 @@ public class Live extends Service {
             w.loadUrl(MainActivity.HOME);
         } catch (Exception e) { wv = null; android.util.Log.i("Burger", "page cachée : " + e); }
     }
-    private void drop() { if (wv != null) { WebView w = wv; wv = null; w.destroy(); } }
+    private void drop() { if (wv != null) { WebView w = wv; wv = null; if (Music.page == w) Music.page = null; w.destroy(); } }
 
     @Override public void onDestroy() { drop(); if (me == this) me = null; super.onDestroy(); }
     @Override public IBinder onBind(Intent i) { return null; }

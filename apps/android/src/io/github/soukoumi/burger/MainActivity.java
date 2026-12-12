@@ -52,6 +52,7 @@ public class MainActivity extends Activity {
         setContentView(root);
 
         Live.window = true; // la fenêtre écoute : la page cachée n'est plus utile
+        Music.page = wv; Music.start(this);
         settings(wv);
         wv.setBackgroundColor(Color.parseColor(BG));
         wv.addJavascriptInterface(bridge, "BurgerApp");
@@ -261,7 +262,7 @@ public class MainActivity extends Activity {
     protected void onPause() { super.onPause(); Sched.appOpen = false; }
 
     @Override
-    protected void onDestroy() { super.onDestroy(); if (isFinishing() || !isChangingConfigurations()) { Live.window = false; wv.destroy(); Live.sync(this); } }
+    protected void onDestroy() { super.onDestroy(); if (isFinishing() || !isChangingConfigurations()) { Live.window = false; if (Music.page == wv) Music.page = null; wv.destroy(); Live.sync(this); } }
 
     @Override
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); wv.saveState(b); }
