@@ -466,7 +466,7 @@ body.calm .sv :is(.lk .ic,.lks){animation:none}body.calm .sv .lk i{display:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.16",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.17",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -489,7 +489,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.16";
+const VERSION="1.4.17";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -1306,19 +1306,19 @@ const ICE={iceServers:[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.googl
 let CALL=null;
 const durLbl=d=>d<60?`${d|0} s`:`${d/60|0} min ${String(d%60|0).padStart(2,"0")}`;
 // note douce : monte lentement, s'éteint doucement, sans attaque ni aigus
-function soft(a,t,f,v,len=1.8){const lp=a.createBiquadFilter(),g=a.createGain();lp.type="lowpass";lp.frequency.value=1100;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.07);g.gain.setTargetAtTime(0,t+.12,len/4.5);
+function soft(a,t,f,v,len=1.8,at=.07){const lp=a.createBiquadFilter(),g=a.createGain();lp.type="lowpass";lp.frequency.value=at<.05?1900:1100;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);g.gain.setTargetAtTime(0,t+at+.05,len/4.5);
   const wo=a.createOscillator(),wg=a.createGain();wo.frequency.value=.9+Math.random()*.4;wg.gain.value=5;wo.connect(wg);wo.start(t);wo.stop(t+len+.3);
   for(const[m,k,c]of[[1,1,0],[1,.35,4],[2,.12,0]]){const x=a.createOscillator(),q=a.createGain();x.type="sine";x.frequency.value=f*m;x.detune.value=c;wg.connect(x.detune);q.gain.value=k;x.connect(q).connect(lp);x.start(t);x.stop(t+len+.3)}lp.connect(g);const w=a.createGain();w.gain.value=.3;g.connect(OUT(a));g.connect(w).connect(WET)}
-// sonnerie : quatre accords chauds, égrenés lentement (grave, puis les notes)
-const RINGC=[[174.6,349.2,440,523.3,440],[164.8,329.6,392,493.9,392],[146.8,293.7,349.2,440,349.2],[130.8,261.6,329.6,392,329.6]];
+// sonnerie composée maison dans FL Studio (sonnerie.fsc) : [note, force], une croche chacune, à 130 à la minute ; jouée deux octaves plus bas pour rester douce
+const RINGM=[[80,113],[76,45],[78,45],[76,46],[78,45],[80,105],[76,49]],RINGQ=60/130/2;
 let RING=null;
 // une seule sonnerie à la fois : si plusieurs appels arrivent, ou si Burger est ouvert dans plusieurs onglets
 function ringTone(kind){RING?.();let free,own=!navigator.locks||kind!=="in",stop=false,n=0;const a=ac();if(a.state==="suspended")a.resume();
   const beep=()=>{if(stop)return;if(!own)return take();const t=a.currentTime+.05;
-    if(kind==="in"){const c=RINGC[n++%4];soft(a,t,c[0],.15,3.6);soft(a,t+.03,c[0]*1.5,.05,3.2);c.slice(1).forEach((f,k)=>soft(a,t+.12+k*.46+Math.random()*.025,f,[.17,.14,.15,.1][k],2.4))}
+    if(kind==="in")RINGM.forEach(([k,v],i)=>soft(a,t+i*RINGQ,440*2**((k-69)/12),.12+v/113*.2,i===6?2:1.3,.018));
     else{soft(a,t,349.2,.09,2);soft(a,t+.5,440,.08,2.2)}};
   const take=()=>navigator.locks.request("burger-sonnerie",{ifAvailable:true},l=>{if(!l||stop||own)return;own=true;beep();return new Promise(ok=>free=ok)}).catch(()=>{own=true});
-  const bg=kind==="in"&&!!window.BurgerApp&&!here();if(!bg)beep();const rt=setTimeout(()=>{if(bg||!own)beep()},bg?2500:250),iv=setInterval(beep,3800),end=()=>{stop=true;free?.();clearTimeout(rt);clearInterval(iv);if(RING===end)RING=null};return RING=end}
+  const bg=kind==="in"&&!!window.BurgerApp&&!here();if(!bg)beep();const rt=setTimeout(()=>{if(bg||!own)beep()},bg?2500:250),iv=setInterval(beep,kind==="in"?RINGQ*16e3:3800),end=()=>{stop=true;free?.();clearTimeout(rt);clearInterval(iv);if(RING===end)RING=null};return RING=end}
 async function getMedia(kind){if(!navigator.mediaDevices?.getUserMedia)throw Error("Les appels ne sont pas possibles sur cet appareil.");
   try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:kind==="video"?{facingMode:"user",width:{ideal:1280},height:{ideal:720}}:false})}
   catch(e){throw Error(/NotAllowed|Permission/i.test(e.name+e.message)?"Autorise le micro"+(kind==="video"?" et la caméra":"")+" pour appeler.":/NotFound/i.test(e.name)?(kind==="video"?"Aucune caméra ou aucun micro trouvé.":"Aucun micro trouvé."):"Micro ou caméra indisponible.")}}
