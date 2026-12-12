@@ -178,6 +178,8 @@ a.btn:not(.pr){color:var(--tx)}.inst{margin-top:28px}
 .side .head{padding:14px 14px 8px;display:flex;align-items:center;gap:8px}
 .chat{display:flex;flex-direction:column;min-height:0;height:100%;background:var(--chatbg)}
 .chat header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side);backdrop-filter:blur(10px);flex:none}
+#pinb{flex:none;display:flex;align-items:center;gap:6px;padding:5px 8px 5px 14px;border-bottom:1px solid var(--line);font-size:14px}#pinb[hidden]{display:none}#pinb button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;min-height:36px;border-radius:10px}#pinb [data-pgo]{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;padding:0}#pinb [data-pgo] b{flex:0 1 auto;max-width:40%}#pinb [data-pgo] span{flex:1;min-width:0}#pinb [data-pall]{padding:0 12px;font-weight:700;white-space:nowrap}@media(hover:hover){#pinb [data-pall]:hover{background:var(--bg3)}}
+.pinl{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow-y:auto}.pini{background:var(--bg3);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}.pint{overflow-wrap:anywhere;white-space:pre-wrap}.pint:empty{display:none}.pini>img,.pini>video{max-width:100%;max-height:260px;border-radius:10px;align-self:flex-start}
 .msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:2px;background:transparent}
 .m{display:flex;gap:8px;align-items:flex-end;position:relative;max-width:100%;padding:0 4px;margin-top:8px}
 .m.cont{margin-top:2px}.m .gut{width:32px;flex:none;align-self:flex-end}
@@ -567,7 +569,7 @@ body:not(.dk) #dock{display:none}#rail:empty{background:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.5.6",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.5.7",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -590,7 +592,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.5.6";
+const VERSION="1.5.7";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -645,7 +647,7 @@ function emLazy(root){const G=root.querySelectorAll("[data-lz]");if(!G.length)re
 const rid=(n=10)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"abcdefghijkmnopqrstuvwxyz23456789"[b%33]).join("");
 
 // ---------- icônes
-const P={chev:'<path d="M6 9l6 6 6-6"/>',ear:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',earoff:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/><path d="M3 3l18 18"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',pen:'<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>',brush:'<path d="M20.500 3.500c-4 1.500-8 5.500-10 9l2.500 2.500c3.500-2 7.500-6 7.500-11.500z"/><path d="M10 13c-3-.500-4.500 1.500-4.500 4 0 1.500-1 2.500-2.500 3 5 1.500 9-1 9.500-4.500"/>',reply:'<path d="M9 6L4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7v1"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.500V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.500"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14c2.3.6 3.8 2.8 3.8 6"/>',
+const P={pin:'<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',chev:'<path d="M6 9l6 6 6-6"/>',ear:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',earoff:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/><path d="M3 3l18 18"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',pen:'<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500"/>',brush:'<path d="M20.500 3.500c-4 1.500-8 5.500-10 9l2.500 2.500c3.500-2 7.500-6 7.500-11.500z"/><path d="M10 13c-3-.500-4.500 1.500-4.500 4 0 1.500-1 2.500-2.500 3 5 1.500 9-1 9.500-4.500"/>',reply:'<path d="M9 6L4 11l5 5"/><path d="M4 11h9a7 7 0 0 1 7 7v1"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.500V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.500"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14c2.3.6 3.8 2.8 3.8 6"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="M7 4l13 8-13 8z"/>',game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
 star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M12 3v13M7 8l5-5 5 5"/>',
@@ -1058,7 +1060,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
      <div class="grow"><div class="b ell">${title}</div><div class="xs mu ell">${isSrv?esc(opt.chan.d||opt.server.name):meta.type==="group"?meta.m.length+" membres":other?`<span class="stl p-${presOf(other)}" data-long data-pres="${esc(other.id)}">${presH(other,1)}</span>${other.stt?" · "+esc((other.ste||"")+" "+other.stt):""}`:""}</div></div>
      ${other&&isFriend(other.id)&&!blocked(other.id)?`<button class="ibtn" id="ccall" title="Appel vocal">${I("phone")}</button><button class="ibtn" id="cvid" title="Appel vidéo">${I("cam")}</button>`:""}
      ${!isSrv&&meta.type==="group"?`<a class="ibtn" id="gcall" href="#/c/${cid}/voc" title="Appel de groupe">${I("phone")}</a><button class="ibtn" id="gset" title="Réglages du groupe">${I("gear")}</button>`:""}${other?`<button class="ibtn" id="dmore" title="Plus">${I("more")}</button>`:""}${opt.right||""}</header>${!isSrv&&meta.type==="group"?`<a class="vnow" data-vnow="chats/${cid}" href="#/c/${cid}/voc" hidden></a>`:""}
-    <div class="msgs" id="msgs"><div class="mu sm" style="margin:auto">Chargement…</div></div><div class="typing" id="typ"></div><div id="rpb"></div><div id="sbx"></div><div id="emx"></div>
+    <div id="pinb" hidden></div><div class="msgs" id="msgs"><div class="mu sm" style="margin:auto">Chargement…</div></div><div class="typing" id="typ"></div><div id="rpb"></div><div id="sbx"></div><div id="emx"></div>
     <form class="comp" id="comp"><div class="box"><label class="ibtn" title="Photo, vidéo ou fichier">${I("clip")}<input type="file" id="att" hidden></label>
      <textarea id="mt" rows="1" maxlength="5000" placeholder="${isSrv?"Écrire dans #"+esc(opt.chName):"Message…"}"></textarea><button type="button" class="ibtn" id="emb" title="Emojis">${I("smile")}</button><button type="button" class="ibtn" id="gfb" title="GIF"><b>GIF</b></button><button type="button" class="ibtn" id="sbb" title="Soundboard">${I("sound")}</button></div><button type="button" class="ibtn" id="vcb" title="Message vocal">${I("mic")}</button><button class="ibtn send" title="Envoyer">${I("send")}</button></form>`;
   const ref=C(...path,"msgs"),list=$("#msgs"),mt=$("#mt"),frm=$("#comp");
@@ -1111,7 +1113,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   PAGE.push(()=>{if(OPENC===oc)OPENC=null});
   PAGE.push(S.onSnapshot(q,s=>{const fresh=[];
     if(!first)s.docChanges().forEach(ch=>{if(ch.type==="added"){const m=ch.doc.data({serverTimestamps:"estimate"});if(m.snd&&m.by!==me.uid&&now()-msOf(m.at)<20000)fresh.push(m.snd)}});
-    docs=s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return{id:d.id,...x,at:msOf(x.at)}}).filter(m=>!m.snd||m.t).reverse();MSGC[mc]=docs;render().then(()=>{first=false;CHOK?.()});fresh.forEach(playSound);markRead();
+    docs.forEach(m=>PIN.some(p=>p.pin===m.id)&&pinM.set(m.id,m));docs=s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});return{id:d.id,...x,at:msOf(x.at)}}).filter(m=>!m.snd||m.t).reverse();MSGC[mc]=docs;render().then(()=>{first=false;pinBar();CHOK?.()});fresh.forEach(playSound);markRead();
     // l'aperçu de la liste en retard sur le dernier message (envoi coupé…) : on le remet à jour
     if(!isSrv&&!s.metadata?.hasPendingWrites){const n=[...docs].reverse().find(m=>!m.del),c=CH.find(x=>x.id===cid);
       if(n&&c&&n.at>(c.last?.at||0)+1500)S.updateDoc(D("chats",cid),{last:{t:msgPreview(n).slice(0,90),by:n.by,at:n.at},at:n.at}).catch(()=>{})}},e=>{list.innerHTML=`<div class="empty">${esc(fbErr(e))}</div>`}));
@@ -1192,8 +1194,28 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
     if(b.dataset.goto){const el=list.querySelector(`.m[data-id="${CSS.escape(b.dataset.goto)}"]`);if(!el)return toast("Message trop ancien");el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
     if(b.dataset.re){const[id,em]=b.dataset.re.split("|"),m=docs.find(x=>x.id===id);if(m)react(m,em)}};
   const react=(m,em)=>S.updateDoc(D(...path,"msgs",m.id),{["re."+em]:(m.re?.[em]||[]).includes(me.uid)?S.arrayRemove(me.uid):S.arrayUnion(me.uid)}).catch(er=>toast(esc(fbErr(er))));
+  // messages épinglés : petites fiches rangées avec les messages (sans date « at », donc jamais affichées dans la discussion)
+  let PIN=[],PALL=[];const pinMay=u=>{if(!isSrv)return true;const v=SV.find(x=>x.id===cid)||opt.server;return v.owner===u||!!v.pm?.[u]?.includes("msg")},pinCan=()=>pinMay(me.uid)&&(!isSrv||chWrite(SV.find(x=>x.id===cid)||opt.server,opt.chan)),pinM=new Map();
+  const pinMsg=id=>docs.find(m=>m.id===id)||pinM.get(id),pinOk=()=>PIN.filter(p=>{const m=pinMsg(p.pin);return m&&!m.del&&!blocked(m.by)});
+  const pinGo=id=>{const el=list.querySelector(`.m[data-id="${CSS.escape(id)}"]`);if(!el)return false;stick=false;el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600);return true};
+  const pinBar=()=>{const b=$("#pinb");if(!b||!list.isConnected)return;const L=pinOk(),m=L.length&&pinMsg(L[0].pin);b.hidden=!m;if(!m){b.innerHTML="";return}
+    b.innerHTML=`<button type="button" data-pgo>${I("pin","s")}<b class="ell">${esc(us[m.by]?.name||"…")}</b><span class="ell mu">${esc(msgPreview(m))}</span></button><button type="button" data-pall title="Messages épinglés">${L.length>1?L.length+" épinglés":"Voir"}</button>`;
+    b.querySelector("[data-pgo]").onclick=()=>{if(!pinGo(m.id))pinList()};b.querySelector("[data-pall]").onclick=pinList};
+  const pinOff=id=>Promise.all(PALL.filter(p=>p.pin===id).map(p=>p.by===me.uid||isSrv?S.deleteDoc(D(...path,"msgs",p.id)):S.updateDoc(D(...path,"msgs",p.id),{"re.u":S.arrayUnion(me.uid)}))).then(()=>{PIN=PIN.filter(p=>p.pin!==id);pinBar();toast("Message désépinglé.")},er=>toast(esc(fbErr(er))));
+  const pinOn=m=>{if(PIN.length>=50)return toast("50 messages épinglés maximum. Enlèves-en un d'abord.");S.addDoc(ref,{by:me.uid,pin:m.id,ts:now()}).then(()=>toast("Message épinglé."),er=>toast(esc(fbErr(er))))};
+  function pinList(){const d=modal(`<h2 style="margin-top:0">Messages épinglés</h2><div class="pinl"></div><div class="row" style="margin-top:14px"><button type="button" class="btn" data-x>Fermer</button></div>`);const l=d.querySelector(".pinl");
+    const draw=()=>{l.innerHTML=pinOk().map(p=>{const m=pinMsg(p.pin);return`<div class="pini" data-id="${esc(m.id)}"><div class="row" style="gap:8px">${av(us[m.by]||{id:m.by,name:"?"},26)}<b class="ell">${esc(us[m.by]?.name||"…")}</b><span class="xs mu">${esc(dayLbl(m.at))} ${hh(m.at)}</span></div>
+      <div class="pint">${m.t?rich(m.t,m.em):m.img||m.vid?"":esc(msgPreview(m))}</div>${m.img?`<img src="${esc(m.img)}" loading="lazy" alt="">`:""}${m.vid?`<video src="${esc(m.vid)}" controls preload="metadata" playsinline></video>`:""}${m.file?`<a class="btn sm" href="${esc(m.file.u)}" target="_blank" rel="noopener" download>Télécharger</a>`:""}
+      <div class="row" style="gap:8px">${docs.some(x=>x.id===m.id)?`<button type="button" class="btn sm" data-pg>Voir dans la discussion</button>`:""}${pinCan()?`<button type="button" class="btn sm" data-pr>Désépingler</button>`:""}</div></div>`}).join("")||`<div class="empty">Plus aucun message épinglé.</div>`};draw();
+    l.onclick=async e=>{const id=e.target.closest(".pini")?.dataset.id;if(!id)return;if(e.target.closest("[data-pg]")){d.remove();pinGo(id)}else if(e.target.closest("[data-pr]")){e.target.closest("button").disabled=true;await pinOff(id);if(d.isConnected)draw()}else if(e.target.matches("img"))picView([e.target.src],e.target.src)}}
+  PAGE.push(S.onSnapshot(S.query(ref,S.where("pin",">","")),async s=>{const A=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>typeof p.pin==="string"&&!p.pin.includes("/"));
+    // dans un serveur, seules les fiches de quelqu'un qui a le droit comptent ; ailleurs, « re.u » veut dire désépinglé par un autre
+    PALL=A;const vu=new Set(),L=A.filter(p=>pinMay(p.by)&&(isSrv||!p.re?.u?.length)).sort((a,b)=>b.ts-a.ts).filter(p=>!vu.has(p.pin)&&vu.add(p.pin)).slice(0,50);
+    await Promise.all(L.filter(p=>!pinMsg(p.pin)).map(async p=>{try{const d=await S.getDoc(D(...path,"msgs",p.pin));if(d.exists()){const x=d.data();pinM.set(p.pin,{id:p.pin,...x,at:msOf(x.at)})}}catch{}}));
+    (await users(L.map(p=>pinMsg(p.pin)?.by).filter(u=>u&&!us[u]))).forEach(u=>us[u.id]=u);PIN=L;pinBar()},()=>{}));
   // clic droit (ou appui long sur téléphone) : répondre, emoji, supprimer…
   const menuOf=(m,x,y)=>{const own=m.by===me.uid;msgMenu(x,y,[[I("reply"),"Répondre",()=>setRP(m)],[I("smile"),"Emoji",null],...(m.t?[[I("copy"),"Copier le texte",()=>navigator.clipboard.writeText(m.t).then(()=>toast("Texte copié."),()=>toast("La copie n'a pas marché."))]]:[]),
+      ...(pinCan()&&!m.call?[PIN.some(p=>p.pin===m.id)?[I("pin"),"Désépingler",()=>pinOff(m.id)]:[I("pin"),"Épingler",()=>pinOn(m)]]:[]),
       ...(m.gif&&VOCU(m.img)&&!(PRIV.gif||[]).some(g=>g.u===m.img)?[[I("star"),"Garder ce GIF",()=>keepGif(m.img).then(ok=>ok&&toast("GIF gardé dans tes GIF ⭐"))]]:[]),
       ...(!own&&isSrv&&sPerm(srvOf(opt.server),"msg")?[[I("trash"),"Supprimer (modération)",async()=>{if(await ask("Supprimer ce message ?","Il disparaîtra pour tout le monde."))S.updateDoc(D(...path,"msgs",m.id),{del:true,t:"",img:"",vid:"",snd:null,voc:null,card:null,file:null,rp:null,re:{}}).catch(er=>toast(esc(fbErr(er))))},1]]:[]),
       own?[I("trash"),"Supprimer",async()=>{if(await ask("Supprimer ce message ?","Il disparaîtra pour tout le monde."))S.updateDoc(D(...path,"msgs",m.id),{del:true,t:"",img:"",vid:"",snd:null,voc:null,card:null,file:null,rp:null,re:{}}).catch(er=>toast(esc(fbErr(er))))},1]
