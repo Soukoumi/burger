@@ -20,14 +20,14 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Saucissonuwu")]
 [assembly: AssemblyCopyright("Saucissonuwu - https://soukoumi.github.io/burger/")]
 [assembly: AssemblyDescription("Burger : messagerie")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.4.7.0")]
+[assembly: AssemblyFileVersion("1.4.7.0")]
 
 namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.0";
+        public const string Version = "1.4.7";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
         public static string DataDir, BinDir, UiDir;
@@ -67,6 +67,7 @@ namespace Burger
         {
             try { using (EventWaitHandle ev = EventWaitHandle.OpenExisting("Burger-quit-1" + Sfx)) { ev.Set(); Thread.Sleep(2000); } } catch { }
         }
+        public static void TestLog(string t) { if (Test != "") try { File.AppendAllText(Path.Combine(Test, "journal.txt"), DateTime.Now.ToString("HH:mm:ss.f ") + t + "\n"); } catch { } }
         static void Signal()
         {
             try { using (EventWaitHandle ev = EventWaitHandle.OpenExisting("Burger-show-1" + Sfx)) ev.Set(); } catch { }

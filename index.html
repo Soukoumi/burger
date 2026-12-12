@@ -330,7 +330,9 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .se .cer:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:30px;text-align:center;background:#111}
 .se .stop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;z-index:2;pointer-events:none}.se .stop>.ibtn{pointer-events:auto;background:#0009;color:#fff}.se .aa{font-weight:800;font-size:18px}
 .se .sbot{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:2;background:linear-gradient(#0000,#000b)}.se .sbot .btn{flex:1;padding:14px 8px}.se .sbot.cam{justify-content:space-around}.se .sbot .ibtn{background:#0009;color:#fff;width:50px;height:50px}
-.se .shut{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff;background-clip:content-box;padding:5px;flex:none}.se .shut:active{transform:scale(.92)}
+.se .shut{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:#fff;background-clip:content-box;padding:5px;flex:none}.se .shut:active{transform:scale(.92)}.se .shut.vid{background:#ff4757;background-clip:content-box}.se.rec .shut{border-color:#0000;padding:17px;background:linear-gradient(#ff4757,#ff4757) content-box,conic-gradient(#ff4757 var(--p,0%),#fff5 0) border-box}
+.se .smod{position:absolute;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;gap:4px;padding:4px;border-radius:99px;background:#000a}.se .smod button{padding:9px 20px;border-radius:99px;font-weight:700;font-size:14px;color:#fffc;background:none;border:0}.se .smod .on{background:#fff;color:#111}
+.se.rec :is(.smod,.sbot .ibtn){visibility:hidden}.se .rtm:not([hidden]){position:absolute;top:calc(18px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;background:#000a;border-radius:99px;padding:7px 14px;font-weight:700;font-variant-numeric:tabular-nums}.se .rtm i{width:10px;height:10px;border-radius:50%;background:#ff4757}.se video.fit{object-fit:contain}
 .se .hint:not([hidden]){position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#0008;border-radius:99px;padding:10px 18px;font-weight:600;white-space:nowrap;pointer-events:none}
 .se .bin{position:absolute;left:50%;bottom:9%;width:58px;height:58px;margin-left:-29px;border-radius:50%;display:grid;place-items:center;background:#000a;opacity:0;pointer-events:none;transition:.15s}.se .bin.on{opacity:1}.se .bin.hot{background:#ff4757;transform:scale(1.3)}
 .sw2{position:absolute;inset:0;z-index:3;background:#000b;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;flex-direction:column;gap:12px}.sw2 .row{flex-wrap:nowrap;gap:8px}.sw2 textarea{width:100%;border:0;outline:0;background:none;text-align:center;font-weight:800;line-height:1.25;resize:none;border-radius:16px;padding:12px;user-select:text;-webkit-user-select:text}.sw2 textarea::placeholder{color:#fff8}.sw2 input{width:100%;accent-color:#fff;touch-action:auto}
@@ -355,6 +357,8 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
  #tabs a.plus{flex:none;width:54px;height:42px;border-radius:16px;margin:0 6px}#tabs .badge{top:-2px;right:calc(50% - 24px)}
  /* discussions */
  .chat>header{padding-left:4px!important;padding-right:4px!important;gap:6px!important}.chat>header .ibtn{width:40px;flex:none}.chat>header .grow{min-width:0}
+ .atts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}.atts button{display:grid;justify-items:center;gap:8px;padding:18px 4px;border-radius:18px;background:var(--bg3);border:1px solid var(--line);color:var(--tx);font-size:14px}.atts button:active{background:var(--bg4)}.atts .ic{width:28px;height:28px;color:var(--ac)}
+ .side{background:none;border-right:0}.side .head,.side .li,.side .st,.side .chn,.side .lbl{text-shadow:0 1px 3px #000b}.side .av,.side .badge{text-shadow:none}.bgi .side :is(.li,.chn){background:#000a;margin-bottom:6px}.bgi .side .mu,.bgi .side .lbl{color:#fffd}.bgi .side .head .ibtn{background:#0009;color:#fff}
  .chat{min-width:0}.comp{padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}.comp .box .ibtn{width:38px;height:40px;flex:none}.comp textarea{padding:8px 2px}
  .comp>.ibtn{width:46px;height:46px;flex:none}.comp:has(#mt:placeholder-shown) .send{display:none}.comp:not(:has(#mt:placeholder-shown)) #vcb{display:none}
  .comp #vcb{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.sb{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:calc(42 * var(--dv) / var(--z,1))}.sb>*{font-size:11.5px!important;padding:10px 2px!important;white-space:normal!important;text-align:center;min-width:0;line-height:1.2}#sbx{background:var(--bg2)}#mlay{grid-template-columns:repeat(3,minmax(0,1fr))}#mlay button{justify-content:center;text-align:center;font-size:12.5px;padding:12px 4px;line-height:1.2}
@@ -403,7 +407,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.6",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.7",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -426,7 +430,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.6";
+const VERSION="1.4.7";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -835,7 +839,13 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   let lastTyp=0;mt.oninput=()=>{mt.style.height="auto";mt.style.height=Math.min(140,mt.scrollHeight)+"px";if(!isSrv&&now()-lastTyp>3500&&mt.value){lastTyp=now();S.updateDoc(D("chats",cid),{["typ."+me.uid]:now()}).catch(()=>{})}};
   mt.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&innerWidth>760&&LS.get("b_enter",true)){e.preventDefault();$("#comp").requestSubmit()}if(e.key==="Escape"&&RP){e.stopPropagation();setRP(null)}};
   $("#comp").onsubmit=e=>{e.preventDefault();const t=mt.value.trim();if(!t)return;mt.value="";mt.style.height="";send({t,...emOf(t)});if(!isSrv)S.updateDoc(D("chats",cid),{["typ."+me.uid]:0}).catch(()=>{})};
-  $("#att").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const up=await uploadMedia(f,{maxDur:0,any:1});send(up.file?{file:{u:up.url,n:f.name.slice(0,120),sz:f.size}}:up.vid?{vid:up.url,th:up.th}:{img:up.url})}catch(er){toast(esc(er.message||er))}};
+  // sur téléphone, le trombone propose : appareil photo, galerie ou fichier (sur PC, il ouvre directement les fichiers)
+  const att=$("#att"),sendAtt=async f=>{try{const up=await uploadMedia(f,{maxDur:0,any:1});send(up.file?{file:{u:up.url,n:f.name.slice(0,120),sz:f.size}}:up.vid?{vid:up.url,th:up.th}:{img:up.url})}catch(er){toast(esc(er.message||er))}};
+  att.onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)sendAtt(f)};
+  att.parentNode.onclick=e=>{if(e.target===att||!matchMedia("(max-width:760px)").matches)return;e.preventDefault();$("#mt").blur();const d=document.createElement("div");d.className="sheet";
+    d.innerHTML=`<div class="in2"><div class="b" style="margin:0 6px 12px">Envoyer</div><div class="atts"><button data-k="cam">${I("camera")}<b>Caméra</b></button><button data-k="gal">${I("image")}<b>Galerie</b></button><button data-k="file">${I("clip")}<b>Fichier</b></button></div><button class="li mu" data-x>Annuler</button></div>`;
+    document.body.append(d);PAGE.push(()=>d.remove());d.onclick=async x=>{const k=x.target.closest("[data-k]")?.dataset.k;if(!k){if(x.target===d||x.target.closest("[data-x]"))d.remove();return}d.remove();
+      if(k==="cam"){const r=await storyEdit({cam:1});if(r&&att.isConnected)sendAtt(r.file);return}if(k==="gal")att.accept="image/*,video/*";else att.removeAttribute("accept");att.click()}};
   // soundboard
   // sons de l'appli enlevés : liste gardée sur le compte (« klaxon,prout ») ; ses propres sons se suppriment vraiment
   let sbLast=0,sbEd=false;const sbHid=()=>new Set(String(LS.get("b_sbh","")).split(",").filter(Boolean));
@@ -904,7 +914,7 @@ async function uploadMedia(f,o={},onp){const t=toastProg();const p=onp||t.set;
   try{if(o.audio){if(!/^audio\//.test(f.type))throw Error("Choisis un fichier audio.");if(f.size>(o.maxSz||2e6))throw Error(`Son trop lourd (${sizeLbl(o.maxSz||2e6)} max).`);const d=await mediaDur(f,"audio");if(d>(o.maxDur||6))throw Error(`Son trop long (${o.maxDur||6} s max).`);
       const r=await cldUp(f,"video",p);return{url:r.secure_url}}
     if(/^image\//.test(f.type)){const b=/^image\/(gif|webp)$/.test(f.type)&&f.size<8e6?f:await shrink(f);const r=await cldUp(b,"image",p);return{url:r.secure_url,th:r.secure_url}}
-    if(/^video\//.test(f.type)){if(f.size>CLD.maxVid)throw Error(`Vidéo trop lourde (${sizeLbl(CLD.maxVid)} max).`);const d=await mediaDur(f);if(o.maxDur!==0&&d>(o.maxDur||60)+.5)throw Error(`Vidéo trop longue : ${Math.round(d)} s (${o.maxDur||60} s max).`);
+    if(/^video\//.test(f.type)){if(f.size>CLD.maxVid)throw Error(`Vidéo trop lourde (${sizeLbl(CLD.maxVid)} max).`);const d=f.dur||await mediaDur(f);if(o.maxDur!==0&&d>(o.maxDur||60)+.5)throw Error(`Vidéo trop longue : ${Math.round(d)} s (${o.maxDur||60} s max).`);
       const r=await cldUp(f,"video",p);return{url:r.secure_url,vid:1,th:r.secure_url.replace("/upload/","/upload/so_0,w_480/").replace(/\.[a-z0-9]+$/i,".jpg"),dur:r.duration||d}}
     if(o.any){if(BADEXT.test(f.name))throw Error("Ce type de fichier est bloqué pour la sécurité de tous (programmes et scripts).");if(f.size>CLD.maxRaw)throw Error(`Fichier trop lourd (${sizeLbl(CLD.maxRaw)} max).`);
       const r=await cldUp(f,"raw",p);return{url:r.secure_url,file:1}}
@@ -989,7 +999,7 @@ function applyLook(l){l={...LOOK0,...(l||{})};const r=document.documentElement.s
   const k=Math.max(0,Math.min(100,l.tint??40))/100,S={bg:["#0a0a0c",.1],bg2:["#131317",.13],bg3:["#1c1c22",.17],bg4:["#26262e",.22],line:["#2a2a33",.32]},T={};
   for(const n in S){T[n]=blend(S[n][0],ac,S[n][1]*k);r.setProperty("--"+n,T[n])}
   r.setProperty("--rail",blend("#060607",ac,.08*k)+"e0");r.setProperty("--side",T.bg2+"e6");
-  r.setProperty("--appbg",l.app?.k==="p"&&l.app.v==="def"?`radial-gradient(900px 600px at 85% -10%,${ac}${Math.round(40*k).toString(16).padStart(2,"0")},transparent 60%),radial-gradient(700px 500px at -10% 110%,${ac}${Math.round(24*k).toString(16).padStart(2,"0")},transparent 60%),${T.bg}`:lookCss(l.app));r.setProperty("--chatbg",l.chat?.k==="p"&&l.chat.v==="def"?"transparent":lookCss(l.chat));r.setProperty("--dim",String((l.dim||0)/100));
+  r.setProperty("--appbg",l.app?.k==="p"&&l.app.v==="def"?`radial-gradient(900px 600px at 85% -10%,${ac}${Math.round(40*k).toString(16).padStart(2,"0")},transparent 60%),radial-gradient(700px 500px at -10% 110%,${ac}${Math.round(24*k).toString(16).padStart(2,"0")},transparent 60%),${T.bg}`:lookCss(l.app));r.setProperty("--chatbg",l.chat?.k==="p"&&l.chat.v==="def"?"transparent":lookCss(l.chat));r.setProperty("--dim",String((l.dim||0)/100));document.body.classList.toggle("bgi",l.app?.k==="i");
   document.querySelector('meta[name=theme-color]')?.setAttribute("content",T.bg)}
 const myLook=()=>({...LOOK0,...(LS.get("b_look",null)||{})});
 function setLook(p){const l={...myLook(),...p};LS.set("b_look",l);applyLook(l);
@@ -1356,7 +1366,7 @@ function viewStories(order,ui,by,us){let si=0,tm=null;const seen=LS.get("b_stsee
       ${s.vid?`<video src="${esc(s.url)}" autoplay playsinline></video>`:`<img src="${esc(s.url)}">`}${s.t?`<div class="cap">${esc(s.t)}</div>`:""}<div class="tap l"></div><div class="tap r"></div>${s.by===me.uid?`<button class="lk" data-who title="Qui a aimé">${I("heart")}<span>…</span></button>`:`<button class="lk ${storyLiked(s.id)?"on":""}" data-slk title="J'aime">${I("heart")}</button>`}`;
     if(s.by===me.uid)storyLikes(s.id).then(L=>{s.lks=L;const e=v.querySelector("[data-who] span");if(e&&by[order[ui]]?.[si]===s)e.textContent=L.length});
     const bar=v.querySelectorAll(".bars b")[si],next=()=>{si++;show()};
-    if(s.vid){const vd=v.querySelector("video");vd.onended=next;vd.ontimeupdate=()=>bar.style.width=(vd.currentTime/(vd.duration||1)*100)+"%"}
+    if(s.vid){const vd=v.querySelector("video");vd.onended=next;vd.ontimeupdate=()=>bar.style.width=Math.min(100,vd.currentTime/(isFinite(vd.duration)&&vd.duration||60)*100)+"%"}
     else{bar.style.transition="width 6s linear";requestAnimationFrame(()=>bar.style.width="100%");tm=setTimeout(next,6000)}};
   v.onclick=e=>{if(e.target.closest("[data-sx]"))return close();if(e.target.closest(".tap.r")){si++;return show()}if(e.target.closest(".tap.l")){if(si>0)si--;else if(ui>0){ui--;si=0}return show()}
     const L=by[order[ui]],s=L&&L[si];if(!s)return;if(e.target.closest("[data-slk]")){const b=e.target.closest("[data-slk]"),on=!b.classList.contains("on");b.classList.toggle("on",on);return void likeStory(s.id,on).catch(er=>{b.classList.toggle("on",!on);toast(esc(fbErr(er)))})}
@@ -1436,23 +1446,39 @@ function seDraw(x,base,T,sel){x.setTransform(1,0,0,1,0,0);x.drawImage(base,0,0);
 function seFit(src,sw,sh,mir){const c=document.createElement("canvas");c.width=1080;c.height=1920;const x=c.getContext("2d"),cov=Math.max(1080/sw,1920/sh),con=Math.min(1080/sw,1920/sh);x.imageSmoothingQuality="high";
   const put=(k,s=src)=>x.drawImage(s,(1080-sw*k)/2,(1920-sh*k)/2,sw*k,sh*k);if(mir){x.translate(1080,0);x.scale(-1,1)}
   if(mir!==undefined||cov/con<1.25)put(cov);else{const m=document.createElement("canvas");m.width=18;m.height=Math.max(1,Math.round(18*sh/sw));m.getContext("2d").drawImage(src,0,0,m.width,m.height);put(cov,m);x.fillStyle="#0006";x.fillRect(0,0,1080,1920);put(con)}return c}
-function storyEdit(o){return new Promise(done=>{if(o.cam&&CALL)return toast("Termine ton appel pour utiliser l'appareil photo."),done(null);
-  const d=document.createElement("div");d.className="se";document.body.append(d);document.activeElement?.blur();let base=o.base||null,T=(o.T||[]).map(t=>({...t})),sel=null,cam=!!o.cam,ls=null,face="environment",end=false,seq=0,dirty=false,draft=null;
+// format de vidéo que ce téléphone sait enregistrer (mp4 d'abord : il se lit partout) ; null = impossible de filmer
+const SVM=()=>window.MediaRecorder?["video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"":null;
+function storyEdit(o){return new Promise(done=>{if(o.cam&&CALL)return toast("Termine ton appel pour utiliser la caméra."),done(null);
+  const d=document.createElement("div");d.className="se";document.body.append(d);document.activeElement?.blur();let base=o.base||null,T=(o.T||[]).map(t=>({...t})),sel=null,cam=!!o.cam,ls=null,face="environment",end=false,seq=0,dirty=false,draft=null,vm=false,rec=null,vurl="";
   const $$=q=>d.querySelector(q),camOff=()=>{seq++;ls?.getTracks().forEach(t=>t.stop());ls=null};
   // le bouton retour du téléphone ferme l'éditeur au lieu de quitter la page
   history.pushState({se:1},"",location.href);const onPop=()=>{if(end)return;if(draft||!cam){history.pushState({se:1},"",location.href);draft?draft():quit()}else fin(null,true)};addEventListener("popstate",onPop);
   const onVis=()=>{if(!cam)return;if(document.hidden){if(ls)camOff()}else if(!ls)camOn()};document.addEventListener("visibilitychange",onVis);
   const gone=()=>fin(null,true);PAGE.push(gone);
-  function fin(r,popped){if(end)return;end=true;camOff();removeEventListener("popstate",onPop);document.removeEventListener("visibilitychange",onVis);d.remove();if(!popped)history.back();done(r)}
-  const quit=()=>dirty||o.cam?ask("Quitter sans garder ?","La photo et le texte seront perdus.","Quitter").then(y=>y&&fin(null)):fin(null);
+  function fin(r,popped){if(end)return;end=true;if(rec)rec.drop=true;camOff();if(vurl)URL.revokeObjectURL(vurl);removeEventListener("popstate",onPop);document.removeEventListener("visibilitychange",onVis);d.remove();if(!popped)history.back();done(r)}
+  const quit=()=>dirty||o.cam?ask("Quitter sans garder ?","Ce que tu viens de faire sera perdu.","Quitter").then(y=>y&&fin(null)):fin(null);
   async function camOn(){camOff();const my=seq,er=$$(".cer");if(er)er.hidden=true;try{if(!navigator.mediaDevices?.getUserMedia)throw Error("no");
-      const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920},height:{ideal:1080}},audio:false});if(my!==seq||end)return s.getTracks().forEach(t=>t.stop());
+      const vi={facingMode:face,width:{ideal:vm?1280:1920},height:{ideal:vm?720:1080}},gu=a=>navigator.mediaDevices.getUserMedia({video:vi,audio:a});
+      const s=await(vm?gu({echoCancellation:true,noiseSuppression:true}).catch(async()=>{const z=await gu(false);toast("Micro non autorisé : la vidéo sera sans son.");return z}):gu(false));if(my!==seq||end)return s.getTracks().forEach(t=>t.stop());
       ls=s;const v=$$("video");v.srcObject=s;v.classList.toggle("mir",face==="user");await v.play().catch(()=>{})}
     catch(e){if(my!==seq||end)return;er.hidden=false;er.querySelector("p").textContent=/NotAllowed|Permission|Security/i.test(e.name+e.message)?"Burger n'a pas le droit d'utiliser l'appareil photo. Autorise-le dans les réglages du téléphone, puis réessaie.":/NotFound|no$/i.test(e.name+e.message)?"Aucun appareil photo trouvé.":"L'appareil photo ne répond pas. Ferme les autres applis qui l'utilisent, puis réessaie."}}
-  function showCam(){cam=true;T=[];base=null;dirty=false;d.innerHTML=`<div class="stg"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div class="cer" hidden>${I("camera","l")}<p></p><button class="btn pr" data-re>Réessayer</button></div></div>
-     <div class="stop"><button class="ibtn" data-q title="Fermer">${I("x")}</button></div><div class="sbot cam"><label class="ibtn" title="Galerie">${I("image")}<input type="file" accept="image/*" hidden></label><button class="shut" title="Prendre la photo"></button><button class="ibtn" data-flip title="Changer de caméra"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>`;
-    $$("[data-q]").onclick=()=>fin(null);$$("[data-re]").onclick=camOn;$$("[data-flip]").onclick=()=>{face=face==="user"?"environment":"user";camOn()};$$("input").onchange=e=>{const f=e.target.files[0];if(f)load(f)};
-    $$(".shut").onclick=()=>{const v=$$("video");if(!ls||!v.videoWidth)return;const c=seFit(v,v.videoWidth,v.videoHeight,face==="user");navigator.vibrate?.(15);base=c;showEd()};camOn()}
+  function showCam(){cam=true;d.classList.remove("rec");T=[];base=null;dirty=false;d.innerHTML=`<div class="stg"><video playsinline muted autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video><div class="cer" hidden>${I("camera","l")}<p></p><button class="btn pr" data-re>Réessayer</button></div></div>
+     <div class="stop"><button class="ibtn" data-q title="Fermer">${I("x")}</button></div><div class="rtm" hidden><i></i><span>0:00</span></div>
+     ${SVM()!==null?`<div class="smod"><button data-vm="">Photo</button><button data-vm="1">Vidéo</button></div>`:""}<div class="sbot cam"><label class="ibtn" title="Galerie">${I("image")}<input type="file" accept="image/*,video/*" hidden></label><button class="shut" title="Prendre la photo"></button><button class="ibtn" data-flip title="Changer de caméra"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>`;
+    $$("[data-q]").onclick=()=>fin(null);$$("[data-re]").onclick=camOn;$$("[data-flip]").onclick=()=>{face=face==="user"?"environment":"user";camOn()};$$("input").onchange=e=>{const f=e.target.files[0];if(f)/^video/.test(f.type)?fin({file:f}):load(f)};
+    const mod=()=>{d.querySelectorAll("[data-vm]").forEach(b=>b.classList.toggle("on",!!b.dataset.vm===vm));$$(".shut").classList.toggle("vid",vm);$$(".shut").title=vm?"Filmer":"Prendre la photo"};mod();
+    d.querySelectorAll("[data-vm]").forEach(b=>b.onclick=()=>{if(rec||vm===!!b.dataset.vm)return;vm=!vm;mod();camOn()});
+    $$(".shut").onclick=()=>{const v=$$("video");if(rec){if(Date.now()-rec.t0>400)rec.stop();return}if(!ls||!v.videoWidth)return;if(vm)return film();const c=seFit(v,v.videoWidth,v.videoHeight,face==="user");navigator.vibrate?.(15);base=c;showEd()};camOn()}
+  // vidéo en direct : 60 s maximum, on appuie pour commencer et pour arrêter
+  function film(){const ty=SVM(),L=[];let mr;try{mr=new MediaRecorder(ls,{...(ty?{mimeType:ty}:{}),videoBitsPerSecond:25e5,audioBitsPerSecond:96e3})}catch{return toast("Ce téléphone ne sait pas filmer ici. Filme avec ton appareil photo, puis passe par la galerie.")}
+    const r=rec={t0:Date.now(),drop:false,stop(){if(mr.state!=="inactive")mr.stop()}},tm=$$(".rtm"),paint=()=>{const t=(Date.now()-r.t0)/1000;tm.querySelector("span").textContent=VT(Math.floor(t));$$(".shut").style.setProperty("--p",Math.min(100,t/60*100)+"%");if(t>=59.6)r.stop()};
+    const iv=setInterval(paint,200);mr.ondataavailable=e=>{if(e.data.size)L.push(e.data)};mr.onerror=()=>r.stop();
+    mr.onstop=()=>{clearInterval(iv);const du=(Date.now()-r.t0)/1000;if(rec===r)rec=null;if(r.drop||end)return;const b=(mr.mimeType||ty||"video/mp4").split(";")[0];if(du<.8||!L.length){toast("Vidéo trop courte.");return showCam()}
+      const f=new File(L,"video."+(/mp4/.test(b)?"mp4":"webm"),{type:b});f.dur=Math.min(60,du);showVid(f)};
+    mr.start(1000);navigator.vibrate?.(15);d.classList.add("rec");tm.hidden=false;paint()}
+  function showVid(f){cam=false;dirty=true;camOff();d.classList.remove("rec");if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);d.innerHTML=`<div class="stg"><video class="fit" src="${vurl}" playsinline autoplay loop></video></div><div class="stop"><button class="ibtn" data-q title="Fermer">${I("x")}</button></div>
+     <div class="sbot"><button class="btn" data-again>↺ Reprendre</button><button class="btn pr" data-ok>C'est bon ✓</button></div>`;
+    const v=$$("video");v.play().catch(()=>{});v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();$$("[data-q]").onclick=quit;$$("[data-again]").onclick=()=>{v.pause();showCam()};$$("[data-ok]").onclick=()=>{v.pause();fin({file:f})}}
   async function load(f){const u=URL.createObjectURL(f),im=new Image();try{await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=u});base=seFit(im,im.naturalWidth,im.naturalHeight);if(!end)showEd()}catch{toast("Image illisible.");if(!cam)fin(null)}finally{URL.revokeObjectURL(u)}}
   function showEd(){cam=false;camOff();d.innerHTML=`<div class="stg"><canvas width="1080" height="1920"></canvas><div class="hint">Appuie sur la photo pour écrire</div><div class="bin">${I("trash")}</div></div>
      <div class="stop"><button class="ibtn" data-q title="Fermer">${I("x")}</button><div class="grow"></div><button class="ibtn aa" data-add title="Ajouter du texte">Aa</button></div>
@@ -1492,15 +1518,15 @@ function pNew(kind){
     <p class="xs mu" style="margin-top:18px">Les publications sont visibles par tout le monde sur Burger. Pas de contenu sexuel, choquant ou violent, ni de harcèlement : les publications signalées sont masquées et peuvent être supprimées.</p></div>`;return}
   const T={story:["Nouvelle story","image/*,video/*"],vid:["Nouvelle vidéo","video/*"],img:["Nouvelle photo","image/*"],clip:["Nouveau moment de jeu","video/*,image/*"]}[kind];if(!T)return pNew();
   app.innerHTML=`<div class="page"><div class="row"><a class="ibtn" href="#/new">${I("back")}</a><h1 style="margin:0">${T[0]}</h1></div>
-   ${kind==="story"?`<button type="button" class="panel mob" id="ncam">${I("camera","l")}<b>Prendre une photo</b><span class="sm">Tu peux écrire dessus juste après</span></button>`:""}<label class="panel" id="npick" style="display:grid;place-items:center;gap:8px;min-height:220px;margin-top:16px;cursor:pointer;text-align:center">${I("plus","l")}<b>Choisir un fichier</b><span class="sm mu">${kind==="img"?"Une image":kind==="story"?"Photo ou vidéo (60 s max)":"Vidéo de 60 s max"}</span><input type="file" id="nf" accept="${T[1]}" hidden></label>
+   ${kind==="story"?`<button type="button" class="panel mob" id="ncam">${I("camera","l")}<b>Photo ou vidéo en direct</b><span class="sm">Tu peux écrire sur les photos</span></button>`:""}<label class="panel" id="npick" style="display:grid;place-items:center;gap:8px;min-height:220px;margin-top:16px;cursor:pointer;text-align:center">${I("plus","l")}<b>Choisir un fichier</b><span class="sm mu">${kind==="img"?"Une image":kind==="story"?"Photo ou vidéo (60 s max)":"Vidéo de 60 s max"}</span><input type="file" id="nf" accept="${T[1]}" hidden></label>
    <div id="nprev" style="margin-top:12px"></div>${kind==="story"?`<button type="button" class="btn mob" id="ntxt" hidden>✏️ Écrire sur la photo</button>`:""}${kind==="clip"?`<input class="in" id="ng" maxlength="40" placeholder="Nom du jeu" style="margin-top:12px">`:""}
    <textarea class="in" id="nt" rows="3" maxlength="300" placeholder="${kind==="story"?"Un petit texte ? (facultatif)":"Légende (facultatif)"}" style="margin-top:12px;resize:vertical"></textarea>
    <label class="chk" style="margin-top:12px"><input type="checkbox" id="nok"> Ce contenu respecte les règles : rien de sexuel, choquant ou violent, et j'ai le droit de le publier.</label>
    <div class="prog" style="margin-top:12px;display:none" id="npg"><b></b></div><button class="btn pr" id="ngo" style="margin-top:14px;width:100%">Publier</button></div>`;
   let file=null,st=null;const put=f=>{file=f;const u=URL.createObjectURL(file);
-    $("#nprev").innerHTML=/^video/.test(file.type)?`<video src="${u}" controls playsinline style="max-width:100%;max-height:420px;border-radius:14px;background:#000"></video>`:`<img src="${u}" style="max-width:100%;max-height:420px;border-radius:14px">`;$("#npick").style.minHeight="0";const b=$("#ntxt");if(b)b.hidden=!/^image\/(?!gif)/.test(file.type)};
+    $("#nprev").innerHTML=/^video/.test(file.type)?`<video src="${u}#t=0.05" preload="auto" controls playsinline style="max-width:100%;max-height:420px;border-radius:14px;background:#000"></video>`:`<img src="${u}" style="max-width:100%;max-height:420px;border-radius:14px">`;$("#npick").style.minHeight="0";const b=$("#ntxt");if(b)b.hidden=!/^image\/(?!gif)/.test(file.type)};
   $("#nf").onchange=e=>{const f=e.target.files[0];if(!f)return;st=null;put(f)};
-  if(kind==="story"){const mk=async o=>{const r=await storyEdit(o);if(!r||!$("#nprev"))return;st=r.st;put(r.file);$("#ncam").classList.add("done");$("#ncam b").textContent="Prendre une autre photo";app.scrollTop=0};
+  if(kind==="story"){const mk=async o=>{const r=await storyEdit(o);if(!r||!$("#nprev"))return;st=r.st;put(r.file);$("#ncam").classList.add("done");$("#ncam b").textContent="Recommencer";app.scrollTop=0};
     $("#ncam").onclick=()=>mk({cam:1});$("#ntxt").onclick=()=>mk(st||{file})}
   $("#ngo").onclick=async()=>{if(!file)return toast("Choisis d'abord une photo ou une vidéo.");if(!$("#nok").checked)return toast("Coche la case pour confirmer que ça respecte les règles.");
     if(kind==="vid"&&!/^video/.test(file.type))return toast("Choisis une vidéo.");if(kind==="clip"&&!$("#ng").value.trim())return toast("Dis à quel jeu c'est !");

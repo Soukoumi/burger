@@ -18,7 +18,9 @@ namespace Burger
         const string Host = "app.burger";
         const string Home = "https://" + Host + "/index.html";
         readonly AppCtx ctx;
-        readonly WebView2 wv;
+        WebView2 wv;
+        Timer vol;
+        int crashes; DateTime crashAt; static bool loader;
         readonly JavaScriptSerializer js = new JavaScriptSerializer();
         bool reallyClose;
         string startHash;
@@ -42,10 +44,7 @@ namespace Burger
             MinimumSize = new Size(960, 600);
             if (Program.Test == "") WindowState = FormWindowState.Maximized; // toujours en grand
             if (Program.Test != "") { StartPosition = FormStartPosition.Manual; Location = new Point(-5000, -5000); ShowInTaskbar = false; } // essai : fenêtre hors de l'écran
-            wv = new WebView2();
-            wv.Dock = DockStyle.Fill;
-            wv.DefaultBackgroundColor = ColorTranslator.FromHtml("#0a0a0c");
-            Controls.Add(wv);
+            NewView();
             Load += async delegate { if (!Background && ctx.GetFlag("full")) SetFull(true); if (inited) return; inited = true; await Init(); };
             FormClosing += delegate(object s, FormClosingEventArgs e)
             {
@@ -54,6 +53,18 @@ namespace Burger
             };
         }
         bool inited, full;
+        // zone d'affichage neuve : au départ, et chaque fois que le moteur WebView2 a raté son démarrage ou s'est arrêté
+        void NewView()
+        {
+            if (vol != null) { vol.Dispose(); vol = null; }
+            WebView2 old = wv;
+            wv = new WebView2();
+            wv.Dock = DockStyle.Fill;
+            wv.DefaultBackgroundColor = ColorTranslator.FromHtml("#0a0a0c");
+            Controls.Add(wv);
+            if (old != null) { Controls.Remove(old); try { old.Dispose(); } catch { } }
+        }
+        CoreWebView2 Core { get { try { return wv.CoreWebView2; } catch { return null; } } } // null si le moteur est arrêté
         // F11 : plein écran sans bordure (par-dessus la barre des tâches), F11 ou Échap pour sortir
         public void SetFull(bool on) { SetFull(on, true); }
         // save = false : plein écran d'une vidéo, qui ne change pas le réglage gardé pour les prochains lancements
@@ -82,19 +93,32 @@ namespace Burger
 
         async Task Init()
         {
-            try
+            for (int n = 0; ; n++)
             {
-                CoreWebView2Environment.SetLoaderDllFolderPath(Program.BinDir);
-                CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.DataDir, "WebView2"),
-                    new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required")); // la sonnerie d'un appel part toute seule
-                await wv.EnsureCoreWebView2Async(env);
-            }
-            catch (Exception e)
-            {
-                if (Program.Test != "") Environment.Exit(3); // essais automatiques : pas de fenêtre à l'écran
-                MessageBox.Show("Le moteur d'affichage Microsoft Edge WebView2 est introuvable. Il est inclus dans Windows 11 ; sur Windows 10, installe « WebView2 Runtime » depuis le site de Microsoft.\n\n" + e.Message,
-                    "Burger", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                Exception err;
+                try
+                {
+                    if (!loader) { CoreWebView2Environment.SetLoaderDllFolderPath(Program.BinDir); loader = true; } // une seule fois par lancement
+                    CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.DataDir, "WebView2"),
+                        new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required")); // la sonnerie d'un appel part toute seule
+                    await wv.EnsureCoreWebView2Async(env);
+                    break;
+                }
+                catch (Exception e) { err = e; }
+                if (IsDisposed || reallyClose) return;
+                Program.TestLog("essai " + n + " : " + err.GetType().Name + " " + err.Message);
+                bool missing = err is WebView2RuntimeNotFoundException;
+                if (missing || n >= 7) // le moteur peut rater son démarrage de temps en temps : on réessaie avant de déranger
+                {
+                    if (Program.Test != "") Environment.Exit(3);
+                    string t = missing ? "Il manque Microsoft Edge WebView2, le moteur d'affichage de Burger. Installe « WebView2 Runtime » depuis le site de Microsoft, puis réessaie."
+                        : "L'affichage de Burger n'arrive pas à démarrer. Réessaie ; si ça continue, redémarre le PC.";
+                    if (MessageBox.Show(this, t + "\n\n" + err.Message, "Burger", MessageBoxButtons.RetryCancel, MessageBoxIcon.Error) != DialogResult.Retry) { ctx.Quit(); return; }
+                    n = -1;
+                }
+                await Task.Delay(500 + 400 * Math.Max(0, n));
+                if (IsDisposed || reallyClose) return;
+                NewView();
             }
             CoreWebView2 cw = wv.CoreWebView2;
             cw.SetVirtualHostNameToFolderMapping(Host, Program.UiDir, CoreWebView2HostResourceAccessKind.Allow);
@@ -109,6 +133,24 @@ namespace Burger
                 if (!e.Uri.StartsWith("https://" + Host + "/")) { e.Cancel = true; OpenExternal(e.Uri); }
             };
             cw.WebMessageReceived += OnMessage;
+            cw.ProcessFailed += delegate(object s, CoreWebView2ProcessFailedEventArgs e)
+            {
+                CoreWebView2ProcessFailedKind k = e.ProcessFailedKind;
+                Program.TestLog("arrêt : " + k + " " + e.Reason + " code " + e.ExitCode);
+                if (k != CoreWebView2ProcessFailedKind.BrowserProcessExited && k != CoreWebView2ProcessFailedKind.RenderProcessExited) return; // les autres repartent tout seuls
+                if ((DateTime.UtcNow - crashAt).TotalMinutes > 2) crashes = 0;
+                crashAt = DateTime.UtcNow;
+                if (reallyClose || ++crashes > 6) return;
+                BeginInvoke(new Action(async delegate
+                {
+                    if (IsDisposed || reallyClose) return;
+                    if (k == CoreWebView2ProcessFailedKind.RenderProcessExited) { ReloadUi(); return; }
+                    if (full && FormBorderStyle == FormBorderStyle.None && !ctx.GetFlag("full")) SetFull(false, false);
+                    NewView();
+                    await Task.Delay(400);
+                    if (!IsDisposed && !reallyClose) await Init();
+                }));
+            };
             // bouton plein écran d'une vidéo : tout l'écran, pas seulement la fenêtre
             bool wasFull = false;
             cw.ContainsFullScreenElementChanged += delegate
@@ -126,36 +168,37 @@ namespace Burger
             };
             cw.Navigate(Home + "?v=" + UiUpdate.Current + startHash);
             // Mélangeur de volume de Windows : nos sessions audio s'appellent « Burger »
-            Timer vol = new Timer(); vol.Interval = 3000; bool busy = false;
-            vol.Tick += async delegate
+            Timer tv = vol = new Timer(); tv.Interval = 3000; bool busy = false;
+            tv.Tick += async delegate
             {
                 if (busy) return;
                 busy = true;
                 try
                 {
                     List<int> pids = new List<int>();
-                    foreach (CoreWebView2ProcessInfo p in wv.CoreWebView2.Environment.GetProcessInfos()) pids.Add(p.ProcessId);
+                    foreach (CoreWebView2ProcessInfo p in cw.Environment.GetProcessInfos()) pids.Add(p.ProcessId);
                     string exe = Application.ExecutablePath;
                     await Task.Run(() => Volume.Label(pids, "Burger", exe));
                 }
                 catch { }
                 busy = false;
             };
-            vol.Start();
-            FormClosed += delegate { vol.Dispose(); };
+            tv.Start();
+            FormClosed += delegate { tv.Dispose(); };
+            Program.TestLog("ouvert");
         }
         public void ShowBadge() { if (IsHandleCreated) Badge.Overlay(Handle, ctx.BadgeCount); }
         // Windows prévient quand le bouton de la barre des tâches est (re)créé : la pastille doit y être remise
         protected override void WndProc(ref Message m) { base.WndProc(ref m); if (m.Msg == Badge.ButtonCreated && ctx != null) ShowBadge(); }
-        public void ReloadUi() { if (wv.CoreWebView2 != null) wv.CoreWebView2.Navigate(Home + "?v=" + UiUpdate.Current); }
+        public void ReloadUi() { CoreWebView2 c = Core; if (c != null) c.Navigate(Home + "?v=" + UiUpdate.Current); }
         public async Task<bool> InCall()
         {
-            try { return wv.CoreWebView2 != null && await wv.CoreWebView2.ExecuteScriptAsync("typeof CALL!=='undefined'&&!!CALL") == "true"; } catch { return false; }
+            try { return Core != null && await Core.ExecuteScriptAsync("typeof CALL!=='undefined'&&!!CALL") == "true"; } catch { return false; }
         }
 
         public void Go(string hash)
         {
-            if (wv.CoreWebView2 != null) wv.CoreWebView2.ExecuteScriptAsync("location.hash=" + js.Serialize(hash));
+            CoreWebView2 c = Core; if (c != null) c.ExecuteScriptAsync("location.hash=" + js.Serialize(hash));
             else startHash = hash;
         }
 
@@ -185,7 +228,8 @@ namespace Burger
             }
             catch { res = false; }
             await Task.Yield();
-            wv.CoreWebView2.PostWebMessageAsJson(js.Serialize(new Dictionary<string, object> { { "rid", m.ContainsKey("rid") ? m["rid"] : "" }, { "res", res } }));
+            CoreWebView2 c = Core; if (c == null) return; // le moteur vient de s'arrêter
+            c.PostWebMessageAsJson(js.Serialize(new Dictionary<string, object> { { "rid", m.ContainsKey("rid") ? m["rid"] : "" }, { "res", res } }));
         }
 
         // mise à jour : le navigateur télécharge la nouvelle version depuis le site officiel, la personne l'ouvre elle-même
