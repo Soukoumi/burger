@@ -64,14 +64,25 @@ service cloud.firestore {
         (!(me() in resource.data.m) && only(['m', 'j'])
           && request.resource.data.m.toSet() == resource.data.m.toSet().union([me()].toSet())
           && (resource.data.pub == true || request.resource.data.j == resource.data.inv)
-          && !(me() in resource.data.get('ban', []))));
+          && !(me() in resource.data.get('ban', []))) ||
+        // rôle « gérer les salons »
+        (me() in resource.data.m && 'ch' in resource.data.get('pm', {}).get(me(), []) && only(['ch', 'cats', 'acc', 'wr'])) ||
+        // rôle « exclure » : enlève des membres (jamais le créateur) et les bannit
+        (me() in resource.data.m && 'kick' in resource.data.get('pm', {}).get(me(), []) && only(['m', 'ban'])
+          && resource.data.owner in request.resource.data.m
+          && resource.data.m.toSet().hasAll(request.resource.data.m.toSet())
+          && request.resource.data.get('ban', []).toSet().hasAll(resource.data.get('ban', []).toSet())));
       allow delete: if signed() && (resource.data.owner == me() || admin());
       match /c/{ch}/msgs/{x} {
         function sv() { return get(/databases/$(database)/documents/servers/$(s)).data; }
-        allow read: if signed() && me() in sv().m;
-        allow create: if ok() && me() in sv().m && request.resource.data.by == me() && request.resource.data.get('t', '').size() <= 5000;
-        allow update: if ok() && me() in sv().m && (resource.data.by == me() || only(['re']) || sv().owner == me() || admin());
-        allow delete: if signed() && (resource.data.by == me() || sv().owner == me() || admin());
+        function can(p) { return sv().owner == me() || p in sv().get('pm', {}).get(me(), []); }
+        // salon réservé à des rôles (acc) ou réservé en écriture (wr)
+        function sees() { return me() in sv().m && (!(ch in sv().get('acc', {})) || can('ch') || sv().get('mr', {}).get(me(), []).hasAny(sv().acc[ch])); }
+        function writes() { return sees() && (!(ch in sv().get('wr', {})) || sv().owner == me() || sv().get('mr', {}).get(me(), []).hasAny(sv().wr[ch])); }
+        allow read: if signed() && sees();
+        allow create: if ok() && writes() && request.resource.data.by == me() && request.resource.data.get('t', '').size() <= 5000;
+        allow update: if ok() && sees() && (resource.data.by == me() || only(['re']) || can('msg') || admin());
+        allow delete: if signed() && (resource.data.by == me() || can('msg') || admin());
       }
     }
 
