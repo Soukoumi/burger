@@ -20,14 +20,14 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Saucissonuwu")]
 [assembly: AssemblyCopyright("Saucissonuwu - https://soukoumi.github.io/burger/")]
 [assembly: AssemblyDescription("Burger : messagerie")]
-[assembly: AssemblyVersion("1.3.1.0")]
-[assembly: AssemblyFileVersion("1.3.1.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 
 namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.3.1";
+        public const string Version = "1.4.0";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
         public static string DataDir, BinDir, UiDir;
@@ -272,19 +272,35 @@ namespace Burger
             if (!GetFlag("toldTray"))
             {
                 SetFlag("toldTray", true);
-                Notify("Burger reste ouvert", "Je suis à côté de l'horloge pour te prévenir des nouveaux messages. Clic droit sur l'icône pour quitter.", "");
+                Notify("Burger reste ouvert", "Je suis à côté de l'horloge pour te prévenir des nouveaux messages. Clic droit sur l'icône pour quitter.", "", false);
             }
         }
-        public void Notify(string title, string text, string hash)
+        public void Notify(string title, string text, string hash, bool silent)
         {
             ui.Post(delegate
             {
                 clickHash = hash;
                 tray.BalloonTipTitle = title;
                 tray.BalloonTipText = text.Length > 200 ? text.Substring(0, 200) + "…" : text;
+                if (silent && Badge.SilentBalloon(tray, title, tray.BalloonTipText)) return; // Burger joue déjà son propre son
                 tray.BalloonTipIcon = ToolTipIcon.None;
                 tray.ShowBalloonTip(8000);
             }, null);
+        }
+        // nombre de messages non lus : sur l'icône à côté de l'horloge et sur le bouton de la barre des tâches
+        int badge; Icon baseIcon, badgeIcon;
+        public int BadgeCount { get { return badge; } }
+        public void SetBadge(int n)
+        {
+            if (n == badge) return;
+            badge = n;
+            if (baseIcon == null) baseIcon = tray.Icon;
+            Icon old = badgeIcon;
+            badgeIcon = n > 0 ? Badge.Make(n, baseIcon) : null;
+            tray.Icon = badgeIcon ?? baseIcon;
+            tray.Text = n > 0 ? "Burger (" + Badge.Text(n) + ")" : "Burger";
+            Badge.Free(old);
+            if (form != null && !form.IsDisposed) form.ShowBadge();
         }
         public void Quit() { tray.Visible = false; if (form != null) form.ReallyClose(); ExitThread(); Environment.Exit(0); }
 

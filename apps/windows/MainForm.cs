@@ -27,7 +27,7 @@ namespace Burger
         const string BridgeJs = @"(()=>{let n=0;const p={};
  window.chrome.webview.addEventListener('message',e=>{const d=e.data;if(d&&d.rid&&p[d.rid]){p[d.rid](d.res);delete p[d.rid]}});
  const call=(cmd,...a)=>new Promise(r=>{const rid='r'+(++n);p[rid]=r;window.chrome.webview.postMessage(JSON.stringify({rid,cmd,a}))});
- window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h)=>call('notify',String(t),String(x),String(h)),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o)};})();";
+ window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o)};})();";
 
         public MainForm(AppCtx c, string hash)
         {
@@ -143,6 +143,9 @@ namespace Burger
             vol.Start();
             FormClosed += delegate { vol.Dispose(); };
         }
+        public void ShowBadge() { if (IsHandleCreated) Badge.Overlay(Handle, ctx.BadgeCount); }
+        // Windows prévient quand le bouton de la barre des tâches est (re)créé : la pastille doit y être remise
+        protected override void WndProc(ref Message m) { base.WndProc(ref m); if (m.Msg == Badge.ButtonCreated && ctx != null) ShowBadge(); }
         public void ReloadUi() { if (wv.CoreWebView2 != null) wv.CoreWebView2.Navigate(Home + "?v=" + UiUpdate.Current); }
         public async Task<bool> InCall()
         {
@@ -172,7 +175,8 @@ namespace Burger
             try
             {
                 if (cmd == "status") res = new Dictionary<string, object> { { "app", "windows" }, { "v", Program.Version }, { "autostart", ctx.IsAuto() } };
-                else if (cmd == "notify") { ctx.Notify(a[0].ToString(), a[1].ToString(), a[2].ToString()); res = true; }
+                else if (cmd == "notify") { ctx.Notify(a[0].ToString(), a[1].ToString(), a[2].ToString(), a.Length > 3 && a[3] is bool && (bool)a[3]); res = true; }
+                else if (cmd == "badge") { ctx.SetBadge(Math.Max(0, Convert.ToInt32(a[0]))); res = true; }
                 else if (cmd == "fullscreen") { SetFull(a.Length > 0 && a[0] is bool ? (bool)a[0] : !full); res = full; }
                 else if (cmd == "social") { ctx.SetFlag("social", (bool)a[0]); res = true; }
                 else if (cmd == "autostart") { ctx.SetAuto((bool)a[0]); res = ctx.IsAuto(); }
