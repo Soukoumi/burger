@@ -435,7 +435,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.4.9",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.4.10",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -458,7 +458,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.4.9";
+const VERSION="1.4.10";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -554,7 +554,7 @@ function av(u,sz=40,sq=""){const n=(u?.name||"?").trim();return u?.av?`<span cla
   :`<span class="av ${sq}" style="width:${sz}px;height:${sz}px;background:${colorOf(u?.id||n)};font-size:${sz*.42|0}px">${esc((n[0]||"?").toUpperCase())}</span>`}
 
 // ---------- soundboard : sons fabriqués dans l'appli (aucun fichier à télécharger)
-let AC,OG,BUS,WET,NZB;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+let AC,OG,BUS,WET,NZB;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"balanced"}));
 // volume des sons de l'appli (réglable dans Profil → Réglages) ; 40 % par défaut, le soundboard était trop fort
 const VOL=()=>Math.max(0,Math.min(100,LS.get("b_vol",40)))/100;
 // sortie commune : un limiteur (rien ne sature) et la résonance d'une petite pièce
@@ -611,8 +611,13 @@ const MSN={burger:{n:"Burger",e:"🎶",p:t=>{hit(t,587.3,.34,"bois",{pan:-.12,le
  toc:{n:"Toc toc",e:"🚪",p:t=>{for(const[d,f,v]of[[0,205,.7],[.17,196,.85]]){hit(t+d,f,v,"porte",{wet:.3});osc(t+d,[[0,130],[.06,82]],.08,v*.7,{at:.001,wet:.15});nz(t+d,.014,v*.6,1500,.7)}}},
  retro:{n:"Rétro",e:"👾",p:t=>{for(const[d,f,l]of[[0,659.3,.05],[.06,784,.05],[.12,1318.5,.2]]){osc(t+d,f,l,.2,{type:"square",at:.001,hold:.04,lp:5200,wet:.1});osc(t+d,f*1.005,l,.09,{type:"square",at:.001,hold:.04,lp:4000,pan:.4,wet:.1})}}},
  croc:{n:"Croc",e:"🍔",p:t=>{for(const[d,n,v]of[[0,16,1],[.24,12,.75]])for(let i=0;i<n;i++){const u=d+Math.pow(Math.random(),1.6)*.13;nz(t+u,.006+Math.random()*.016,1.5*v*(.35+Math.random()*.65),1100+Math.random()*4200,1.6,"bandpass",{pan:Math.random()*.6-.3,wet:.06})}osc(t,[[0,190],[.07,90]],.07,.3);osc(t+.24,[[0,170],[.07,85]],.07,.22)}},
- miaou:{n:"Miaou",e:"🐱",p:t=>{const a=ac(),x=a.createOscillator(),l=a.createOscillator(),m=a.createGain(),g=vca(t,.16,.85,{at:.07,hold:.4,wet:.16});x.type="sawtooth";curve(x.frequency,t,[[0,430],[.14,690],[.32,650],[.62,390]]);l.frequency.value=7;m.gain.value=11;l.connect(m).connect(x.frequency);
-   for(const[F,q,v]of[[[[0,380],[.16,950],[.36,900],[.6,420]],5,1],[[[0,2300],[.16,1900],[.36,1350],[.6,800]],7,.75],[[[0,3300],[.6,2700]],8,.3]]){const b=a.createBiquadFilter(),h=a.createGain();b.type="bandpass";b.Q.value=q;h.gain.value=v;curve(b.frequency,t,F);x.connect(b).connect(h).connect(g)}for(const o of[x,l]){o.start(t);o.stop(g.end)}nz(t+.05,.4,.03,2600,1,"bandpass",{at:.08})}}};
+ // miaou : une voix faite d'ondes pures (aucun souffle, aucun grésillement) ; la bouche s'ouvre sur « mi-a » puis se ferme sur « ou »
+ miaou:{n:"Miaou",e:"🐱",p:t=>{const a=ac(),D=.78,N=96,g=a.createGain(),out=OUT(a),w=a.createGain();g.gain.value=1;g.connect(out);w.gain.value=.14;g.connect(w).connect(WET);
+   const at=(P,k)=>{let i=1;while(i<P.length-1&&k>P[i][0])i++;const[x0,y0]=P[i-1],[x1,y1]=P[i],u=Math.min(1,Math.max(0,(k-x0)/(x1-x0)));return y0+(y1-y0)*(1-Math.cos(Math.PI*u))/2};
+   const F0=k=>at([[0,455],[.22,610],[.5,640],[1,395]],k)*(1+.008*Math.sin(k*D*36)*Math.min(1,k*2)),V=k=>at([[0,0],[.2,.55],[.42,1],[.62,.8],[1,0]],k);
+   const M=[[[[0,330],[.4,880],[.62,780],[1,400]],170,1],[[[0,2000],[.4,1500],[.68,1050],[1,760]],240,.5],[[[0,2900],[1,2600]],380,.12]];
+   for(let n=1;n<=9;n++){const f=new Float32Array(N),v=new Float32Array(N);for(let i=0;i<N;i++){const k=i/(N-1),h=F0(k)*n;f[i]=h;let r=.1;for(const[P,b,q]of M)r+=q/(1+((h-at(P,k))/b)**2);v[i]=.5*V(k)*r/n**1.15}v[0]=v[N-1]=0;
+     const x=a.createOscillator(),e=a.createGain();e.gain.value=0;x.frequency.setValueCurveAtTime(f,t,D);e.gain.setValueCurveAtTime(v,t,D);x.connect(e).connect(g);x.start(t);x.stop(t+D+.02)}}}};
 let msnAt=0;function playMsn(force){const m=LS.get("b_msn","burger");if(m==="none"||!force&&Date.now()-msnAt<700)return;msnAt=Date.now();try{
   if(String(m).startsWith("u:")){const au=new Audio(m.slice(2));au.volume=Math.min(1,1.3*VOL());au.play().catch(()=>{});return}
   const a=ac();if(a.state==="suspended")a.resume();OUT(a);(MSN[m]||MSN.burger).p(a.currentTime+.03)}catch{}}
@@ -770,9 +775,8 @@ function nav(){const b=location.hash,x=isCh(LH),y=isCh(b),ph=innerWidth<=760,sam
 addEventListener("hashchange",nav);
 
 // ---------- écrans de départ
-// ---------- appli PC : F11 = plein écran, Échap pour sortir
-if(window.burgerDesktop?.fullscreen)addEventListener("keydown",e=>{if(e.key==="F11"){e.preventDefault();burgerDesktop.fullscreen().catch(()=>{})}
-  else if(e.key==="Escape"&&!document.fullscreenElement&&!$(".modal,.sheet,.sv,#call")&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))burgerDesktop.fullscreen(false).catch(()=>{})});
+// ---------- appli PC : F11 = plein écran, et F11 pour en sortir (Échap ne fait rien)
+if(window.burgerDesktop?.fullscreen)addEventListener("keydown",e=>{if(e.key==="F11"){e.preventDefault();burgerDesktop.fullscreen().catch(()=>{})}});
 
 // ---------- « Installer l'appli » sur l'écran de connexion (visiteurs venus d'une recherche ou d'un lien)
 let PWA=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();PWA=e;const b=$("#ipwa");if(b)b.hidden=false});
