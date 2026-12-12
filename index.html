@@ -19,7 +19,7 @@ a{color:var(--ac);text-decoration:none}button,input,textarea,select{font:inherit
 button{cursor:pointer}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
 .ic.s{width:18px;height:18px}.ic.l{width:28px;height:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:11px 17px;border-radius:10px;border:0;background:var(--bg4);font-weight:650;white-space:nowrap;transition:background .12s}
+.btn{display:inline-flex;vertical-align:middle;align-items:center;gap:8px;justify-content:center;padding:11px 17px;border-radius:10px;border:0;background:var(--bg4);font-weight:650;white-space:nowrap;transition:background .12s}
 .btn:hover{background:color-mix(in srgb,var(--bg4) 86%,#fff)}.btn:active{opacity:.75}.btn:disabled{opacity:.5;cursor:default;transform:none}
 .btn.pr{background:var(--ac);color:var(--ona)}.btn.pr:hover{background:color-mix(in srgb,var(--ac) 88%,#fff)}
 .btn.ok{background:#f4f1ea;color:#15120f}.btn.ok:hover{background:#fff}
@@ -73,7 +73,7 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin
 .prof .pav .edit{right:4px;top:4px;width:34px;height:34px;border-radius:50%;border:3px solid var(--bg)}
 .prof .info{padding:66px 6px 0}
 .cst{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;margin-top:8px}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.seg button[hidden]{display:none!important}.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .seg button{display:flex;align-items:center;gap:8px;border:2px solid transparent;background:var(--bg3);border-radius:10px;padding:10px 12px;font-weight:600;text-align:left}
 .seg button.on{border-color:var(--tx);background:var(--bg4)}.seg .pd{position:static;border:0;width:12px;height:12px;min-width:12px;min-height:12px}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 1px #ffffff22}.sw button.on{border-color:#fff}
@@ -312,7 +312,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!impo
 .comp{display:flex;gap:6px;align-items:flex-end;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0009);flex:none}
 .comp .box{flex:1;display:flex;align-items:flex-end;gap:2px;background:var(--bg3);border-radius:12px;padding:3px 4px;min-width:0}
 .comp textarea{flex:1;resize:none;max-height:140px;min-height:38px;background:none;border:0;padding:9px 6px;outline:none;min-width:0}
-.comp .send,.comp #vcb{border-radius:12px}.comp .send{width:44px;height:44px;background:var(--ac);color:var(--ona)}.comp .send:hover{background:var(--ac);color:var(--ona)}
+.comp .send,.comp #vcb{border-radius:12px}.comp>#vcb{width:44px;height:44px}.comp .send{width:44px;height:44px;background:var(--ac);color:var(--ona)}.comp .send:hover{background:var(--ac);color:var(--ona)}
 .sb{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg2);max-height:240px;overflow:auto}
 .sb button{border:1px solid var(--line);background:var(--bg3);border-radius:12px;padding:10px 6px;display:grid;gap:2px;place-items:center;font-size:13px;font-weight:600}
 .sb button span{font-size:22px}.sb button:hover{border-color:var(--ac)}.sb button:active{transform:scale(.96)}
@@ -459,17 +459,17 @@ body.calm .sv :is(.lk .ic,.lks){animation:none}body.calm .sv .lk i{display:none}
 </style>
 <style id="rstc" media="(min-width:761px) and (pointer:fine)">
 /* allure « resto » : posée par-dessus les styles de Burger */
-:root{--bar:#e8323f;--pri:#ffc72e;--onp:#2b1500;--cr:#fff3e2;--h:Figtree,system-ui,sans-serif;--w:1240px;--top:68px}
+:root{--bar:#e8323f;--bt:#fff;--bl:#8d1420;--rb:#ffc72e;--rt:#2b1500;--pri:#ffc72e;--onp:#2b1500;--cr:#fff3e2;--h:Figtree,system-ui,sans-serif;--w:1240px;--top:68px}
 html,body{font-family:Figtree,system-ui,sans-serif;font-size:16px}
 body{display:grid;grid-template:var(--top) minmax(0,1fr)/minmax(0,1fr) auto}
 h1,h2,h3,.mtop h1{font-family:var(--h);font-weight:800;letter-spacing:-.01em}h1{font-size:28px}h2{font-size:19px}h3{font-size:16px}
 /* barre du haut */
-#rail{width:auto;height:auto!important;flex-direction:row;background:var(--bar);border:0;backdrop-filter:none;padding:0 12px 0 22px;gap:4px;overflow:visible;z-index:5;color:#fff}
-#rail>a,#rail>button{height:46px;padding:0 15px;border-radius:12px;border:0;background:none;color:#fff;display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;white-space:nowrap;position:relative;flex:none}
-#rail>a:hover,#rail>button:hover{background:#0002}#rail>a.on{background:#fff;color:#8d1420}
-#rail .lg{font:27px "Lilita One",system-ui,sans-serif;padding:0 14px 0 0;gap:10px}#rail .lg:hover{background:none}#rail .lg svg{width:40px;height:36px;fill:#fff}
-#rail .badge{background:var(--pri);color:var(--onp);min-width:22px;height:22px;border-radius:11px;font-size:13px}
-#rail>[hidden]{display:none!important}#rail .sq{width:46px;padding:0;justify-content:center}#rail .maj{background:#24a35a}#rail .maj:hover{background:#1f8f4e}#rail .pb{background:var(--pri);color:var(--onp)}#rail .pb:hover{background:#ffd55f}
+#rail{width:auto;height:auto!important;flex-direction:row;background:var(--bar);border:0;backdrop-filter:none;padding:0 12px 0 22px;gap:4px;overflow:visible;z-index:5;color:var(--bt)}
+#rail>a,#rail>button{height:46px;padding:0 15px;border-radius:12px;border:0;background:none;color:var(--bt);display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;white-space:nowrap;position:relative;flex:none}
+#rail>a:hover,#rail>button:hover{background:#0002}#rail>a.on{background:var(--bt);color:var(--bl)}
+#rail .lg{font:27px "Lilita One",system-ui,sans-serif;padding:0 14px 0 0;gap:10px}#rail .lg:hover{background:none}#rail .lg svg{width:40px;height:36px;fill:var(--bt)}
+#rail .badge{background:var(--rb);color:var(--rt);min-width:22px;height:22px;border-radius:11px;font-size:13px}
+#rail>[hidden]{display:none!important}#rail .sq{width:46px;padding:0;justify-content:center}#rail .on .badge{background:var(--pri);color:var(--onp)}#rail .maj{background:#24a35a;color:#fff}#rail .maj:hover{background:#1f8f4e}#rail .pb,#rail .pb:hover{background:var(--rb);color:var(--rt)}#rail .pb:hover{filter:brightness(.93)}
 #main{grid-column:1/-1;grid-row:2;height:auto;min-height:0}
 #app.full{display:flex;flex-direction:column}#app>*{flex:1;min-height:0}#app:not(.full)>*{min-height:auto}
 /* vocal en cours et profil, à droite dans la barre */
@@ -495,7 +495,7 @@ input.in,textarea.in,select.in{background:var(--bg);border:2px solid var(--line)
 .hm{overflow:auto}.hm .stories{padding:2px 2px 22px;gap:18px}.st{width:78px;font-size:14px;font-weight:600}.st .ring{padding:4px;background:var(--bar)}.st .ring .av{border:3px solid var(--bg);width:66px!important;height:66px!important}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .cv{display:block;color:var(--tx);background:var(--bg2);border-radius:12px;padding:16px;min-height:132px}.cv:hover{background:var(--bg3)}.cv .t{display:flex;gap:12px;align-items:center;margin-bottom:12px}.cv b{display:block;font-size:17px;line-height:1.25}.cv .xs{font-size:13px}.cv p{margin:0;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.cv.un p{color:var(--tx);font-weight:700}.cv .dt{width:10px;height:10px;border-radius:50%;background:var(--pri);flex:none}
+.cv.un p{color:var(--tx);font-weight:700}:is(.cv,.dv) .dt{width:10px;height:10px;border-radius:50%;background:var(--pri);flex:none}
 .cw{width:100%;max-width:calc(var(--w) + 56px);margin:0 auto;padding:16px 28px 22px;display:flex;flex-direction:column;gap:14px;height:100%}
 .pl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none!important;flex:none}.pl::-webkit-scrollbar{display:none}.pl>a,.pl>button{display:flex;align-items:center;gap:8px;height:46px;border-radius:23px;background:var(--bg2);color:var(--tx);font-weight:800;padding:0 18px;flex:none;border:0}.pl>a:has(.av){padding-left:6px}.pl>:hover{background:var(--bg3)}.pl>.on{background:var(--cr)!important;color:#2b1500!important}.pl .dt{width:10px;height:10px;border-radius:50%;background:var(--pri)}.pl>.on .dt{display:none}.pl .sp1{width:2px;background:var(--bg3);flex:none;margin:8px 4px}
 .cb,.split{flex:1;min-height:0;display:grid;gap:16px;grid-template-columns:270px minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.split.wm{grid-template-columns:minmax(0,1fr) 250px}
@@ -503,7 +503,7 @@ input.in,textarea.in,select.in{background:var(--bg);border:2px solid var(--line)
 .cw .msgs{background:none}.chatimg .cw .chat{background:var(--chatbg)}.comp{background:none;padding:10px 14px 14px}.comp .box{background:var(--bg);border-radius:14px}.comp .send{border-radius:14px}.comp #vcb{background:var(--bg3)}
 .pf{background:var(--bg2);border-radius:12px;overflow:auto;align-self:start;max-height:100%}.pf .bn{height:96px;background-size:cover!important}.pf .in{border:0;padding:0 18px 18px;background:none}.pf .in>a:first-child .avw{margin-top:-44px;padding:5px;background:var(--bg2);border-radius:50%}.pf .pd{border-color:var(--bg2)}.pf h2{margin:8px 0 2px;font-size:25px}.pf .btn{width:100%;margin-top:8px}.pf p{margin:12px 0;white-space:pre-wrap}
 /* les restos */
-.rues{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}.dv{display:flex;align-items:center;gap:14px;background:var(--bg2);border-radius:12px;padding:14px 16px;color:var(--tx);min-width:0}a.dv:hover{background:var(--bg3)}.dv>.grow{min-width:0}.dv b{display:block;font-size:17px}.dv .vo{display:flex;align-items:center;gap:6px;color:#5bd08a;font-weight:600;margin-top:3px}.dv .btn{flex:none}
+.rues{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}.dv{display:block;background:var(--bg2);border-radius:12px;overflow:hidden;color:var(--tx);min-width:0}a.dv:hover{background:var(--bg3)}.dv .bnn{height:96px;background-size:cover!important;background-position:center!important}.dv .rr{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:82px}.dv .grow{min-width:0}.dv b{display:block;font-size:17px}.dv .vo{display:flex;align-items:center;gap:6px;color:#5bd08a;font-weight:600;margin-top:3px}.dv .btn{flex:none}
 /* dans un resto */
 .rs{overflow:auto;padding:0 2px 30px}.eh{border-radius:12px;overflow:hidden;margin-bottom:24px;background:var(--bg2)}.eh .ph{height:150px;background-size:cover!important}.eh .in3{display:flex;gap:14px;align-items:center;padding:16px 18px;flex-wrap:wrap}.eh h1{margin:0}.eh .in3>div:nth-child(2){flex:1;min-width:180px}
 .tbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.tb{background:var(--bg2);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}.tb .tt{display:flex;align-items:center;gap:8px;color:var(--tx);min-height:32px}.tb .tt b{font-size:18px}.sl:hover{background:var(--bg3)}.pp{display:grid;gap:8px;align-content:start;flex:1;min-height:30px}.pp a{display:flex;align-items:center;gap:10px;color:var(--tx);font-weight:600;min-width:0}.pp em{font-style:normal;font-size:13px;color:var(--mu);white-space:nowrap;margin-left:auto}
@@ -537,6 +537,11 @@ input.in,textarea.in,select.in{background:var(--bg);border:2px solid var(--line)
 body:not(.dk) #dock{display:none}#rail:empty{background:none}
 @media (max-width:1180px){#rail .nv:not(.on) span:not(.badge){display:none}.cb{grid-template-columns:minmax(0,1fr)}.pf{display:none}.cb .chat>header>a:has(.avw){display:block!important}.cb :is(#ccall,#cvid,#gcall){display:grid!important}.ac0{width:auto}.ac0>span:last-child{display:none}}
 @media (max-width:1000px){.split.wm{grid-template-columns:minmax(0,1fr) 210px}#vbar a,body:not(:has(#app .side)) #vbar a{display:none}body #vbar,body:not(:has(#app .side)) #vbar{padding-left:4px}.moi b,#rail .lg span{display:none}.vctl>button:not(.btn)[title]::after{content:none!important}.reel .it{grid-template-columns:auto 250px}}@media (max-width:900px){#rail{padding:0 6px 0 12px;gap:2px}#rail>a,#rail>button{padding:0 10px;gap:6px}#rail .sq{width:40px;height:40px}body #dock,body.dk:not(:has(#app .side)) #dock{padding-right:10px;gap:4px}}
+.prevw{margin-top:14px}.onl{margin-top:20px}.page>h2{margin:26px 0 12px}.sbn,.mecard .bn{-webkit-mask:none;mask:none}[data-ms=sons] .btn.desk{display:none!important}
+.li input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px!important;height:24px!important;flex:none;margin:0 4px 0 0;border:2px solid var(--mu);border-radius:7px;background:none;cursor:pointer;display:grid;place-items:center}.li input[type=checkbox]:checked{background:var(--pri);border-color:var(--pri)}.li input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--onp);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}label.li{cursor:pointer}
+#app .pick:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}.reel .side2 button:last-child:nth-child(odd){grid-column:1/-1}
+.btn[data-nat]{margin-left:4px}#spv{margin-top:12px}
+#dkc .moi>b{color:var(--bt)!important}
 </style>
 </head>
 <body>
@@ -550,7 +555,7 @@ body:not(.dk) #dock{display:none}#rail:empty{background:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.5.2",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.5.3",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -573,12 +578,12 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.5.2";
+const VERSION="1.5.3";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const SYNCK=["b_seen","b_snd","b_stseen","b_mute","b_vol","b_lay","b_fs","b_enter","b_nprev","b_calm","b_cpt","b_24","b_msn","b_sbh","b_tone"];
+const SYNCK=["b_seen","b_snd","b_stseen","b_mute","b_vol","b_lay","b_fs","b_enter","b_nprev","b_calm","b_cpt","b_24","b_msn","b_sbh","b_tone","b_ring"];
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v,nosync)=>{localStorage.setItem(k,JSON.stringify(v));if(!nosync&&SYNCK.includes(k))pushSync(k,v)}};
 // réglages gardés sur l'appareil : envoyés aussi au compte, pour que tous tes appareils restent pareils
 const SYQ={};function pushSync(k,v){SYQ[k]=v;clearTimeout(pushSync.t);pushSync.t=setTimeout(()=>{if(!me||!FB)return;const q={...SYQ};for(const x in SYQ)delete SYQ[x];
@@ -1396,13 +1401,20 @@ function soft(a,t,f,v,len=1.8,at=.07){const lp=a.createBiquadFilter(),g=a.create
 // sonnerie composée maison dans FL Studio (sonnerie.fsc) : [note, force], une croche chacune, à 130 à la minute ; jouée deux octaves plus bas pour rester douce
 const RINGM=[[80,113],[76,45],[78,45],[76,46],[78,45],[80,105],[76,49]],RINGQ=60/130/2;
 let RING=null;
+// p joue un passage et d est le temps avant de recommencer
+const RTN={burger:{n:"Burger (de base)",d:RINGQ*16,p:(a,t)=>RINGM.forEach(([k,v],i)=>soft(a,t+i*RINGQ,440*2**((k-69)/12),.12+v/113*.2,i===6?2:1.3,.018))}};
+const ringOf=()=>{const m=String(LS.get("b_ring","burger"));return m.startsWith("u:")?m:"burger"};
+const ringFile=m=>{const au=new Audio(m.slice(2));au.volume=Math.min(1,1.3*VOL());return au};
+// écouter dans les réglages : un passage (15 s au plus pour un son à soi)
+function ringTest(fin){RING?.();const m=ringOf();let t;const end=()=>{clearTimeout(t);au?.pause();if(RING===end)RING=null;fin?.()};let au=null;RING=end;
+  if(m.startsWith("u:")){au=ringFile(m);au.onended=end;au.play().catch(end);t=setTimeout(end,15e3)}else{const a=ac();if(a.state==="suspended")a.resume();OUT(a);RTN[m].p(a,a.currentTime+.05);t=setTimeout(end,2600)}return end}
 // une seule sonnerie à la fois : si plusieurs appels arrivent, ou si Burger est ouvert dans plusieurs onglets
-function ringTone(kind){RING?.();let free,own=!navigator.locks||kind!=="in",stop=false,n=0;const a=ac();if(a.state==="suspended")a.resume();
+function ringTone(kind){RING?.();let free,au=null,own=!navigator.locks||kind!=="in",stop=false;const m=kind==="in"?ringOf():"";const a=ac();if(a.state==="suspended")a.resume();
   const beep=()=>{if(stop)return;if(!own)return take();const t=a.currentTime+.05;
-    if(kind==="in")RINGM.forEach(([k,v],i)=>soft(a,t+i*RINGQ,440*2**((k-69)/12),.12+v/113*.2,i===6?2:1.3,.018));
+    if(m.startsWith("u:")){if(!au){au=ringFile(m);au.loop=true;au.onerror=()=>{au=null;if(!stop)RTN.burger.p(a,a.currentTime+.05)};au.play().catch(()=>{})}}else if(m){OUT(a);RTN[m].p(a,t)}
     else{soft(a,t,349.2,.09,2);soft(a,t+.5,440,.08,2.2)}};
   const take=()=>navigator.locks.request("burger-sonnerie",{ifAvailable:true},l=>{if(!l||stop||own)return;own=true;beep();return new Promise(ok=>free=ok)}).catch(()=>{own=true});
-  const bg=kind==="in"&&!!window.BurgerApp&&!here();if(!bg)beep();const rt=setTimeout(()=>{if(bg||!own)beep()},bg?2500:250),iv=setInterval(beep,kind==="in"?RINGQ*16e3:3800),end=()=>{stop=true;free?.();clearTimeout(rt);clearInterval(iv);if(RING===end)RING=null};return RING=end}
+  const bg=kind==="in"&&!!window.BurgerApp&&!here();if(!bg)beep();const rt=setTimeout(()=>{if(bg||!own)beep()},bg?2500:250),iv=setInterval(beep,(RTN[m]?.d||3.8)*1e3),end=()=>{stop=true;au?.pause();free?.();clearTimeout(rt);clearInterval(iv);if(RING===end)RING=null};return RING=end}
 async function getMedia(kind){if(!navigator.mediaDevices?.getUserMedia)throw Error("Les appels ne sont pas possibles sur cet appareil.");
   try{return await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:kind==="video"?{facingMode:"user",width:{ideal:1280},height:{ideal:720}}:false})}
   catch(e){throw Error(/NotAllowed|Permission/i.test(e.name+e.message)?"Autorise le micro"+(kind==="video"?" et la caméra":"")+" pour appeler.":/NotFound/i.test(e.name)?(kind==="video"?"Aucune caméra ou aucun micro trouvé.":"Aucun micro trouvé."):"Micro ou caméra indisponible.")}}
@@ -2135,22 +2147,24 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
     <div class="xs mu" id="mpresx">${{on:"Tes amis voient que tu es là.",away:"Tes amis voient que tu es absent.",dnd:"Plus de notifications ; les appels arrivent sans sonnerie.",inv:"Tu apparais hors ligne, mais tu peux tout utiliser."}[u.pres||"on"]}</div>
     <div class="lbl">Statut perso</div><div class="row" style="flex-wrap:nowrap">${emoBox("mse",u.ste)}<input class="in" id="mst" maxlength="60" value="${esc(u.stt||"")}" placeholder="Ex. : en train de jouer, à la plage…"></div>
     ${u.stt||u.ste?`<div class="row"><button class="btn sm" data-sq="">Effacer mon statut</button></div>`:""}</div>
-   <nav class="mnav">${[["#/me/perso",I("chat"),"Mes messages","Style des bulles, présentation, taille du texte"],["#/me/sons",I("bell"),"Sons","Soundboard, volume, son des messages"],["#/me/pref",I("gear"),"Préférences","Affichage, notifications, personnes bloquées"],["#/me/compte",I("user"),"Mon compte","Mot de passe, déconnexion, suppression"]].map(([h,e,n,t])=>`<a href="${h}"><span class="e">${e}</span><span class="grow"><b>${n}</b><small>${t}</small></span>${I("back","s")}</a>`).join("")}<a href="#/me" data-updask class="${UPD?"new":""}"><span class="e">${I("down")}</span><span class="grow"><b>Mettre à jour Burger</b><small>${UPD?"Nouvelle version prête : appuie ici":"Tu as la version "+VERSION}</small></span>${I("back","s")}</a><a href="#/me" data-nat ${NAT?"":"hidden"}><span class="e">${I("down")}</span><span class="grow"><b>Réinstaller l'appli</b><small>Facultatif : ${APPMODE==="windows"?"jeu en cours, notifications Windows":"notifications du téléphone"}</small></span>${I("back","s")}</a></nav>
+   <nav class="mnav">${[["#/me/perso",I("chat"),"Mes messages","Style des bulles, présentation, taille du texte"],["#/me/sons",I("bell"),"Sons","Sonnerie d'appel, son des messages, volume"],["#/me/pref",I("gear"),"Préférences","Affichage, notifications, personnes bloquées"],["#/me/compte",I("user"),"Mon compte","Mot de passe, déconnexion, suppression"]].map(([h,e,n,t])=>`<a href="${h}"><span class="e">${e}</span><span class="grow"><b>${n}</b><small>${t}</small></span>${I("back","s")}</a>`).join("")}<a href="#/me" data-updask class="${UPD?"new":""}"><span class="e">${I("down")}</span><span class="grow"><b>Mettre à jour Burger</b><small>${UPD?"Nouvelle version prête : appuie ici":"Tu as la version "+VERSION}</small></span>${I("back","s")}</a><a href="#/me" data-nat ${NAT?"":"hidden"}><span class="e">${I("down")}</span><span class="grow"><b>Réinstaller l'appli</b><small>Facultatif : ${APPMODE==="windows"?"jeu en cours, notifications Windows":"notifications du téléphone"}</small></span>${I("back","s")}</a></nav>
    <div class="tabsx"><a href="#" data-t="posts" class="on">Mes vidéos</a><a href="#" data-t="clips">Mes jeux</a><a href="#" data-t="favs">Favoris</a></div><div class="grid3" id="ugrid"></div></section>
    <section data-ms="edit"><h2>Mon profil</h2><div class="panel" style="display:grid;gap:10px"><div class="lbl">Nom affiché</div><input class="in" id="mn" maxlength="30" value="${esc(u.name)}" placeholder="Ton nom">
     <div class="lbl">Description</div><textarea class="in" id="mb" rows="4" maxlength="300" placeholder="Parle un peu de toi : tes jeux, ta musique, ce que tu aimes…">${esc(u.bio||"")}</textarea><div class="lbl">Date de naissance</div><div class="row" style="flex-wrap:nowrap;gap:8px"><select class="in" id="bdd"><option value="">Jour</option>${Array.from({length:31},(_,i)=>`<option ${u.bd?.d===i+1?"selected":""}>${i+1}</option>`).join("")}</select><select class="in" id="bdm"><option value="">Mois</option>${MOIS.map((m,i)=>`<option value="${i+1}" ${u.bd?.m===i+1?"selected":""}>${m}</option>`).join("")}</select><select class="in" id="bdy"><option value="">Année (facultatif)</option>${Array.from({length:100},(_,i)=>new Date().getFullYear()-5-i).map(y=>`<option ${u.bd?.y===y?"selected":""}>${y}</option>`).join("")}</select></div><div class="xs mu">Visible par tous ceux qui ouvrent ton profil. Sans l'année, ton âge n'est pas montré.</div>
     <div class="lbl">Couleur du profil</div><div class="sw" id="mcol">${PCOL.map(c=>`<button data-c="${c}" class="${(u.col||PCOL[0])===c?"on":""}" style="background:${c}" title="${c}"></button>`).join("")}</div>
     <div class="xs mu">Tu peux aussi mettre un GIF en photo ou en bannière.</div><div class="row mimg"><button class="btn sm" id="mavb">${I("camera","s")} Photo de profil</button><button class="btn sm" id="mbnb">${I("image","s")} Bannière</button><div class="grow"></div><button class="btn pr" id="msave">Enregistrer</button></div></div></section>
    <section data-ms="sons"><h2>Réglages</h2><div class="panel" style="display:grid;gap:12px"><a class="btn pr sm desk" href="#/look" style="justify-self:start">${I("brush","s")} Fonds et couleurs</a><label class="chk"><input type="checkbox" id="msnd" ${LS.get("b_snd",true)?"checked":""}> Jouer les sons du soundboard</label>
-    <label class="sm" style="display:grid;gap:6px">Volume des sons de l'appli (soundboard, sonneries) : <b id="mvolv">${LS.get("b_vol",40)} %</b><input type="range" id="mvol" min="0" max="100" step="5" value="${LS.get("b_vol",40)}" style="accent-color:var(--ac)"></label>${APPMODE==="windows"?`<div class="xs mu">Pour baisser toute l'appli (appels et vidéos compris) : Windows → Paramètres → Son → Mélangeur de volume → Burger.</div>`:""}
+    <label class="sm" style="display:grid;gap:6px"><span>Volume des sons de l'appli (soundboard, sonneries) : <b id="mvolv">${LS.get("b_vol",40)} %</b></span><input type="range" id="mvol" min="0" max="100" step="5" value="${LS.get("b_vol",40)}" style="accent-color:var(--ac)"></label>${APPMODE==="windows"?`<div class="xs mu">Pour baisser toute l'appli (appels et vidéos compris) : Windows → Paramètres → Son → Mélangeur de volume → Burger.</div>`:""}
     <div class="sm b">Son des messages</div><div class="seg" id="mmsn">${[["none",{n:"Aucun",e:"🔕"}],...Object.entries(MSN)].map(([k,s])=>`<button type="button" data-m="${k}">${s.e} ${s.n}</button>`).join("")}<button type="button" data-m="u" hidden>🎵 Mon son</button></div>
     <label class="btn sm" style="justify-self:start">${I("plus","s")} Choisir mon propre son<input type="file" id="mmsf" accept="audio/*" hidden></label><div class="xs mu">Prends n'importe quel fichier audio : tu choisis le passage (5 secondes maximum).${APPMODE==="android"?" Quand l'appli est en arrière-plan, c'est le son de notification du téléphone.":""}</div>
+    <div class="sm b" style="margin-top:8px">Sonnerie quand on t'appelle</div><div class="seg" id="mring">${Object.entries(RTN).map(([k,s])=>[k,s.n]).map(([k,n])=>`<button type="button" data-m="${k}">${n}</button>`).join("")}<button type="button" data-m="u" hidden>Ma sonnerie</button></div>
+    <div class="row"><button type="button" class="btn sm" id="mringp">${I("play","s")} <span>Écouter</span></button><label class="btn sm">${I("plus","s")} Choisir ma propre sonnerie<input type="file" id="mringf" accept="audio/*" hidden></label></div><div class="xs mu">Prends n'importe quel fichier audio : tu choisis le passage (30 secondes maximum).</div>
     </div></section>
    <section data-ms="perso"><h2>Personnaliser l'appli</h2><div class="bsp bprev" id="bprev"><span class="bub${u.bst?" bs-"+u.bst:""}">Voilà mes messages ! 🍔</span></div><div class="panel" style="display:grid;gap:14px">
     <div class="sm b">Style de mes bulles <span class="mu" style="font-weight:400">— tout le monde le voit sur tes messages</span></div>${bubblePicker()}
     <div class="sm b">Présentation des messages</div>
     <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","bubl")===k?"on":""}">${n}</button>`).join("")}</div>
-    <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label></div></section>
+    <label class="sm" style="display:grid;gap:6px"><span>Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b></span><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label></div></section>
    <section data-ms="pref"><h2>Préférences</h2><div class="panel" style="display:grid;gap:14px">
     ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"],...(window.burgerDesktop?.game?[["b_game",false,"Montrer aux autres le jeu auquel je joue sur ce PC"]]:[]),...(window.burgerDesktop?.autostart?[["b_auto",false,"Ouvrir Burger quand j'allume le PC (pour recevoir les messages tout de suite)"]]:[])]
       .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
@@ -2191,6 +2205,10 @@ async function pMe(sub=""){if(!MSUB[sub])sub="";const{S,U,auth}=FB,u=MEP,pw=me.p
   const pm=()=>{const v=msnOf(),o=v.startsWith("u:");$("#mmsn").querySelectorAll("button").forEach(b=>{if(b.dataset.m==="u"){if(o)b.dataset.u=v;b.hidden=!b.dataset.u}b.classList.toggle("on",o?b.dataset.m==="u":b.dataset.m===v)})};pm();
   $("#mmsn").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;LS.set("b_msn",b.dataset.m==="u"?b.dataset.u:b.dataset.m);pm();playMsn(true)};
   $("#mmsf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const r=await addSound(f,{max:5,def:2,name:false});if(!r)return;LS.set("b_msn","u:"+r.u);if($("#mmsn"))pm();playMsn(true);toast("Son des messages changé !")}catch(er){toast(esc(er.message||er))}};
+  const pr=()=>{const b=$("#mring"),v=ringOf(),o=v.startsWith("u:");if(!b)return;b.querySelectorAll("button").forEach(x=>{if(x.dataset.m==="u"){if(o)x.dataset.u=v;x.hidden=!x.dataset.u}x.classList.toggle("on",o?x.dataset.m==="u":x.dataset.m===v)})};pr();
+  let rgs=null;const rgp=()=>{rgs?.();const b=$("#mringp");if(!b)return;b.innerHTML=I("x","s")+" <span>Arrêter</span>";rgs=ringTest(()=>{rgs=null;if(b.isConnected)b.innerHTML=I("play","s")+" <span>Écouter</span>"})};PAGE.push(()=>rgs?.());
+  $("#mringp").onclick=()=>rgs?rgs():rgp();$("#mring").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;LS.set("b_ring",b.dataset.m==="u"?b.dataset.u:b.dataset.m);pr();rgp()};
+  $("#mringf").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;rgs?.();try{const r=await addSound(f,{max:30,def:15,name:false});if(!r)return;LS.set("b_ring","u:"+r.u);pr();rgp();toast("Sonnerie changée !")}catch(er){toast(esc(er.message||er))}};
   $("#mlay").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;LS.set("b_lay",b.dataset.l);$("#mlay").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));toast("Présentation : "+b.textContent)};
   $("#mbst").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;const k=b.dataset.bs;MEP.bst=k;UC[me.uid]={...(UC[me.uid]||{}),bst:k};$("#mbst").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#bprev .bub").className="bub"+(k?" bs-"+k:"");
     FB.S.updateDoc(D("users",me.uid),{bst:k}).then(()=>toast("Style de bulles : "+b.textContent.replace("Salut ! 👋","").trim())).catch(er=>toast(esc(fbErr(er))))};
@@ -2291,6 +2309,7 @@ const LOGO=`<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M14 44Q14 12 
 applyLook=(orig=>l=>{orig(l);const rs=document.documentElement.style;for(const n of["mu","tx","bar","pri","onp"])rs.removeProperty("--"+n);if(!R())return;l={...LOOK0,...(l||{})};const r=document.documentElement.style,d=l.ac===LOOK0.ac,k=Math.max(0,Math.min(100,l.tint??40))/100,m=(c,q)=>d?c:blend(c,l.ac,q*k);
   for(const[n,c,q]of[["bg","#1c120e",.12],["bg2","#2b1c17",.16],["bg3","#3a2820",.2],["bg4","#4b362c",.24],["line","#4b362c",.3]])r.setProperty("--"+n,m(c,q));
   r.setProperty("--mu","#c9a996");r.setProperty("--tx","#fff6ea");r.setProperty("--bar",d?"#e8323f":mix(l.ac,-.12));r.setProperty("--pri",d?"#ffc72e":l.ac);r.setProperty("--onp",d?"#2b1500":onaOf(l.ac));
+  const bt=d?"#fff":onaOf(mix(l.ac,-.12)),bl=d?"#8d1420":bt==="#fff"?mix(l.ac,-.6):"#fff";for(const[n,v]of[["bt",bt],["bl",bl],["rb",d?"#ffc72e":bt],["rt",d?"#2b1500":bl]])r.setProperty("--"+n,v);
   if(!l.app||l.app.k==="p"&&l.app.v==="def")r.setProperty("--appbg",m("#1c120e",.12));document.body.classList.toggle("chatimg",!!l.chat&&!(l.chat.k==="p"&&l.chat.v==="def"));
   if(d){r.setProperty("--ac","#ffc72e");r.setProperty("--ona","#2b1500");r.setProperty("--ac2","#ffdf85");r.setProperty("--acs","#ffc72e33")}})(applyLook);
 // ---- barre du haut
@@ -2321,8 +2340,8 @@ pMsgs=duo(pMsgs,async function(cid,sub){curChat=cid||null;app.classList.add("ful
   const g=sub==="voc"&&CH.find(c=>c.id===cid&&c.type==="group");if(g)voiceRoom($("#chatbox"),{path:["chats",cid],name:g.name||"Groupe",sub:"Appel de groupe",back:"#/c/"+cid,start:()=>groupCall(g),max:8});else openChat(["chats",cid])});
 // ---- les restos (serveurs)
 const tbl=s=>s.ch.filter(c=>c.k==="voc"&&chSee(s,c)),who=s=>tbl(s).flatMap(c=>vIn(`servers/${s.id}/c/${c.id}`)).map(d=>UC[d.by]||{id:d.by,name:"?"});
-const srvCard=(s,L,end)=>`${srvIcon(s,52)}<div class="grow"><b class="ell">${esc(s.name)}</b><div class="sm mu ell">${esc(s.desc||s.m.length+(s.m.length>1?" membres":" membre"))}</div>${L.length?`<div class="sm vo">${I("sound","s")}<span class="ell">${esc(L.slice(0,3).map(u=>u.name).join(", "))}${L.length>3?" et "+(L.length-3)+" de plus":""}</span></div>`:""}</div>${end}`;
-function rues(){const b=$("#rues");if(b)vHtml(b,SV.map(s=>`<a class="dv" href="#/srv/${s.id}">${srvCard(s,who(s),unreadSrv(s)?`<span class="badge" title="Messages non lus">!</span>`:"")}</a>`).join(""))}
+const srvCard=(s,L,end)=>`<div class="bnn" style="background:${srvBan(s)||colorOf(s.id)}"></div><div class="rr">${srvIcon(s,52)}<div class="grow"><b class="ell">${esc(s.name)}</b><div class="sm mu ell">${esc(s.desc||s.m.length+(s.m.length>1?" membres":" membre"))}</div>${L.length?`<div class="sm vo">${I("sound","s")}<span class="ell">${esc(L.slice(0,3).map(u=>u.name).join(", "))}${L.length>3?" et "+(L.length-3)+" de plus":""}</span></div>`:""}</div>${end}</div>`;
+function rues(){const b=$("#rues");if(b)vHtml(b,SV.map(s=>`<a class="dv" href="#/srv/${s.id}">${srvCard(s,who(s),unreadSrv(s)?`<i class="dt" title="Messages non lus"></i>`:"")}</a>`).join(""))}
 pServers=duo(pServers,async function(){const{S}=FB;app.innerHTML=`<div class="wr"><div class="hdr"><h1>Tes serveurs</h1><button class="btn" id="sjoin">${I("link","s")} J'ai une invitation</button><button class="btn pr" id="snew">${I("plus","s")} Créer un serveur</button></div>${SV.length?`<div class="rues" id="rues"></div>`:`<div class="panel mu">Tu n'as pas encore de serveur. Un serveur, c'est un endroit à vous : des salons pour écrire et des salons pour parler. Crée le tien ou demande une invitation à un ami.</div>`}<div class="hdr" style="margin-top:38px"><h2>Serveurs publics</h2></div><div class="rues" id="spub"><div class="mu">Chargement…</div></div></div>`;
   for(const s of SV)for(const c of tbl(s))PAGE.push(vcWatch(["servers",s.id,"c",c.id]));rues();
   $("#snew").onclick=newServer;$("#sjoin").onclick=async()=>{const l=await askText("Rejoindre un serveur",{text:"Colle le lien d'invitation.",ph:"https://…",max:500,ok:"Rejoindre"});if(!l)return;const m=l.match(/inv\/([^/\s]+)\/([^/\s]+)/);if(!m)return toast("Lien d'invitation invalide.");location.hash=`#/inv/${m[1]}/${m[2]}`};

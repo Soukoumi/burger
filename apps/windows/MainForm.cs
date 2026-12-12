@@ -168,6 +168,7 @@ namespace Burger
                 e.State = ours && (e.PermissionKind == CoreWebView2PermissionKind.Microphone || e.PermissionKind == CoreWebView2PermissionKind.Camera)
                     ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
             };
+            Taskbar.Watch(this, cw.BrowserProcessId);
             cw.Navigate(Home + "?v=" + UiUpdate.Current + startHash);
             // Mélangeur de volume de Windows : nos sessions audio s'appellent « Burger »
             Timer tv = vol = new Timer(); tv.Interval = 3000; bool busy = false;

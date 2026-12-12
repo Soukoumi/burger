@@ -27,6 +27,11 @@ namespace Burger
         public static readonly int ButtonCreated = RegisterWindowMessage("TaskbarButtonCreated");
         static ITaskbarList3 bar;
 
+        public static void NoTab(IntPtr w)
+        {
+            try { if (bar == null) { bar = (ITaskbarList3)new TaskbarList(); bar.HrInit(); } bar.DeleteTab(w); } catch { }
+        }
+
         public static string Text(int n) { return n > 9 ? "+9" : n.ToString(); }
 
         static void Draw(Graphics g, RectangleF r, int n)

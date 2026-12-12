@@ -27,7 +27,7 @@ namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.10";
+        public const string Version = "1.4.11";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
         public static string DataDir, BinDir, UiDir;
