@@ -20,7 +20,7 @@ import java.net.URL;
 
 /** Appli fermée : vérifie toutes les 15 min s'il y a des messages non lus, et les notifie (une fois chacun). */
 final class Sched {
-    static final String CHANNEL = "messages";
+    static final String CHANNEL = "messages2"; // « messages » avait le son du téléphone : un canal ne peut plus changer de son une fois créé
     static final String CHECK = "io.github.soukoumi.burger.CHECK";
     static final long CHECK_MS = 15L * 60 * 1000;
     static volatile boolean appOpen; // appli ouverte : c'est l'interface qui notifie
@@ -119,7 +119,11 @@ final class Sched {
         if (nm.getNotificationChannel(CHANNEL) == null) {
             NotificationChannel ch = new NotificationChannel(CHANNEL, "Messages et appels", NotificationManager.IMPORTANCE_HIGH);
             ch.setDescription("Nouveaux messages, demandes d'amis et appels");
+            ch.setSound(android.net.Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.burger),
+                    new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             nm.createNotificationChannel(ch);
+            nm.deleteNotificationChannel("messages");
         }
     }
 

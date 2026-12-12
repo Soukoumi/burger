@@ -24,7 +24,7 @@ import zipfile,shutil
 src=zipfile.ZipFile("build/base.apk")
 with zipfile.ZipFile("build/unsigned.apk","w") as z:
     for i in src.infolist():
-        n=zipfile.ZipInfo(i.filename,i.date_time); n.compress_type=zipfile.ZIP_STORED if i.filename=="resources.arsc" or i.filename.endswith(".png") else zipfile.ZIP_DEFLATED
+        n=zipfile.ZipInfo(i.filename,i.date_time); n.compress_type=zipfile.ZIP_STORED if i.filename=="resources.arsc" or i.filename.endswith((".png",".wav")) else zipfile.ZIP_DEFLATED
         z.writestr(n,src.read(i.filename))
     z.write("build/dex/classes.dex","classes.dex",zipfile.ZIP_DEFLATED)
 PY
