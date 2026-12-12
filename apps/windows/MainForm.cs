@@ -40,8 +40,9 @@ namespace Burger
             BackColor = ColorTranslator.FromHtml("#0a0a0c");
             StartPosition = FormStartPosition.CenterScreen;
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
-            Size = new Size(Math.Min(1280, wa.Width - 60), Math.Min(860, wa.Height - 60));
-            MinimumSize = new Size(960, 600);
+            float k; using (Graphics g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f; // agrandissement de l'écran choisi dans Windows
+            Size = new Size(Math.Min((int)(1280 * k), wa.Width - 60), Math.Min((int)(860 * k), wa.Height - 60));
+            MinimumSize = new Size(Math.Min((int)(960 * k), wa.Width), Math.Min((int)(600 * k), wa.Height));
             if (Program.Test == "") WindowState = FormWindowState.Maximized; // toujours en grand
             if (Program.Test != "") { StartPosition = FormStartPosition.Manual; Location = new Point(-5000, -5000); ShowInTaskbar = false; } // essai : fenêtre hors de l'écran
             NewView();
@@ -190,11 +191,21 @@ namespace Burger
         }
         public void ShowBadge() { if (IsHandleCreated) Badge.Overlay(Handle, ctx.BadgeCount); }
         // Windows prévient quand le bouton de la barre des tâches est (re)créé : la pastille doit y être remise
-        protected override void WndProc(ref Message m) { base.WndProc(ref m); if (m.Msg == Badge.ButtonCreated && ctx != null) ShowBadge(); }
+        protected override void WndProc(ref Message m)
+        {
+            // fenêtre déplacée sur un écran réglé autrement : Windows donne la bonne taille
+            if (m.Msg == 0x02E0 && WindowState == FormWindowState.Normal && m.LParam != IntPtr.Zero)
+            {
+                int[] r = new int[4]; System.Runtime.InteropServices.Marshal.Copy(m.LParam, r, 0, 4);
+                Bounds = Rectangle.FromLTRB(r[0], r[1], r[2], r[3]);
+            }
+            base.WndProc(ref m);
+            if (m.Msg == Badge.ButtonCreated && ctx != null) ShowBadge();
+        }
         public void ReloadUi() { CoreWebView2 c = Core; if (c != null) c.Navigate(Home + "?v=" + UiUpdate.Current); }
         public async Task<bool> InCall()
         {
-            try { return Core != null && await Core.ExecuteScriptAsync("typeof CALL!=='undefined'&&!!CALL") == "true"; } catch { return false; }
+            try { return Core != null && await Core.ExecuteScriptAsync("typeof CALL!=='undefined'&&!!(CALL||typeof VC!=='undefined'&&VC)") == "true"; } catch { return false; }
         }
 
         public void Go(string hash)
