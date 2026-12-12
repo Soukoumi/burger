@@ -29,7 +29,7 @@ namespace Burger
         const string BridgeJs = @"(()=>{let n=0;const p={};
  window.chrome.webview.addEventListener('message',e=>{const d=e.data;if(d&&d.rid&&p[d.rid]){p[d.rid](d.res);delete p[d.rid]}});
  const call=(cmd,...a)=>new Promise(r=>{const rid='r'+(++n);p[rid]=r;window.chrome.webview.postMessage(JSON.stringify({rid,cmd,a}))});
- window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),clear:h=>call('clear',String(h)),game:l=>call('game',l)};})();";
+ window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),clear:h=>call('clear',String(h)),game:l=>call('game',l),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
 
         public MainForm(AppCtx c, string hash)
         {
@@ -133,11 +133,13 @@ namespace Burger
             cw.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs e)
             {
                 if (!e.Uri.StartsWith("https://" + Host + "/")) { e.Cancel = true; OpenExternal(e.Uri); }
+                else CapStop(); // page rechargée : plus personne ne regarde
             };
             cw.WebMessageReceived += OnMessage;
             cw.ProcessFailed += delegate(object s, CoreWebView2ProcessFailedEventArgs e)
             {
                 CoreWebView2ProcessFailedKind k = e.ProcessFailedKind;
+                if (k == CoreWebView2ProcessFailedKind.BrowserProcessExited || k == CoreWebView2ProcessFailedKind.RenderProcessExited) CapStop();
                 Program.TestLog("arrêt : " + k + " " + e.Reason + " code " + e.ExitCode);
                 if (k != CoreWebView2ProcessFailedKind.BrowserProcessExited && k != CoreWebView2ProcessFailedKind.RenderProcessExited) return; // les autres repartent tout seuls
                 if ((DateTime.UtcNow - crashAt).TotalMinutes > 2) crashes = 0;
@@ -187,7 +189,7 @@ namespace Burger
                 busy = false;
             };
             tv.Start();
-            FormClosed += delegate { tv.Dispose(); };
+            FormClosed += delegate { CapStop(); tv.Dispose(); };
             Program.TestLog("ouvert");
         }
         public void ShowBadge() { if (IsHandleCreated) Badge.Overlay(Handle, ctx.BadgeCount); }
@@ -228,6 +230,7 @@ namespace Burger
             try { m = js.Deserialize<Dictionary<string, object>>(e.TryGetWebMessageAsString()); } catch { return; }
             object res = null;
             string cmd = m.ContainsKey("cmd") ? m["cmd"] as string : "";
+            if (cmd == "capok") { Capture k = cap; if (k != null) k.Done(Convert.ToInt32(((System.Collections.ArrayList)m["a"])[0])); return; } // image lue par la page
             object[] a = m.ContainsKey("a") && m["a"] is System.Collections.ArrayList ? ((System.Collections.ArrayList)m["a"]).ToArray() : new object[0];
             try
             {
@@ -244,12 +247,43 @@ namespace Burger
                     foreach (object o in (System.Collections.ArrayList)a[0]) names.Add(o.ToString());
                     res = await Task.Run(() => Games.Running(names));
                 }
+                else if (cmd == "cap?") res = Burger.Capture.Possible();
+                else if (cmd == "caplist") res = await Task.Run(() => Sources.List(true));
+                else if (cmd == "capstart") res = CapStart(a[0].ToString(), (bool)a[1]);
+                else if (cmd == "capstop") { CapStop(); res = true; }
                 else if (cmd == "update") res = await Task.Run(() => DownloadUpdate());
             }
             catch { res = false; }
             await Task.Yield();
             CoreWebView2 c = Core; if (c == null) return; // le moteur vient de s'arrêter
             c.PostWebMessageAsJson(js.Serialize(new Dictionary<string, object> { { "rid", m.ContainsKey("rid") ? m["rid"] : "" }, { "res", res } }));
+        }
+
+        // ---- partage d'écran choisi dans Burger
+        Capture cap; CoreWebView2SharedBuffer capMem;
+        object CapStart(string id, bool sound)
+        {
+            CapStop();
+            CoreWebView2 c = Core; if (c == null) return false;
+            capMem = c.Environment.CreateSharedBuffer((ulong)Burger.Capture.Total);
+            Capture mine = null;
+            Action<string> post = delegate(string j)
+            {
+                try { BeginInvoke(new Action(delegate { if (cap == null || mine != null && cap != mine) return; CoreWebView2 k = Core; if (k != null) k.PostWebMessageAsJson(j); })); } catch { }
+            };
+            try
+            {
+                c.PostSharedBufferToScript(capMem, CoreWebView2SharedBufferAccess.ReadOnly, "{\"cap\":1}");
+                cap = mine = new Capture(id, sound, capMem.Buffer, post);
+                return new Dictionary<string, object> { { "ok", true }, { "sound", mine.HasSound } };
+            }
+            catch (Exception e) { Program.TestLog("partage : " + e.Message); CapStop(); return false; }
+        }
+        void CapStop()
+        {
+            Capture k = cap; cap = null; bool free = k == null || k.Stop();
+            if (capMem != null && free) try { capMem.Dispose(); } catch { }
+            capMem = null;
         }
 
         // mise à jour : le navigateur télécharge la nouvelle version depuis le site officiel, la personne l'ouvre elle-même

@@ -403,6 +403,7 @@ body.calm .sv :is(.lk .ic,.lks){animation:none}body.calm .sv .lk i{display:none}
 .pv{position:fixed;inset:0;z-index:80;background:#000e;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;animation:fadein .12s}.pv img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;-webkit-user-drag:none}.pv.z img{cursor:grab}
 .pv .pt{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top));right:12px;display:flex;gap:8px}.pv .ibtn{background:#000b;color:#fff;width:46px;height:46px}.pv .pn{position:absolute;z-index:2;top:50%;margin-top:-23px;left:12px}.pv .pn.nx{left:auto;right:12px}.pv .pn .ic{width:24px;height:24px}.pv .nx .ic{transform:rotate(180deg)}.pv [hidden]{display:none!important}
 .svl{display:grid;gap:10px}.svc{display:block;border-radius:18px;overflow:hidden;background:var(--bg2);color:var(--tx)}.svc:active{background:var(--bg3)}.svc .ib{height:80px;background-size:cover!important;background-position:center!important}.svc .ir{display:flex;align-items:center;gap:12px;padding:12px 14px}.svc .grow{min-width:0}.svc b{display:block;font-size:16px}
+.shm{z-index:300!important}.shm>.panel{width:min(780px,94vw);max-width:none}.shs{margin-bottom:12px}.shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;max-height:min(440px,50vh);overflow:auto;margin-bottom:12px;align-content:start}.sho{display:block;text-align:left;padding:6px;border-radius:12px;background:var(--bg3);color:var(--tx);border:2px solid transparent;min-width:0;cursor:pointer}.sho:hover{background:var(--bg4)}.sho.on{border-color:var(--ac)}.sho .im{display:block;aspect-ratio:16/9;border-radius:8px;background:#000 center/contain no-repeat}.sho .nm{display:flex;align-items:center;gap:8px;padding:8px 4px 4px;font-size:14px;font-weight:600}.sho .nm img{width:20px;height:20px;flex:none}
 /* invitation à un serveur dans une discussion */
 .invc{width:290px;max-width:100%;border-radius:14px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);color:var(--tx);text-align:left;margin:4px 0}.invc .ib{height:72px;background-size:cover!important;background-position:center!important}.invc .ir{display:flex;align-items:center;gap:12px;padding:12px}.invc .ir>.grow{min-width:0}.invc .btn{width:calc(100% - 24px);margin:0 12px 12px}.invc b{display:block}
 /* ===== présentation téléphone : différente du PC ===== */
@@ -566,7 +567,7 @@ body:not(.dk) #dock{display:none}#rail:empty{background:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.5.4",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.5.5",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -589,7 +590,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.5.4";
+const VERSION="1.5.5";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
@@ -666,7 +667,7 @@ const MOIS="janvier février mars avril mai juin juillet août septembre octobre
 const bdOk=u=>u?.bd&&u.bd.d>=1&&u.bd.d<=31&&u.bd.m>=1&&u.bd.m<=12,bdToday=u=>{if(!bdOk(u))return false;const n=new Date();return n.getDate()===u.bd.d&&n.getMonth()+1===u.bd.m};
 const bdTxt=u=>{if(!bdOk(u))return"";const{d,m,y}=u.bd,n=new Date(),a=+y?n.getFullYear()-y-(n.getMonth()+1<m||n.getMonth()+1===m&&n.getDate()<d?1:0):0;return`${d===1?"1er":+d} ${MOIS[m-1]}${a>0&&a<120?` ${+y} (${a} ans)`:""}`};
 const PRES={on:"En ligne",away:"Absent",dnd:"Ne pas déranger",off:"Hors ligne"};
-const presOf=u=>!u||u.gone||u.pres==="inv"||!u.seen||now()-u.seen>3*60000?"off":(u.pres||"on");
+const presOf=u=>u&&me&&(u===MEP||u.id===me.uid)?(u.pres==="inv"?"off":u.pres||"on"):!u||u.gone||u.pres==="inv"||!u.seen||now()-u.seen>3*60000?"off":(u.pres||"on");
 // jeu en cours (donné par l'appli PC, si la personne l'a accepté) : oublié au bout de 4 min sans nouvelles
 const gameOf=u=>u?.game?.n&&presOf(u)!=="off"&&now()-(u.game.h||0)<4*60000?String(u.game.n).slice(0,40):"";
 const gameTxt=u=>{const m=Math.max(0,Math.floor((now()-(u.game.t||now()))/60000));return m<1?"vient de commencer":"depuis "+(m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):""))};
@@ -822,7 +823,7 @@ function syncFriendPres(){const want=new Set(FR.filter(f=>f.st==="ok").map(f=>f.
   for(const id in FRU)if(!want.has(id)){FRU[id]();delete FRU[id]}
   for(const id of want)if(!FRU[id])FRU[id]=FB.S.onSnapshot(D("users",id),s=>{if(s.exists()){UC[id]={id,...s.data()};paintPres(id);const k=new Date().toDateString()+id;if(bdToday(UC[id])&&LS.get("b_bd_"+id,"")!==k){LS.set("b_bd_"+id,k);toast("🎂 C'est l'anniversaire de <b>"+esc(UC[id].name)+"</b> aujourd'hui !",9000)}}},()=>{})}
 // ---------- « Joue à… » : l'appli PC cherche parmi ces jeux, ou dans les dossiers de jeux (Steam, Epic, Xbox) ; rien n'est envoyé sans ton accord
-const GAMES={"robloxplayerbeta":"Roblox","robloxstudiobeta":"Roblox Studio","valorant-win64-shipping":"VALORANT","league of legends":"League of Legends","lor":"Legends of Runeterra","2xko":"2XKO","fortniteclient-win64-shipping":"Fortnite","rocketleague":"Rocket League","minecraft.windows":"Minecraft","javaw|minecraft":"Minecraft","minecraftdungeons-win64-shipping":"Minecraft Dungeons","gta5":"Grand Theft Auto V","gta5_enhanced":"Grand Theft Auto V","rdr2":"Red Dead Redemption 2","genshinimpact":"Genshin Impact","starrail":"Honkai: Star Rail","zenlesszonezero":"Zenless Zone Zero","bh3":"Honkai Impact 3rd","client-win64-shipping":"Wuthering Waves","osu!":"osu!","overwatch":"Overwatch 2","hearthstone":"Hearthstone","wow":"World of Warcraft","wowclassic":"World of Warcraft Classic","diablo iv":"Diablo IV","sc2_x64":"StarCraft II","cod":"Call of Duty","rainbowsix":"Rainbow Six Siege","rainbowsix_vulkan":"Rainbow Six Siege","r5apex":"Apex Legends","r5apex_dx12":"Apex Legends","fc24":"EA SPORTS FC 24","fc25":"EA SPORTS FC 25","fc26":"EA SPORTS FC 26","ts4_x64":"Les Sims 4","escapefromtarkov":"Escape from Tarkov","among us":"Among Us","fallguys_client_game":"Fall Guys","cs2":"Counter-Strike 2","dota2":"Dota 2","tslgame":"PUBG","destiny2":"Destiny 2","warframe.x64":"Warframe","worldoftanks":"World of Tanks","aces":"War Thunder","trackmania":"Trackmania","dofus":"DOFUS","geometrydash":"Geometry Dash","terraria":"Terraria","stardew valley":"Stardew Valley","eldenring":"Elden Ring","palworld-win64-shipping":"Palworld"},NOGAME=/^(steamworks|steamvr|steam controller|wallpaper|soundpad|voicemod|vtube|obs|blender|aseprite|krita|godot|rpg ?maker|lossless|borderless|displayfusion|crosshair|launcher|epic|directx|unrealengine|ue_|gamesave)/i;
+const GAMES={"robloxplayerbeta":"Roblox","robloxstudiobeta":"Roblox Studio","valorant-win64-shipping":"VALORANT","league of legends":"League of Legends","lor":"Legends of Runeterra","2xko":"2XKO","fortniteclient-win64-shipping":"Fortnite","rocketleague":"Rocket League","minecraft.windows":"Minecraft","javaw|minecraft":"Minecraft","minecraftdungeons-win64-shipping":"Minecraft Dungeons","gta5":"Grand Theft Auto V","gta5_enhanced":"Grand Theft Auto V","rdr2":"Red Dead Redemption 2","genshinimpact":"Genshin Impact","starrail":"Honkai: Star Rail","zenlesszonezero":"Zenless Zone Zero","petitplanet":"Petit Planet","endfield":"Arknights: Endfield","nikke":"NIKKE","vrchat":"VRChat","dbfighterz":"Dragon Ball FighterZ","deadbydaylight-win64-shipping":"Dead by Daylight","marvel-win64-shipping":"Marvel Rivals","bg3":"Baldur's Gate 3","bg3_dx11":"Baldur's Gate 3","cyberpunk2077":"Cyberpunk 2077","helldivers2":"Helldivers 2","bh3":"Honkai Impact 3rd","client-win64-shipping":"Wuthering Waves","osu!":"osu!","overwatch":"Overwatch 2","hearthstone":"Hearthstone","wow":"World of Warcraft","wowclassic":"World of Warcraft Classic","diablo iv":"Diablo IV","sc2_x64":"StarCraft II","cod":"Call of Duty","rainbowsix":"Rainbow Six Siege","rainbowsix_vulkan":"Rainbow Six Siege","r5apex":"Apex Legends","r5apex_dx12":"Apex Legends","fc24":"EA SPORTS FC 24","fc25":"EA SPORTS FC 25","fc26":"EA SPORTS FC 26","ts4_x64":"Les Sims 4","escapefromtarkov":"Escape from Tarkov","among us":"Among Us","fallguys_client_game":"Fall Guys","cs2":"Counter-Strike 2","dota2":"Dota 2","tslgame":"PUBG","destiny2":"Destiny 2","warframe.x64":"Warframe","worldoftanks":"World of Tanks","aces":"War Thunder","trackmania":"Trackmania","dofus":"DOFUS","geometrydash":"Geometry Dash","terraria":"Terraria","stardew valley":"Stardew Valley","eldenring":"Elden Ring","palworld-win64-shipping":"Palworld"},NOGAME=/^(steamworks|steamvr|steam controller|wallpaper|soundpad|voicemod|vtube|obs|blender|aseprite|krita|godot|rpg ?maker|lossless|borderless|displayfusion|crosshair|launcher|epic|directx|unrealengine|ue_|gamesave)/i;
 const GICO={};async function gameIco(b){if(!/^[A-Za-z0-9+\/=]+$/.test(b))return"";if(b in GICO)return GICO[b];try{const im=new Image();im.src="data:image/png;base64,"+b;await im.decode();const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(im,0,0,96,96);let r=c.toDataURL("image/webp",.85);if(r.length>15000)r=c.toDataURL("image/webp",.5);return GICO[b]=r.length<15000?r:""}catch{return GICO[b]=""}}
 let GM=null,GASK=false,GFIRST=true,GBUSY=false,GMISS=0;
 // minuterie à part : celle de la page est ralentie (jusqu'à 1 minute) quand la fenêtre est cachée, donc justement pendant qu'on joue
@@ -836,12 +837,13 @@ async function gameLook(){if(!me||!MEP||!window.burgerDesktop?.game)return;const
   if(MEP.pres==="inv")g=null;
   if(g?.n===GM?.n&&!!g?.i===!!GM?.i&&!(GFIRST&&!g&&MEP.game)){GFIRST=false;return}
   GFIRST=false;GM=g?{...g,h:now()}:null;MEP.game=GM;UC[uid]=MEP;FB.S.updateDoc(D("users",uid),{game:GM}).catch(()=>{});paintPres(uid)}
-function beat(){if(!me||!MEP||document.hidden&&!APPMODE)return;MEP.seen=now();if(GM){GM={...GM,h:MEP.seen};MEP.game=GM}FB.S.updateDoc(D("users",me.uid),{seen:MEP.seen,...(GM?{"game.h":GM.h}:{})}).catch(()=>{})}
+// Burger ouvert = en ligne, même caché derrière autre chose (signal toutes les minutes ; toutes les 2 minutes quand on ne le regarde pas)
+function beat(){if(!me||!MEP||document.hidden&&(APPMODE==="android"||now()-(MEP.seen||0)<110000))return;MEP.seen=now();if(GM){GM={...GM,h:MEP.seen};MEP.game=GM}FB.S.updateDoc(D("users",me.uid),{seen:MEP.seen,...(GM?{"game.h":GM.h}:{})}).catch(()=>{})}
 function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;firstSV=true;
   GM=null;GFIRST=true;GMISS=0;const gs=window.burgerDesktop?.game?steady(2000,gameScan):()=>{},g1=setTimeout(gameScan,1500);UNS.push(()=>{gs();clearTimeout(g1);GM=null});
   UNS.push(()=>{if(VC)vLeave(true)});
-  beat();const hb=setInterval(beat,60000),pp=setInterval(()=>paintPres(),30000),vis=()=>{if(!document.hidden)beat()};document.addEventListener("visibilitychange",vis);
-  UNS.push(()=>{clearInterval(hb);clearInterval(pp);document.removeEventListener("visibilitychange",vis);for(const id in FRU)FRU[id]();FRU={}});
+  beat();const hb=steady(60000,beat),pp=setInterval(()=>paintPres(),30000),vis=()=>{if(!document.hidden)beat()};document.addEventListener("visibilitychange",vis);addEventListener("online",vis);
+  UNS.push(()=>{hb();removeEventListener("online",vis);clearInterval(pp);document.removeEventListener("visibilitychange",vis);for(const id in FRU)FRU[id]();FRU={}});
   // appels reçus : la recherche doit porter sur « m » (membres), sinon les règles Firestore la refusent
   UNS.push(S.onSnapshot(S.query(C("calls"),S.where("m","array-contains",uid)),s=>{s.docChanges().forEach(ch=>{if(ch.type!=="added")return;const c={id:ch.doc.id,...ch.doc.data()};
     if(now()-(c.at||0)>(c.st==="ok"?12*36e5:6e5))return void S.deleteDoc(D("calls",c.id)).catch(()=>{});
@@ -1503,7 +1505,7 @@ function callUI(c,peer){const d=document.createElement("div");d.id="call";d.clas
 function callMini(on){const d=$("#call");if(!d)return;if(on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});d.classList.toggle("mini",on);const b=d.querySelector("[data-t=mini]");b.title=on?"Agrandir l'appel":"Réduire l'appel";b.innerHTML=I(on?"expand":"mini")}
 function callFull(){const v=$("#crv");if(!v||v.hidden)return;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else v.requestFullscreen?.().catch(()=>{})}
 // ---- partage d'écran (écran entier, fenêtre ou onglet) : remplace l'image envoyée, sans refaire l'appel
-const canShare=()=>!!navigator.mediaDevices?.getDisplayMedia&&APPMODE!=="android"&&!/Android|iPhone|iPad/i.test(navigator.userAgent);
+const canShare=()=>!!window.burgerDesktop?.share||!!navigator.mediaDevices?.getDisplayMedia&&APPMODE!=="android"&&!/Android|iPhone|iPad/i.test(navigator.userAgent);
 function callMsg(c){try{if(c.dc?.readyState==="open")c.dc.send(JSON.stringify({sh:c.scr?1:0}))}catch{}}
 // image nette : le meilleur codec que la carte graphique sait faire (sinon VP9), beaucoup de débit, et on garde la pleine définition
 async function shareCodec(cs){const r=x=>/h264/i.test(x.mimeType)?(/profile-level-id=64/i.test(x.sdpFmtpLine)?0:/profile-level-id=4d/i.test(x.sdpFmtpLine)?1:2):/av1/i.test(x.mimeType)?3:/vp9/i.test(x.mimeType)?4:9;
@@ -1513,10 +1515,34 @@ async function shareCodec(cs){const r=x=>/h264/i.test(x.mimeType)?(/profile-leve
 async function shareTune(c,max=12e6){let k;try{k=await shareCodec(c.vs.getParameters().codecs||[])}catch{}
   for(const cod of k?[k,null]:[null])try{const p=c.vs.getParameters(),e=p.encodings?.[0];if(!e)return;e.maxBitrate=max;e.maxFramerate=60;e.priority=e.networkPriority="high";if(cod)e.codec=cod;p.degradationPreference="maintain-resolution";await c.vs.setParameters(p);return}catch{}}
 const DISP=()=>({video:{frameRate:{ideal:60,max:60},width:{max:1920},height:{max:1080}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,...(navigator.mediaDevices.getSupportedConstraints().restrictOwnAudio?{restrictOwnAudio:true}:{})},systemAudio:"include",surfaceSwitching:"include"});
+// appli PC : on choisit l'écran ou la fenêtre dans Burger ; l'appli envoie l'image et le son à la page. Sinon (site), c'est le navigateur qui demande.
+async function getScreen(){const D=window.burgerDesktop?.share;if(!D||!window.MediaStreamTrackGenerator||!await D.can().catch(()=>false))return navigator.mediaDevices.getDisplayMedia(DISP());
+  const c=await sharePick(D);if(!c)throw new DOMException("","AbortError");return shareNat(D,c.id,c.snd)}
+const sharePick=D=>new Promise(res=>{let L=null,tab="w",sel="",end=false;const d=modal(`<h2 style="margin-top:0">Partager ton écran</h2><div class="seg shs"><button type="button" data-k="w">Applis</button><button type="button" data-k="s">Écrans</button></div><div class="shg"></div><label class="chk"><input type="checkbox" id="shson" ${LS.get("b_shs",true)?"checked":""}> Partager le son</label><div class="row" style="margin-top:14px"><button class="btn pr" id="shgo" disabled>Partager</button><button class="btn" data-x>Annuler</button></div>`),g=d.querySelector(".shg"),go=d.querySelector("#shgo");d.classList.add("shm");
+  const fin=v=>{if(end)return;end=true;ob.disconnect();removeEventListener("focus",load);removeEventListener("keydown",key,true);d.remove();res(v)},key=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();fin(null)}},ok=()=>{if(!sel)return;const snd=d.querySelector("#shson").checked;LS.set("b_shs",snd);fin({id:sel,snd})},
+    ob=new MutationObserver(()=>{if(!d.isConnected)fin(null)}),b64=x=>/^[A-Za-z0-9+\/=]+$/.test(x||"")?x:"";
+  const draw=()=>{d.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k===tab));const M=(L||[]).filter(x=>x.id[0]===tab);if(!M.some(x=>x.id===sel))sel=tab==="s"&&M.length===1?M[0].id:"";
+      g.innerHTML=M.map(x=>`<button type="button" class="sho ${x.id===sel?"on":""}" data-id="${esc(x.id)}" title="${esc(x.n)}"><span class="im" ${b64(x.th)?`style="background-image:url(data:image/jpeg;base64,${x.th})"`:""}></span><span class="nm">${b64(x.ic)?`<img alt="" src="data:image/png;base64,${x.ic}">`:""}<span class="ell">${esc(x.n)}</span></span></button>`).join("")||`<div class="mu sm" style="padding:30px;grid-column:1/-1;text-align:center">${L?"Aucune appli ouverte. Une fenêtre réduite n'apparaît pas ici.":"Chargement…"}</div>`;go.disabled=!sel},
+    load=async()=>{const l=await D.list().catch(()=>null);if(end)return;L=Array.isArray(l)?l:L||[];draw()};
+  d.addEventListener("click",e=>{const k=e.target.closest("[data-k]"),o=e.target.closest("[data-id]");if(k){tab=k.dataset.k;draw()}else if(o){sel=o.dataset.id;g.querySelectorAll(".sho").forEach(x=>x.classList.toggle("on",x===o));go.disabled=false}});
+  g.ondblclick=e=>{const o=e.target.closest("[data-id]");if(o){sel=o.dataset.id;ok()}};go.onclick=ok;ob.observe(document.body,{childList:true});addEventListener("focus",load);addEventListener("keydown",key,true);draw();load()});
+async function shareNat(D,id,snd){const W=window.chrome.webview,gv=new MediaStreamTrackGenerator({kind:"video"}),vw=gv.writable.getWriter(),SL=3110400;let buf=null,ga=null,aw=null,last=null,lt=0,end=false,as=0;
+  const put=f=>{lt=performance.now();if(vw.desiredSize>0)vw.write(f).catch(()=>{});else f.close()},onB=e=>{buf=e.getBuffer()};
+  const onM=e=>{const m=e.data;if(!m||!m.cap||end)return;
+    if(m.cap==="end"){gv.dispatchEvent(new Event("ended"));return}if(!buf)return;
+    if(m.cap==="v"){try{const f=new VideoFrame(new Uint8Array(buf,m.s*SL,m.w*m.h*1.5),{format:"NV12",codedWidth:m.w,codedHeight:m.h,timestamp:Math.round(performance.now()*1000),colorSpace:{primaries:"bt709",transfer:"bt709",matrix:"bt709",fullRange:false}});last?.close();last=f.clone();put(f)}catch{}D.done(m.s)}
+    else if(m.cap==="a"&&aw){const t=performance.now()*1000;if(!as||Math.abs(t-as)>2e5)as=t;try{const a=new AudioData({format:"f32",sampleRate:48000,numberOfFrames:m.n,numberOfChannels:2,timestamp:Math.round(as),data:new Float32Array(buf,SL*4+m.o,m.n*2)});as+=m.n/.048;if(aw.desiredSize>0)aw.write(a).catch(()=>{});else a.close()}catch{}}};
+  W.addEventListener("sharedbufferreceived",onB);W.addEventListener("message",onM);
+  // image qui ne bouge pas : on la renvoie 2 fois par seconde, pour ceux qui arrivent
+  const rep=steady(500,()=>{if(last&&performance.now()-lt>450)try{put(new VideoFrame(last,{timestamp:Math.round(performance.now()*1000)}))}catch{}}),
+    stop=()=>{if(end)return;end=true;rep();W.removeEventListener("sharedbufferreceived",onB);W.removeEventListener("message",onM);last?.close();last=null;D.stop();try{if(buf)W.releaseBuffer(buf)}catch{}buf=null},ts=gv.stop.bind(gv);
+  gv.stop=()=>{stop();ts()};if(snd)try{ga=new MediaStreamTrackGenerator({kind:"audio"});aw=ga.writable.getWriter()}catch{}
+  const o=await D.start(id,snd).catch(()=>null);if(!o?.ok){gv.stop();ga?.stop();throw Error("Cette fenêtre ne peut pas être partagée.")}
+  const st=new MediaStream(ga&&o.sound?[gv,ga]:[gv]);st.nat=true;return st}
 async function shareScreen(){const c=CALL;if(!c)return;if(c.scr)return stopShare(c);if(!c.t0)return toast("Attends que l'appel soit décroché pour partager ton écran.");
   if(!c.vs||c.dc?.readyState!=="open")return toast(esc(c.peer.name)+" doit mettre Burger à jour (fermer et rouvrir l'appli) pour voir ton écran.");
   if(c.shb)return;c.shb=true;let s;
-  try{s=await navigator.mediaDevices.getDisplayMedia(DISP())}
+  try{s=await getScreen()}
   catch(e){c.shb=false;if(!/NotAllowed|Abort/i.test(e?.name||""))toast("Le partage d'écran n'est pas possible sur cet appareil.");return}
   c.shb=false;if(CALL!==c)return s.getTracks().forEach(t=>t.stop());
   const v=s.getVideoTracks()[0],a=s.getAudioTracks()[0];c.scr=s;v.contentHint="motion";v.onended=()=>stopShare(c);
@@ -1524,7 +1550,7 @@ async function shareScreen(){const c=CALL;if(!c)return;if(c.scr)return stopShare
   if(c.scr!==s)return;
   await shareTune(c);if(c.scr!==s)return;
   // son de ce qui est partagé : mélangé au micro, sauf si la voix de l'autre serait renvoyée en écho
-  if(a&&c.as&&(v.getSettings().displaySurface==="browser"||a.getSettings().restrictOwnAudio===true))try{const x=ac(),o=x.createMediaStreamDestination();x.createMediaStreamSource(new MediaStream(c.ls.getAudioTracks())).connect(o);x.createMediaStreamSource(new MediaStream([a])).connect(o);c.mix=o;await c.as.replaceTrack(o.stream.getAudioTracks()[0]);const p=c.as.getParameters();if(p.encodings?.[0]){p.encodings[0].maxBitrate=16e4;await c.as.setParameters(p)}}catch{}
+  if(a&&c.as&&(s.nat||v.getSettings().displaySurface==="browser"||a.getSettings().restrictOwnAudio===true))try{const x=ac(),o=x.createMediaStreamDestination();x.createMediaStreamSource(new MediaStream(c.ls.getAudioTracks())).connect(o);x.createMediaStreamSource(new MediaStream([a])).connect(o);c.mix=o;await c.as.replaceTrack(o.stream.getAudioTracks()[0]);const p=c.as.getParameters();if(p.encodings?.[0]){p.encodings[0].maxBitrate=16e4;await c.as.setParameters(p)}}catch{}
   else a?.stop();
   callMsg(c);callBar()}
 function stopShare(c){const s=c.scr;if(!s)return;c.scr=null;s.getTracks().forEach(t=>{t.onended=null;t.stop()});
@@ -1663,9 +1689,9 @@ function vMute(){const v=VC;if(!v)return;if(v.deaf)return vDeaf();v.mute=!v.mute
 function vDeaf(){const v=VC;if(!v)return;v.deaf=!v.deaf;if(v.deaf)v.was=v.mute;v.mute=v.deaf||!!v.was;v.ls?.getAudioTracks().forEach(t=>t.enabled=!v.mute);for(const u in v.P)if(v.P[u].au)v.P[u].au.muted=v.deaf;vPut(v).catch(()=>{});vPaint()}
 const vTune=(v,p)=>shareTune({vs:p.vsn},Math.max(2e6,Math.round((v.vid?.kind==="cam"?3e6:12e6)/Math.max(1,Object.keys(v.P).length))));
 async function vShare(kind){const v=VC;if(!v||v.vb||v.join)return;const had=v.vid?.kind;if(v.vid)vStop(v);if(had===kind)return;v.vb=true;let s;
-  try{s=kind==="cam"?await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}}}):await navigator.mediaDevices.getDisplayMedia(DISP())}catch(e){if(kind==="cam"||!/NotAllowed|Abort/i.test(e?.name||""))toast(kind==="cam"?"Caméra indisponible ou non autorisée.":"Le partage d'écran n'est pas possible sur cet appareil.");return}finally{v.vb=false}
+  try{s=kind==="cam"?await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}}}):await getScreen()}catch(e){if(kind==="cam"||!/NotAllowed|Abort/i.test(e?.name||""))toast(kind==="cam"?"Caméra indisponible ou non autorisée.":"Le partage d'écran n'est pas possible sur cet appareil.");return}finally{v.vb=false}
   if(VC!==v)return s.getTracks().forEach(t=>t.stop());const t=s.getVideoTracks()[0],a=s.getAudioTracks()[0];v.vid={kind,s,t};t.contentHint="motion";t.onended=()=>VC===v&&v.vid?.s===s&&vStop(v);
-  if(a&&(t.getSettings().displaySurface==="browser"||a.getSettings().restrictOwnAudio===true))try{const x=ac(),o=x.createMediaStreamDestination();x.createMediaStreamSource(new MediaStream(v.ls.getAudioTracks())).connect(o);x.createMediaStreamSource(new MediaStream([a])).connect(o);v.mix=o.stream.getAudioTracks()[0]}catch{}else a?.stop();
+  if(a&&(s.nat||t.getSettings().displaySurface==="browser"||a.getSettings().restrictOwnAudio===true))try{const x=ac(),o=x.createMediaStreamDestination();x.createMediaStreamSource(new MediaStream(v.ls.getAudioTracks())).connect(o);x.createMediaStreamSource(new MediaStream([a])).connect(o);v.mix=o.stream.getAudioTracks()[0]}catch{}else a?.stop();
   for(const u in v.P){const p=v.P[u];p.vsn?.replaceTrack(t).then(()=>vTune(v,p)).catch(()=>{});if(v.mix)p.asn?.replaceTrack(v.mix).then(()=>vQ(v,p)).catch(()=>{})}vPut(v).catch(()=>{});vPaint()}
 function vStop(v){const x=v.vid;if(!x)return;v.vid=null;x.s.getTracks().forEach(t=>{t.onended=null;t.stop()});const mx=v.mix;v.mix=null;for(const u in v.P){const p=v.P[u];p.vsn?.replaceTrack(null).catch(()=>{});if(mx)p.asn?.replaceTrack(v.out).then(()=>vQ(v,p)).catch(()=>{})}vPut(v).catch(()=>{});vPaint()}
 // ---- la page du vocal

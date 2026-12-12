@@ -27,9 +27,10 @@ namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.11";
+        public const string Version = "1.4.12";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
-        public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger");
+        public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
+        static string OldDir { get { return Path.Combine(Path.GetDirectoryName(InstallDir), "Burger"); } }
         public static string DataDir, BinDir, UiDir;
         public static string Sfx { get { return Test != "" ? "-test" : ""; } }
 
@@ -96,6 +97,8 @@ namespace Burger
             try
             {
                 Directory.CreateDirectory(InstallDir);
+                bool moved = File.Exists(Path.Combine(OldDir, "Burger.exe"));
+                if (moved) QuitRunning();
                 string dst = Path.Combine(InstallDir, "Burger.exe");
                 for (int i = 0; ; i++)
                 {
@@ -110,6 +113,7 @@ namespace Burger
                 try { Directory.Delete(Path.Combine(InstallDir, "bin"), true); } catch { }
                 Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Burger.lnk"), dst);
                 Shortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Burger.lnk"), dst);
+                if (moved) Leave(dst);
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Burger"))
                 {
                     k.SetValue("DisplayName", "Burger");
@@ -123,6 +127,21 @@ namespace Burger
                 Process.Start(dst);
             }
             catch (Exception e) { MessageBox.Show("Installation impossible : " + e.Message, "Burger", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        // l'appli était dans l'ancien dossier : on l'enlève, et ce qui pointait vers lui suit (raccourci épinglé, lancement avec Windows)
+        static void Leave(string dst)
+        {
+            string pin = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Burger.lnk");
+            if (File.Exists(pin)) Shortcut(pin, dst);
+            try { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true)) if (k != null && k.GetValue("Burger") != null) k.SetValue("Burger", "\"" + dst + "\" --hidden"); } catch { }
+            for (int i = 0; i < 5; i++)
+            {
+                try { File.Delete(Path.Combine(OldDir, "Burger.exe")); Directory.Delete(Path.Combine(OldDir, "bin"), true); } catch { }
+                try { Directory.Delete(OldDir); return; } catch { } // seulement s'il ne reste rien dedans
+                if (!Directory.Exists(OldDir)) return;
+                Thread.Sleep(700);
+            }
         }
 
         public static void Uninstall()

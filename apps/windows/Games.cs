@@ -30,15 +30,40 @@ namespace Burger
         // C:\…\steamapps\common\Nom du jeu\jeu.exe -> « Nom du jeu »
         static string Folder(string path)
         {
-            foreach (string k in new string[] { "\\steamapps\\common\\", "\\Epic Games\\", "\\XboxGames\\" })
+            foreach (string k in new string[] { "\\steamapps\\common\\", "\\Epic Games\\", "\\XboxGames\\", "\\HoYoPlay\\games\\", "\\Ubisoft Game Launcher\\games\\", "\\GOG Galaxy\\Games\\", "\\GOG Games\\", "\\EA Games\\" })
             {
                 int i = path.IndexOf(k, StringComparison.OrdinalIgnoreCase);
                 if (i < 0) continue;
                 string r = path.Substring(i + k.Length);
                 int j = r.IndexOf('\\');
-                return j > 0 ? r.Substring(0, j) : "";
+                if (j <= 0) return "";
+                r = r.Substring(0, j);
+                return k.StartsWith("\\HoYo") && r.EndsWith(" Game") ? r.Substring(0, r.Length - 5) : r; // « Petit Planet Game »
             }
-            return "";
+            return Engine(path);
+        }
+        // jeu rangé ailleurs : reconnu aux fichiers de son moteur (Unity, Unreal) posés à côté de lui
+        static readonly Dictionary<string, string> engines = new Dictionary<string, string>();
+        static string Engine(string path)
+        {
+            string r;
+            lock (engines) if (engines.TryGetValue(path, out r)) return r;
+            r = "";
+            try
+            {
+                string dir = System.IO.Path.GetDirectoryName(path), exe = System.IO.Path.GetFileNameWithoutExtension(path), info = System.IO.Path.Combine(dir, exe + "_Data", "app.info");
+                int b = path.IndexOf("\\Binaries\\Win64\\", StringComparison.OrdinalIgnoreCase);
+                if (System.IO.File.Exists(System.IO.Path.Combine(dir, "UnityPlayer.dll")) && System.IO.File.Exists(info))
+                {
+                    string[] l = System.IO.File.ReadAllLines(info); // studio, puis nom du jeu
+                    r = l.Length > 1 && l[1].Trim() != "" ? l[1].Trim() : exe;
+                }
+                else if (b > 0 && exe.EndsWith("-Win64-Shipping", StringComparison.OrdinalIgnoreCase))
+                    r = System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(path.Substring(0, b)));
+            }
+            catch { }
+            lock (engines) engines[path] = r;
+            return r;
         }
         // image du jeu : l'icône de son programme (ou de sa fenêtre pour Minecraft Java), en PNG ; gardée pour ne pas la relire
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int PrivateExtractIcons(string file, int index, int w, int h, IntPtr[] icons, int[] ids, int n, int flags);
@@ -71,6 +96,7 @@ namespace Burger
             if (r != "") lock (icons) icons[path] = r;
             return r;
         }
+        public static string IconOf(int pid, IntPtr w) { string p = PathOf(pid); return p == "" ? "" : Icon(p, w, p.EndsWith("javaw.exe", StringComparison.OrdinalIgnoreCase)); }
         static string Png(IntPtr h)
         {
             using (System.Drawing.Icon ic = System.Drawing.Icon.FromHandle(h))
@@ -101,7 +127,7 @@ namespace Burger
             foreach (KeyValuePair<int, string> kv in win)
             {
                 string path = PathOf(kv.Key);
-                if (path == "") continue;
+                if (path == "") try { using (Process p = Process.GetProcessById(kv.Key)) path = p.ProcessName + ".exe"; } catch { continue; } // jeu protégé contre la triche : son nom suffit
                 string exe = System.IO.Path.GetFileNameWithoutExtension(path).ToLowerInvariant(), hit = "";
                 foreach (string k in known)
                 {
