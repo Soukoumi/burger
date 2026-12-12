@@ -105,7 +105,9 @@ input[type=range]{accent-color:var(--ac);width:100%}
 #boot.out{opacity:0;pointer-events:none}#boot svg{filter:drop-shadow(0 8px 22px #ffffff22)}
 #boot .bite{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .16s cubic-bezier(.3,1.6,.6,1)}#boot .bite.on{transform:scale(1)}
 #boot .bt{color:#9b9baa;font-weight:700;letter-spacing:.5px}
-a.btn:not(.pr){color:var(--tx)}.inst{margin-top:28px}.inst .btn{flex:1 1 180px}.logo-sm{width:40px;height:40px;border-radius:12px;background:#000 url(icon-192.png) center/cover;flex:none}
+a.btn:not(.pr){color:var(--tx)}.inst{margin-top:28px}
+.onl{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}.onl a{display:grid;justify-items:center;gap:4px;width:62px;color:var(--tx);font-size:12px;flex:none}.onl a span{max-width:62px}
+.sec{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);padding:10px 10px 4px}.inst .btn{flex:1 1 180px}.logo-sm{width:40px;height:40px;border-radius:12px;background:#000 url(icon-192.png) center/cover;flex:none}
 #call{position:fixed;inset:0;z-index:80;background:#09090b;display:flex;flex-direction:column;color:#fff;overflow:hidden}
 #call .bgx{position:absolute;inset:-40px;background:center/cover;filter:blur(40px) brightness(.35);transform:scale(1.1)}
 #call .stage{position:relative;flex:1;display:grid;place-items:center;min-height:0}
@@ -158,6 +160,24 @@ a.btn:not(.pr){color:var(--tx)}.inst{margin-top:28px}.inst .btn{flex:1 1 180px}.
 .res{display:flex;gap:4px;flex-wrap:wrap;margin-top:-4px;position:relative;z-index:1;padding:0 8px}.res button{border:2px solid var(--bg);background:var(--bg3);border-radius:999px;padding:0 7px;font-size:13px}.res button.me{background:#3a1820;color:#fff}
 .m.del .bub{background:none!important;border:1px dashed var(--line);color:var(--mu);font-style:italic}
 .seen{align-self:flex-end;font-size:11px;color:var(--mu);margin:3px 8px 0}
+.rpl{display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--mu);font-size:12.5px;padding:0 0 3px 6px;max-width:100%;min-width:0;text-align:left;cursor:pointer}.rpl b{color:var(--tx);flex:none}.rpl .ell{min-width:0}.rpl:hover{color:var(--tx)}
+.rpw{position:absolute;left:28px;top:0}.msgs.lines .m:has(.rpw){padding-top:24px}
+.rpbar{display:flex;align-items:center;gap:8px;margin:0 14px;padding:6px 6px 6px 14px;background:var(--bg3);border:1px solid var(--line);border-radius:14px 14px 0 0;font-size:13px}.rpbar .ell{flex:1;min-width:0}.rpbar .ibtn{width:28px;height:28px}
+.m.flash{animation:fl 1.6s}@keyframes fl{0%,40%{background:color-mix(in srgb,var(--ac) 25%,transparent)}}
+.msgs.lines{padding:16px 0 8px;gap:0}
+.msgs.bubl .m .body{max-width:min(85%,620px)}.msgs.bubl .m .hd{display:flex;align-items:baseline;gap:8px;margin:0 0 3px 12px}.msgs.bubl .m .who{margin:0}
+.msgs.bubl .m.own .bub{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.msgs.bubl .m.own .snd button{background:#ffffff26}.msgs.bubl .seen{align-self:flex-start}
+.msgs.bubl .m.cont .bub{border-top-left-radius:6px}.msgs.bubl .m:has(+ .m.cont) .bub{border-bottom-left-radius:6px}.msgs.bubl .m .acts{left:40px}
+body.cpt .msgs.lines .m{margin-top:6px;padding-top:1px;padding-bottom:1px}body.cpt .msgs.lines .m.cont{margin-top:0}body.cpt .m{margin-top:4px}body.cpt .m .bub{padding:5px 11px 4px}body.cpt .li{padding-top:5px;padding-bottom:5px}
+body.calm *,body.calm *::before,body.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+.msgs.lines .m{align-items:flex-start;margin-top:14px;padding:3px 56px 3px 14px;border-radius:0}.msgs.lines .m.cont{margin-top:0;padding-top:1px;padding-bottom:1px}
+.msgs.lines .m:hover{background:#ffffff09}.msgs.lines .m .gut{width:40px;align-self:flex-start}
+.msgs.lines .m .gut .tm{display:none;font-size:10px;color:var(--mu);text-align:right;padding-top:4px}.msgs.lines .m.cont:hover .gut .tm{display:block}
+.msgs.lines .m .body{max-width:100%;flex:1}.msgs.lines .m .hd{display:flex;align-items:baseline;gap:8px;margin:0 0 1px}.msgs.lines .m .who{margin:0;font-size:15px;color:var(--tx)}
+.msgs.lines .when2{font-size:11px;color:var(--mu)}.msgs.lines .m .bub{background:none!important;color:var(--tx)!important;padding:0;border-radius:0!important;box-shadow:none}
+.msgs.lines .m .bub>.when{display:none}.msgs.lines .m .acts{left:auto!important;right:14px;top:-18px}
+.msgs.lines .m .callc .ci{background:var(--bg4)}.msgs.lines .m .snd button{background:var(--ac);color:#fff}.msgs.lines .res{padding:0;margin-top:4px}
+.msgs.lines .seen{align-self:flex-start;margin:2px 0 0}.msgs.lines .m.del .bub{border:0;padding:0}.msgs.lines .m .filec{background:var(--bg3);border:1px solid var(--line)}
 .typing{height:22px;padding:0 22px;font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px}
 .typing:not(:empty)::before{content:"";width:22px;height:8px;background:radial-gradient(circle,var(--mu) 2.5px,transparent 3px) 0 0/7.3px 8px repeat-x;animation:dots 1s infinite}
 @keyframes dots{50%{opacity:.3}}
@@ -243,16 +263,25 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",",")+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",",")+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const SYNCK=["b_seen","b_snd","b_stseen","b_mute","b_vol","b_lay","b_fs","b_enter","b_nprev","b_calm","b_cpt","b_24"];
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set:(k,v,nosync)=>{localStorage.setItem(k,JSON.stringify(v));if(!nosync&&SYNCK.includes(k))pushSync(k,v)}};
+// réglages gardés sur l'appareil : envoyés aussi au compte, pour que tous tes appareils restent pareils
+const SYQ={};function pushSync(k,v){SYQ[k]=v;clearTimeout(pushSync.t);pushSync.t=setTimeout(()=>{if(!me||!FB)return;const q={...SYQ};for(const x in SYQ)delete SYQ[x];
+  FB.S.setDoc(D("priv",me.uid),{sync:q},{merge:true}).catch(()=>{})},1200)}
+function pullSync(sy){if(!sy)return;let ch=false;
+  for(const k of SYNCK){if(!(k in sy))continue;const loc=LS.get(k,undefined),rem=sy[k];let v=rem;
+    if(rem&&typeof rem==="object"){v={...(loc&&typeof loc==="object"?loc:{})};for(const x in rem)v[x]=Math.max(+v[x]||0,+rem[x]||0)}
+    if(JSON.stringify(v)!==JSON.stringify(loc)){LS.set(k,v,true);ch=true}}
+  if(ch)applyPrefs();if(ch&&me){rail();tabs();document.querySelectorAll("#msnd").forEach(x=>x.checked=LS.get("b_snd",true))}}
 const toast=(h,ms=5000)=>{const d=document.createElement("div");d.innerHTML=h;$("#toast").append(d);setTimeout(()=>d.remove(),ms)};
 const now=()=>Date.now(),msOf=t=>t?.toMillis?t.toMillis():typeof t==="number"?t:now();
 const APPMODE=window.burgerDesktop?"windows":window.BurgerApp?"android":null;
-const hh=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const hh=t=>new Date(t).toLocaleTimeString(LS.get("b_24",true)?"fr-FR":"en-US",{hour:"2-digit",minute:"2-digit",hour12:!LS.get("b_24",true)});
 function ago(t){const s=(now()-t)/1000;if(s<60)return"à l'instant";if(s<3600)return`il y a ${s/60|0} min`;if(s<86400)return`il y a ${s/3600|0} h`;
   const d=new Date(t),y=new Date(now()-86400000);if(d.toDateString()===y.toDateString())return"hier";return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}
 function dayLbl(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return"Aujourd'hui";const y=new Date(now()-86400000);if(d.toDateString()===y.toDateString())return"Hier";return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
@@ -287,14 +316,17 @@ function av(u,sz=40,sq=""){const n=(u?.name||"?").trim();return u?.av?`<span cla
   :`<span class="av ${sq}" style="width:${sz}px;height:${sz}px;background:${colorOf(u?.id||n)};font-size:${sz*.42|0}px">${esc((n[0]||"?").toUpperCase())}</span>`}
 
 // ---------- soundboard : sons fabriqués dans l'appli (aucun fichier à télécharger)
-let AC;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+let AC,OG;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+// volume des sons de l'appli (réglable dans Profil → Réglages) ; 40 % par défaut, le soundboard était trop fort
+const VOL=()=>Math.max(0,Math.min(100,LS.get("b_vol",40)))/100;
+function OUT(a){if(!OG){OG=a.createGain();OG.connect(a.destination)}OG.gain.value=VOL();return OG}
 function tone(t,f0,f1,d,type="sine",v=.3){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+d);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(OUT(a));o.start(t);o.stop(t+d+.05)}
 function noise(t,d,v=.3,f=1000,q=1,type="bandpass"){const a=ac(),b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
-  const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(a.destination);s.start(t)}
+  const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=a.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(OUT(a));s.start(t)}
 const SB={
  klaxon:{n:"Klaxon",e:"📯",p:t=>{for(const d of[0,1.15])for(const f of[440,554,659])tone(t+d,f,f*.98,d?0.5:1,"sawtooth",.1)}},
- boing:{n:"Boing",e:"🌀",p:t=>{const a=ac(),o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(520,t+.6);l.frequency.value=14;lg.gain.value=40;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+.75);l.stop(t+.75)}},
+ boing:{n:"Boing",e:"🌀",p:t=>{const a=ac(),o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(520,t+.6);l.frequency.value=14;lg.gain.value=40;l.connect(lg).connect(o.frequency);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(OUT(a));o.start(t);l.start(t);o.stop(t+.75);l.stop(t+.75)}},
  ding:{n:"Ding",e:"🔔",p:t=>{tone(t,1320,1320,1.3,"sine",.35);tone(t,2640,2640,.6,"sine",.1)}},
  tss:{n:"Ba-dum-tss",e:"🥁",p:t=>{tone(t,170,60,.2,"sine",.8);tone(t+.2,170,60,.2,"sine",.8);noise(t+.42,.7,.35,7000,.7,"highpass")}},
  bravo:{n:"Bravo",e:"👏",p:t=>{for(let i=0;i<30;i++)noise(t+i*.06+Math.random()*.05,.07,.3,1800,1)}},
@@ -306,7 +338,7 @@ const SB={
  grillon:{n:"Grillons",e:"🦗",p:t=>{for(let k=0;k<3;k++)for(let i=0;i<4;i++)tone(t+k*.55+i*.05,4200,4200,.035,"sine",.12)}},
  bonk:{n:"Bonk",e:"🔨",p:t=>{tone(t,900,120,.12,"square",.25);noise(t,.15,.3,600,2)}}};
 function playSound(s){if(!LS.get("b_snd",true)||!s)return;try{const a=ac();if(a.state==="suspended")a.resume();
-  if(s.id&&SB[s.id])SB[s.id].p(a.currentTime+.03);else if(s.u){const au=new Audio(s.u);au.volume=.8;au.play().catch(()=>{})}}catch{}}
+  if(s.id&&SB[s.id])SB[s.id].p(a.currentTime+.03);else if(s.u){const au=new Audio(s.u);au.volume=Math.min(1,.8*VOL()*1.6);au.play().catch(()=>{})}}catch{}}
 
 // ---------- Firebase
 let FB=null,fbP=null,me,MEP=null,PRIV={blocked:[],favs:[]},ADMIN=false,FR=[],CH=[],SV=[],UNS=[],PAGE=[];
@@ -326,7 +358,7 @@ const isFriend=uid=>FR.some(f=>f.st==="ok"&&f.m.includes(uid));
 const pairId=(a,b)=>[a,b].sort().join("_");
 
 // ---------- notifications (appli PC / Android, ou navigateur)
-function notify(title,text,hash,force){if(MEP?.pres==="dnd"&&!force)return;
+function notify(title,text,hash,force){if(MEP?.pres==="dnd"&&!force)return;if(!LS.get("b_nprev",true)&&!force)text="Nouveau message";
   if(window.burgerDesktop?.notify){burgerDesktop.notify(title,text,hash||"").catch(()=>{});return}
   if(window.BurgerApp?.showNotif){BurgerApp.showNotif(title,text,hash||"");return}
   if(document.hidden&&window.Notification&&Notification.permission==="granted"){const n=new Notification(title,{body:text,icon:"icon-192.png"});n.onclick=()=>{focus();if(hash)location.hash=hash};return}
@@ -357,7 +389,11 @@ function listen(){const{S}=FB,uid=me.uid;firstFR=true;firstCH=true;
   UNS.push(S.onSnapshot(S.query(C("calls"),S.where("to","==",uid),S.where("st","==","ring")),s=>{s.docChanges().forEach(ch=>{if(ch.type!=="added")return;const c={id:ch.doc.id,...ch.doc.data()};
     if(now()-(c.at||0)<45000)incomingCall(c)})},()=>{}));
   UNS.push(S.onSnapshot(D("priv",uid),s=>{PRIV={blocked:[],favs:[],...(s.exists()?s.data():{})};
-    if(PRIV.look&&JSON.stringify(PRIV.look)!==JSON.stringify(myLook())){LS.set("b_look",PRIV.look);applyLook(PRIV.look)}},()=>{}));
+    if(PRIV.look&&JSON.stringify(PRIV.look)!==JSON.stringify(myLook())){LS.set("b_look",PRIV.look);applyLook(PRIV.look)}pullSync(PRIV.sync)},()=>{}));
+  // mon profil modifié sur un autre appareil : mis à jour ici aussi
+  UNS.push(S.onSnapshot(D("users",uid),s=>{if(!s.exists()||s.metadata?.hasPendingWrites)return;const d=s.data();if(JSON.stringify(d)===JSON.stringify(MEP&&{...MEP,id:undefined}))return;
+    MEP={...MEP,...d};UC[uid]={id:uid,...MEP};document.querySelectorAll(".mecard").forEach(x=>x.outerHTML=meCard());paintPres(uid);
+    if(location.hash==="#/me"&&!document.activeElement?.closest?.("#app input,#app textarea"))route()},()=>{}));
   UNS.push(S.onSnapshot(S.query(C("friends"),S.where("m","array-contains",uid)),s=>{
     const old=new Set(FR.map(f=>f.id+f.st));FR=s.docs.map(d=>({id:d.id,...d.data()}));
     if(!firstFR)for(const f of FR)if(!old.has(f.id+f.st)){const o=f.m.find(x=>x!==uid);
@@ -473,7 +509,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
      <div class="grow"><div class="b ell">${title}</div><div class="xs mu ell">${isSrv?esc(opt.server.name):meta.type==="group"?meta.m.length+" membres":other?`<span class="stl p-${presOf(other)}" data-pres="${esc(other.id)}">${esc(presTxt(other))}</span>${other.stt?" · "+esc((other.ste||"")+" "+other.stt):""}`:""}</div></div>
      ${other&&isFriend(other.id)&&!blocked(other.id)?`<button class="ibtn" id="ccall" title="Appel vocal">${I("phone")}</button><button class="ibtn" id="cvid" title="Appel vidéo">${I("cam")}</button>`:""}
      ${!isSrv&&meta.type==="group"?`<button class="ibtn" id="gset" title="Réglages du groupe">${I("gear")}</button>`:""}${other?`<button class="ibtn" id="dmore" title="Plus">${I("more")}</button>`:""}${opt.right||""}</header>
-    <div class="msgs" id="msgs"><div class="mu sm" style="margin:auto">Chargement…</div></div><div class="typing" id="typ"></div><div id="sbx"></div>
+    <div class="msgs" id="msgs"><div class="mu sm" style="margin:auto">Chargement…</div></div><div class="typing" id="typ"></div><div id="rpb"></div><div id="sbx"></div>
     <form class="comp" id="comp"><div class="box"><label class="ibtn" title="Photo, vidéo ou fichier">${I("clip")}<input type="file" id="att" hidden></label>
      <textarea id="mt" rows="1" maxlength="5000" placeholder="${isSrv?"Écrire dans #"+esc(opt.chName):"Message…"}"></textarea><button type="button" class="ibtn" id="sbb" title="Soundboard">${I("sound")}</button></div><button class="ibtn send" title="Envoyer">${I("send")}</button></form>`;
   if(!isSrv&&$("#cback"))$("#cback").onclick=e=>{if(innerWidth>760){e.preventDefault()}};
@@ -481,14 +517,15 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   const markRead=()=>{if(isSrv){const k=LS.get("b_seen",{});k[cid+"/"+opt.ch]=now();LS.set("b_seen",k);rail();tabs()}
     else if(now()-lastSeen>4000&&!document.hidden){lastSeen=now();S.updateDoc(D("chats",cid),{["read."+me.uid]:now()}).catch(()=>{})}};
   const render=async()=>{const need=docs.map(d=>d.by);if(isSrv)(await users(need)).forEach(u=>us[u.id]=u);else(await users(need.filter(x=>!us[x]))).forEach(u=>us[u.id]=u);
-    const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<120;let h="",prev=null,pd="";const names=isSrv||meta.type==="group";
+    const atBottom=list.scrollHeight-list.scrollTop-list.clientHeight<120;let h="",prev=null,pd="";const LAY=LS.get("b_lay","lines"),L=LAY==="lines",BL=LAY==="bubl",names=L||BL||isSrv||meta.type==="group";list.classList.toggle("lines",L);list.classList.toggle("bubl",BL);
     const lm=[...docs].reverse().find(m=>!m.del&&!blocked(m.by)),lastMine=lm&&lm.by===me.uid?lm:null;
     for(const m of docs){if(blocked(m.by)){continue}const t=m.at,d=new Date(t).toDateString();if(d!==pd){h+=`<div class="daysep">${dayLbl(t)}</div>`;pd=d;prev=null}
-      const grp=prev&&prev.by===m.by&&t-prev.at<5*60000,u=us[m.by]||{id:m.by,name:"?"};prev=m;
+      const grp=prev&&prev.by===m.by&&t-prev.at<5*60000&&!m.rp,u=us[m.by]||{id:m.by,name:"?"};prev=m;
       const re=Object.entries(m.re||{}).filter(([,a])=>a.length);
-      const mine=m.by===me.uid,emo=m.t&&!m.img&&!m.vid&&/^(\p{Extended_Pictographic}|\p{Emoji_Component}|\u200d|\ufe0f|\s){1,8}$/u.test(m.t)&&!/^[\d\s#*]+$/.test(m.t),bare=!m.del&&(emo||(!m.t&&(m.img||m.vid||m.card)));
-      h+=`<div class="m ${mine?"mine":""} ${grp?"cont":""} ${m.del?"del":""}" data-id="${m.id}">${mine?"":`<div class="gut">${grp?"":`<a href="#/u/${u.id}">${av(u,32)}</a>`}</div>`}<div class="body">
-        ${names&&!mine&&!grp?`<a class="who" href="#/u/${u.id}">${esc(u.name)}</a>`:""}<div class="bub ${bare?"bare":""}" title="${esc(new Date(t).toLocaleString("fr-FR"))}">
+      const own=m.by===me.uid,mine=own&&!L&&!BL,emo=m.t&&!m.img&&!m.vid&&/^(\p{Extended_Pictographic}|\p{Emoji_Component}|\u200d|\ufe0f|\s){1,8}$/u.test(m.t)&&!/^[\d\s#*]+$/.test(m.t),bare=!m.del&&(emo||(!m.t&&(m.img||m.vid||m.card)));
+      const rp=m.rp&&!m.del?`<button class="rpl" data-goto="${esc(m.rp.id)}"><span>↪</span>${av(us[m.rp.by]||{id:m.rp.by},16)}<b>${esc(us[m.rp.by]?.name||"…")}</b><span class="ell">${esc(m.rp.t||"")}</span></button>`:"";
+      h+=`<div class="m ${mine?"mine":""} ${own?"own":""} ${grp?"cont":""} ${m.del?"del":""}" data-id="${m.id}">${rp&&L?`<div class="rpw">${rp}</div>`:""}${mine?"":`<div class="gut">${grp?(L?`<span class="tm">${hh(t)}</span>`:""):`<a href="#/u/${u.id}">${av(u,L?40:32)}</a>`}</div>`}<div class="body">
+        ${rp&&!L?rp:""}${names&&!mine&&!grp?`<div class="hd"><a class="who" href="#/u/${u.id}">${esc(u.name)}</a>${L?`<span class="when2">${dayLbl(t)==="Aujourd'hui"?"":esc(dayLbl(t))+" "}${hh(t)}</span>`:""}</div>`:""}<div class="bub ${bare?"bare":""}" title="${esc(new Date(t).toLocaleString("fr-FR"))}">
         ${m.del?`<span class="txt">Message supprimé</span>`:`${m.t?`<span class="txt ${emo?"big":""}">${linkify(m.t)}</span>`:""}
         ${m.img?`<img class="media" src="${esc(m.img)}" loading="lazy" data-full="${esc(m.img)}">`:""}${m.vid?`<video class="media" src="${esc(m.vid)}" controls preload="metadata" playsinline></video>`:""}
         ${m.snd?`<div class="snd"><button data-play="${m.id}" title="Rejouer">${I("play","s")}</button>${esc(m.snd.e||"🔊")} <b>${esc(m.snd.n||"Son")}</b></div>`:""}
@@ -496,7 +533,7 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
         ${m.file?`<a class="filec" href="${esc(m.file.u)}" target="_blank" rel="noopener" download><span class="ci">${I("clip","s")}</span><span style="min-width:0;flex:1"><b class="ell" style="display:block">${esc(m.file.n||"Fichier")}</b><span class="xs" style="opacity:.75">${sizeLbl(m.file.sz||0)} · Télécharger</span></span></a>`:""}
         ${m.card?`<a class="card" href="#/p/${esc(m.card.c)}/${esc(m.card.id)}">${m.card.th?`<img src="${esc(m.card.th)}">`:""}<div class="grow"><div class="b sm">${m.card.c==="clips"?"🎮 Moment de jeu":"🎬 Publication"}</div><div class="sm mu">${esc(m.card.t||"")}</div></div></a>`:""}`}<span class="when">${hh(t)}</span></div>
         ${re.length?`<div class="res">${re.map(([e,a])=>`<button data-re="${m.id}|${e}" class="${a.includes(me.uid)?"me":""}">${e} ${a.length}</button>`).join("")}</div>`:""}${m===lastMine&&!isSrv?`<div class="seen" id="seen" data-at="${t}"></div>`:""}</div>
-        ${m.del?"":`<div class="acts">${["❤️","😂","😮","😢","🔥","👍"].map(e=>`<button data-re="${m.id}|${e}">${e}</button>`).join("")}${m.by===me.uid?`<button data-del="${m.id}" title="Supprimer">🗑</button>`:`<button data-rep="${m.id}" title="Signaler">🚩</button>`}</div>`}</div>`}
+        ${m.del?"":`<div class="acts"><button data-reply="${m.id}" title="Répondre">↩</button>${["❤️","😂","😮","😢","🔥","👍"].map(e=>`<button data-re="${m.id}|${e}">${e}</button>`).join("")}${m.by===me.uid?`<button data-del="${m.id}" title="Supprimer">🗑</button>`:`<button data-rep="${m.id}" title="Signaler">🚩</button>`}</div>`}</div>`}
     list.innerHTML=h||`<div class="empty">${other?avd(other,72):I("chat","l")}<div>Dis bonjour ! 👋</div></div>`;paintSeen();if(atBottom||first)list.scrollTop=list.scrollHeight;
     list.querySelectorAll("img.media").forEach(i=>{i.onload=()=>{if(atBottom||first)list.scrollTop=list.scrollHeight};i.onclick=()=>open(i.dataset.full,"_blank")})};
   const q=S.query(ref,S.orderBy("at","desc"),S.limit(80));
@@ -515,9 +552,11 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   const onVis=()=>{if(!document.hidden)markRead()};document.addEventListener("visibilitychange",onVis);PAGE.push(()=>document.removeEventListener("visibilitychange",onVis));
   // envoi
   const touch=t=>{if(isSrv)S.updateDoc(D("servers",cid),{["la."+opt.ch]:now()}).catch(()=>{});else S.updateDoc(D("chats",cid),{last:{t:t.slice(0,90),by:me.uid,at:now()},at:now(),["read."+me.uid]:now()}).catch(()=>{})};
-  const send=async m=>{if(!isSrv&&(meta.bl||[]).length&&meta.type==="dm"){}try{await S.addDoc(ref,{by:me.uid,at:S.serverTimestamp(),...m});touch(msgPreview(m))}catch(e){toast(esc(fbErr(e)))}};
+  let RP=null;const setRP=m=>{RP=m?{id:m.id,by:m.by,t:msgPreview(m).slice(0,90)}:null;const b=$("#rpb");if(!b)return;
+    b.innerHTML=RP?`<div class="rpbar">↩ Réponse à <b>${esc(us[RP.by]?.name||"")}</b><span class="ell mu">${esc(RP.t)}</span><button type="button" class="ibtn" id="rpx" title="Annuler">✕</button></div>`:"";if(RP){$("#rpx").onclick=()=>setRP(null);mt.focus()}};
+  const send=async m=>{if(RP){m={...m,rp:RP};setRP(null)}try{await S.addDoc(ref,{by:me.uid,at:S.serverTimestamp(),...m});touch(msgPreview(m))}catch(e){toast(esc(fbErr(e)))}};
   let lastTyp=0;mt.oninput=()=>{mt.style.height="auto";mt.style.height=Math.min(140,mt.scrollHeight)+"px";if(!isSrv&&now()-lastTyp>3500&&mt.value){lastTyp=now();S.updateDoc(D("chats",cid),{["typ."+me.uid]:now()}).catch(()=>{})}};
-  mt.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&innerWidth>760){e.preventDefault();$("#comp").requestSubmit()}};
+  mt.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&innerWidth>760&&LS.get("b_enter",true)){e.preventDefault();$("#comp").requestSubmit()}if(e.key==="Escape"&&RP){e.stopPropagation();setRP(null)}};
   $("#comp").onsubmit=e=>{e.preventDefault();const t=mt.value.trim();if(!t)return;mt.value="";mt.style.height="";send({t});if(!isSrv)S.updateDoc(D("chats",cid),{["typ."+me.uid]:0}).catch(()=>{})};
   $("#att").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const up=await uploadMedia(f,{maxDur:0,any:1});send(up.file?{file:{u:up.url,n:f.name.slice(0,120),sz:f.size}}:up.vid?{vid:up.url,th:up.th}:{img:up.url})}catch(er){toast(esc(er.message||er))}};
   // soundboard
@@ -533,9 +572,11 @@ async function openChat(path,opt={}){const{S}=FB,box=$("#chatbox"),isSrv=path[0]
   // actions sur un message
   list.onclick=async e=>{const b=e.target.closest("button");if(!b){const mm=e.target.closest(".m");if(mm&&matchMedia("(hover:none)").matches){list.querySelectorAll(".m.sel").forEach(x=>x!==mm&&x.classList.remove("sel"));mm.classList.toggle("sel")}return}
     if(b.dataset.play){const m=docs.find(x=>x.id===b.dataset.play);playSound(m?.snd)}
+    if(b.dataset.reply){const m=docs.find(x=>x.id===b.dataset.reply);if(m)setRP(m);b.closest(".m")?.classList.remove("sel")}
+    if(b.dataset.goto){const el=list.querySelector(`.m[data-id="${CSS.escape(b.dataset.goto)}"]`);if(!el)return toast("Message trop ancien");el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
     if(b.dataset.re){const[id,em]=b.dataset.re.split("|"),m=docs.find(x=>x.id===id),has=(m?.re?.[em]||[]).includes(me.uid);
       S.updateDoc(D(...path,"msgs",id),{["re."+em]:has?S.arrayRemove(me.uid):S.arrayUnion(me.uid)}).catch(er=>toast(esc(fbErr(er))))}
-    if(b.dataset.del&&confirm("Supprimer ce message pour tout le monde ?"))S.updateDoc(D(...path,"msgs",b.dataset.del),{del:true,t:"",img:"",vid:"",snd:null,card:null,re:{}}).catch(er=>toast(esc(fbErr(er))));
+    if(b.dataset.del&&confirm("Supprimer ce message pour tout le monde ?"))S.updateDoc(D(...path,"msgs",b.dataset.del),{del:true,t:"",img:"",vid:"",snd:null,card:null,file:null,rp:null,re:{}}).catch(er=>toast(esc(fbErr(er))));
     if(b.dataset.rep)report({k:"msg",path:[...path,"msgs",b.dataset.rep].join("/"),who:docs.find(x=>x.id===b.dataset.rep)?.by})};
   const gs=$("#gset");if(gs)gs.onclick=()=>groupSettings(meta,us);
   const cc=$("#ccall"),cv=$("#cvid");if(cc)cc.onclick=()=>startCall(other.id,"audio");if(cv)cv.onclick=()=>startCall(other.id,"video");
@@ -595,6 +636,9 @@ function setLook(p){const l={...myLook(),...p};LS.set("b_look",l);applyLook(l);
 function bgImg(f){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k|0;c.height=im.height*k|0;
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL("image/jpeg",.72))};im.onerror=()=>ko(Error("Image illisible"));im.src=URL.createObjectURL(f)})}
 applyLook(myLook());
+// préférences d'affichage (Profil → Réglages), gardées sur le compte
+function applyPrefs(){document.documentElement.style.zoom=LS.get("b_fs",100)/100;document.body.classList.toggle("calm",!!LS.get("b_calm",false));document.body.classList.toggle("cpt",!!LS.get("b_cpt",false))}
+applyPrefs();
 function lookPicker(which){const l=myLook(),cur=l[which]||{};
   return`<div class="looks" data-w="${which}">${Object.entries(BGS).map(([k,[n,css]])=>`<button data-bg="${k}" class="${cur.k==="p"&&cur.v===k?"on":""}" style="background:${css}">${n}</button>`).join("")}
    <label class="cus ${cur.k==="c"?"on":""}" style="${cur.k==="c"?`background:${cur.v}`:""}">🎨 Couleur<input type="color" data-col="${which}" value="${cur.k==="c"?cur.v:"#1c1c22"}"></label>
@@ -761,7 +805,9 @@ async function pAmis(){const others=FR.map(f=>f.m.find(x=>x!==me.uid)),us={};(aw
    <div class="panel sm" style="margin-bottom:8px">Ton pseudo : <b>@${esc(MEP.h)}</b> <button class="btn sm" id="acp">Copier</button> — donne-le à tes amis pour qu'ils t'ajoutent.</div>
    ${inc.length?`<h2>Demandes reçues <span class="badge">${inc.length}</span></h2><div class="panel" style="padding:6px">${inc.map(f=>`<div class="li"><a href="#/u/${o(f).id}">${av(o(f),44)}</a><div class="grow"><b>${esc(o(f).name)}</b><div class="sm">@${esc(o(f).h||"")} veut être ton ami</div></div><button class="btn pr sm" data-acc="${f.id}">Accepter</button><button class="btn sm" data-rm="${f.id}">Refuser</button></div>`).join("")}</div>`:""}
    ${out.length?`<h2>En attente d'acceptation</h2><div class="panel" style="padding:6px">${out.map(f=>`<div class="li"><a href="#/u/${o(f).id}">${av(o(f),44)}</a><div class="grow"><b>${esc(o(f).name)}</b><div class="sm">Demande envoyée, en attente de sa réponse</div></div><button class="btn sm" data-rm="${f.id}">Annuler</button></div>`).join("")}</div>`:""}
-   <h2>Mes amis <span class="mu sm">${ok.length}</span></h2><div class="panel" style="padding:6px">${ok.length?ok.map(f=>`<div class="li"><a href="#/u/${o(f).id}">${avd(o(f),44)}</a><a class="grow" href="#/u/${o(f).id}" style="color:var(--tx);min-width:0"><b>${esc(o(f).name)}</b><div class="sm ell"><span class="stl p-${presOf(o(f))}" data-pres="${esc(o(f).id)}">${esc(presTxt(o(f)))}</span>${o(f).stt?` <span class="mu">· ${esc((o(f).ste||"")+" "+o(f).stt)}</span>`:""}</div></a><button class="ibtn fill" data-call="${o(f).id}" title="Appeler">${I("phone","s")}</button><button class="ibtn fill" data-dm="${o(f).id}" title="Écrire">${I("chat","s")}</button><button class="ibtn" data-more="${f.id}">${I("more")}</button></div>`).join(""):`<div class="mu sm" style="padding:10px">Pas encore d'amis. Cherche leur @pseudo juste au-dessus !</div>`}</div></div>`;
+   ${(()=>{const rk={on:0,dnd:1,away:2,off:3,inv:3},pr=f=>rk[presOf(o(f))]??3;ok.sort((a,b)=>pr(a)-pr(b)||o(a).name.localeCompare(o(b).name));
+     const non=ok.filter(f=>pr(f)<3).length;return non?`<div class="onl">${ok.filter(f=>pr(f)<3).map(f=>`<a href="#/u/${o(f).id}" title="${esc(o(f).name)}">${avd(o(f),52)}<span class="ell">${esc(o(f).name.split(" ")[0])}</span></a>`).join("")}</div>`:""})()}
+   <h2>Mes amis <span class="mu sm">${ok.filter(f=>!/off|inv/.test(presOf(o(f)))).length} en ligne · ${ok.length}</span></h2><div class="panel" style="padding:6px">${ok.length?ok.map((f,i)=>(i===0&&!/off|inv/.test(presOf(o(f)))?`<div class="sec">En ligne</div>`:"")+(/off|inv/.test(presOf(o(f)))&&(i===0||!/off|inv/.test(presOf(o(ok[i-1]))))?`<div class="sec">Hors ligne</div>`:"")+`<div class="li"><a href="#/u/${o(f).id}">${avd(o(f),44)}</a><a class="grow" href="#/u/${o(f).id}" style="color:var(--tx);min-width:0"><b>${esc(o(f).name)}</b><div class="sm ell"><span class="stl p-${presOf(o(f))}" data-pres="${esc(o(f).id)}">${esc(presTxt(o(f)))}</span>${o(f).stt?` <span class="mu">· ${esc((o(f).ste||"")+" "+o(f).stt)}</span>`:""}</div></a><button class="ibtn fill" data-call="${o(f).id}" title="Appeler">${I("phone","s")}</button><button class="ibtn fill" data-dm="${o(f).id}" title="Écrire">${I("chat","s")}</button><button class="ibtn" data-more="${f.id}">${I("more")}</button></div>`).join(""):`<div class="mu sm" style="padding:10px">Pas encore d'amis. Cherche leur @pseudo juste au-dessus !</div>`}</div></div>`;
   $("#acp").onclick=()=>navigator.clipboard.writeText("@"+MEP.h).then(()=>toast("Pseudo copié !"),()=>toast("@"+esc(MEP.h)));
   $("#af").onsubmit=async e=>{e.preventDefault();const h=$("#aq").value.trim().toLowerCase().replace(/^@/,"");if(!h)return;const r=$("#ares");
     try{const n=await FB.S.getDoc(D("names",h));if(!n.exists()){r.innerHTML=`<div class="mu sm" style="margin-bottom:12px">Personne avec le pseudo @${esc(h)}.</div>`;return}const u=await user(n.data().uid,true);
@@ -977,6 +1023,14 @@ async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.provi
     <div class="lbl">Couleur du profil</div><div class="sw" id="mcol">${PCOL.map(c=>`<button data-c="${c}" class="${(u.col||PCOL[0])===c?"on":""}" style="background:${c}" title="${c}"></button>`).join("")}</div>
     <div class="xs mu">Astuce : les GIF animés marchent pour la photo et la bannière ✨</div><div class="row"><button class="btn sm" id="mavb">${I("camera","s")} Photo de profil</button><button class="btn sm" id="mbnb">${I("image","s")} Bannière</button><div class="grow"></div><button class="btn pr" id="msave">Enregistrer</button></div></div>
    <h2>Réglages</h2><div class="panel" style="display:grid;gap:12px"><a class="btn pr sm" href="#/look" style="justify-self:start">🎨 Apparence : fonds et couleurs</a><label class="chk"><input type="checkbox" id="msnd" ${LS.get("b_snd",true)?"checked":""}> Jouer les sons du soundboard</label>
+    <label class="sm" style="display:grid;gap:6px">Volume des sons de l'appli (soundboard, sonneries) : <b id="mvolv">${LS.get("b_vol",40)} %</b><input type="range" id="mvol" min="0" max="100" step="5" value="${LS.get("b_vol",40)}" style="accent-color:var(--ac)"></label>
+    </div>
+   <h2>Personnaliser l'appli</h2><div class="panel" style="display:grid;gap:14px">
+    <div class="sm b">Présentation des messages</div>
+    <div class="seg" id="mlay">${[["lines","Lignes"],["bubl","Bulles à gauche"],["bub","Bulles des deux côtés"]].map(([k,n])=>`<button type="button" data-l="${k}" class="${LS.get("b_lay","lines")===k?"on":""}">${n}</button>`).join("")}</div>
+    <label class="sm" style="display:grid;gap:6px">Taille du texte : <b id="mfsv">${LS.get("b_fs",100)} %</b><input type="range" id="mfs" min="85" max="130" step="5" value="${LS.get("b_fs",100)}" style="accent-color:var(--ac)"></label>
+    ${[["b_cpt",false,"Mode compact : messages plus serrés, plus de messages à l'écran"],["b_enter",true,"Entrée envoie le message (Maj + Entrée pour aller à la ligne)"],["b_24",true,"Heure sur 24 h (14:05 au lieu de 2:05 PM)"],["b_nprev",true,"Montrer le texte des messages dans les notifications"],["b_calm",false,"Réduire les animations"]]
+      .map(([k,d,n])=>`<label class="chk"><input type="checkbox" data-pref="${k}" ${LS.get(k,d)?"checked":""}> ${n}</label>`).join("")}
     ${!APPMODE&&window.Notification?`<button class="btn sm" id="mnot" style="justify-self:start">${I("bell","s")} ${Notification.permission==="granted"?"Notifications activées ✓":"Activer les notifications"}</button>`:""}
     <a class="btn sm" href="#/appli" style="justify-self:start">${I("down","s")} Applis PC et Android</a>
     ${(PRIV.blocked||[]).length?`<div><div class="sm mu" style="margin-bottom:6px">Personnes bloquées</div><div id="mblk"></div></div>`:""}
@@ -1004,6 +1058,10 @@ async function pMe(){const{S,U,auth}=FB,u=MEP,pw=me.providerData.some(x=>x.provi
   $("#mst").onkeydown=$("#mse").onkeydown=e=>{if(e.key==="Enter")saveSt()};$("#mst").onchange=$("#mse").onchange=saveSt;
   $("#msave").onclick=async()=>{if(await save({name:$("#mn").value.trim().slice(0,30)||u.name,bio:$("#mb").value.trim().slice(0,300),...(colN?{col:colN}:{})},"Profil enregistré !"))route()};
   $("#msnd").onchange=e=>LS.set("b_snd",e.target.checked);
+  $("#mvol").oninput=e=>{LS.set("b_vol",+e.target.value);$("#mvolv").textContent=e.target.value+" %";if(OG)OG.gain.value=VOL()};$("#mvol").onchange=()=>playSound({id:Object.keys(SB)[0]});
+  $("#mlay").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;LS.set("b_lay",b.dataset.l);$("#mlay").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));toast("Présentation : "+b.textContent)};
+  $("#mfs").oninput=e=>{LS.set("b_fs",+e.target.value);$("#mfsv").textContent=e.target.value+" %";applyPrefs()};
+  app.querySelectorAll("[data-pref]").forEach(c=>c.onchange=()=>{LS.set(c.dataset.pref,c.checked);applyPrefs()});
   const mn=$("#mnot");if(mn)mn.onclick=()=>Notification.requestPermission().then(()=>route());
   const bl=$("#mblk");if(bl)users(PRIV.blocked).then(L=>{bl.innerHTML=L.map(x=>`<div class="li">${av(x,32)}<div class="grow">${esc(x.name)}</div><button class="btn sm" data-ub="${x.id}">Débloquer</button></div>`).join("");bl.onclick=e=>{const b=e.target.closest("[data-ub]");if(b)toggleBlock(b.dataset.ub)}});
   const pb=$("#mpwb");if(pb)pb.onclick=async()=>{try{await U.linkWithCredential(me,U.EmailAuthProvider.credential(me.email,$("#mpw").value));toast("Mot de passe enregistré : tu peux te connecter dans les applis.");route()}catch(e){toast(esc(fbErr(e)))}};
@@ -1039,10 +1097,29 @@ async function pAdmin(){if(!ADMIN)return pMsgs();const{S}=FB;app.innerHTML=`<div
 // ---------- page des applis
 function pAppli(){const R="https://soukoumi.github.io/burger/download/";
   app.innerHTML=`<div class="page"><div class="row"><a class="ibtn" href="#/me">${I("back")}</a><h1 style="margin:0">Applis</h1></div>
-   ${APPMODE?`<div class="notice" style="margin:14px 0">Tu es dans l'appli ${APPMODE==="windows"?"Windows":"Android"} (version ${VERSION}).</div>`:""}
+   ${APPMODE?`<div class="notice" style="margin:14px 0">Tu es dans l'appli ${APPMODE==="windows"?"Windows":"Android"} (version ${VERSION}). <button class="btn sm" id="updchk">Chercher une mise à jour</button></div>`:""}
    <div class="pick" style="margin-top:14px"><a class="panel" href="${R}Burger.exe" style="color:var(--tx);display:grid;gap:6px">${I("down","l")}<b>Windows</b><span class="sm mu">Appli PC, avec notifications même fermée (à côté de l'horloge).</span></a>
     <a class="panel" href="${R}Burger.apk" style="color:var(--tx);display:grid;gap:6px">${I("down","l")}<b>Android</b><span class="sm mu">Fichier .apk à installer (autorise « sources inconnues » si on te le demande).</span></a>
-    <div class="panel" style="display:grid;gap:6px">${I("down","l")}<b>iPhone</b><span class="sm mu">Dans ton navigateur : bouton Partager → « Sur l'écran d'accueil ».</span></div></div></div>`}
+    <div class="panel" style="display:grid;gap:6px">${I("down","l")}<b>iPhone</b><span class="sm mu">Dans ton navigateur : bouton Partager → « Sur l'écran d'accueil ».</span></div></div></div>`;
+  const u=$("#updchk");if(u)u.onclick=()=>checkUpdate(true)}
+
+// ---------- appli : une nouvelle version est en ligne ? (à l'ouverture puis toutes les 6 h)
+const newer=(a,b)=>{const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((y[i]||0)!==(x[i]||0))return(y[i]||0)>(x[i]||0);return false};
+async function checkUpdate(manual){if(!APPMODE)return;try{
+  const st=APPMODE==="windows"?await burgerDesktop.status():JSON.parse(BurgerApp.status());
+  const v=await fetch("https://soukoumi.github.io/burger/version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),nw=v[APPMODE];
+  if(!nw||!newer(st.v,nw)){if(manual)toast("✅ Tu as la dernière version.");return}
+  if(!manual&&sessionStorage.getItem("b_upd")===String(nw))return;
+  if($(".modal"))return;const d=document.createElement("div");d.className="modal";
+  d.innerHTML=`<div class="panel"><h2 style="margin-top:0">✨ Nouvelle version de Burger</h2><p>La version ${esc(String(nw))} est disponible (tu as la ${esc(String(st.v))}).</p>
+   <p class="sm mu">${APPMODE==="windows"?"La nouvelle version se télécharge : ouvre le fichier quand c'est fini, l'appli se met à jour toute seule. Tes messages et réglages sont gardés.":"Le fichier se télécharge : ouvre-le et appuie sur « Mettre à jour ». Tes messages et réglages sont gardés."}</p>
+   <div class="row"><button class="btn pr" id="updgo">Mettre à jour</button><button class="btn" id="updno">Plus tard</button></div></div>`;
+  document.body.append(d);$("#updno").onclick=()=>{sessionStorage.setItem("b_upd",String(nw));d.remove()};
+  $("#updgo").onclick=async()=>{$("#updgo").disabled=true;$("#updgo").textContent="Téléchargement…";
+    if(APPMODE==="windows"){const ok=await burgerDesktop.update();d.remove();if(!ok)toast("La mise à jour n'a pas pu être téléchargée. Réessaie plus tard.")}
+    else{BurgerApp.update();d.remove()}}}
+  catch(e){if(manual)toast("Impossible de vérifier pour l'instant.")}}
+if(APPMODE){setTimeout(()=>checkUpdate(),8000);setInterval(()=>checkUpdate(),6*3600e3)}
 
 // ---------- lancement
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
