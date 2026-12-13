@@ -5,17 +5,19 @@ service cloud.firestore {
     function me() { return request.auth.uid; }
     function ok() { return signed() && !exists(/databases/$(database)/documents/bans/$(me())); }
     function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(me())); }
+    // e-mail confirmé (toujours vrai avec Google) : demandé pour ouvrir un nouveau compte
+    function verif() { return request.auth.token.email_verified == true; }
     function only(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
 
     match /users/{u} {
       allow read: if signed();
-      allow create: if ok() && me() == u;
+      allow create: if ok() && verif() && me() == u;
       allow update: if (ok() && me() == u && !('ban' in request.resource.data.diff(resource.data).affectedKeys())) || admin();
       allow delete: if signed() && (me() == u || admin());
     }
     match /names/{n} {
       allow read: if signed();
-      allow create: if ok() && request.resource.data.uid == me();
+      allow create: if ok() && verif() && request.resource.data.uid == me();
       allow delete: if signed() && resource.data.uid == me();
     }
     match /priv/{u} { allow read, write: if signed() && me() == u; }
