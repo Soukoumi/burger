@@ -54,7 +54,7 @@ public class Live extends Service {
         }
         Notification n = new Notification.Builder(this, CH).setSmallIcon(R.drawable.ic_notif).setColor(0xFFFF4757)
                 .setContentTitle("Burger reçoit tes messages").setVisibility(Notification.VISIBILITY_SECRET).setOngoing(true)
-                .setContentIntent(PendingIntent.getActivity(this, 1, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE)).build();
+                .setContentIntent(PendingIntent.getActivity(this, 1, new Intent(this, Home.class), PendingIntent.FLAG_IMMUTABLE)).build();
         try {
             if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING);
             else startForeground(1, n);
@@ -71,11 +71,11 @@ public class Live extends Service {
             final WebView w = wv = new WebView(this);
             final Bridge b = new Bridge(this, true);
             Music.page = w; Music.start(this);
-            MainActivity.settings(w);
+            Home.settings(w);
             w.addJavascriptInterface(b, "BurgerApp");
             w.setWebViewClient(new WebViewClient() {
-                @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !MainActivity.ours(r.getUrl().toString()); }
-                @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return MainActivity.asset(Live.this, r); }
+                @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !Home.ours(r.getUrl().toString()); }
+                @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return Home.asset(Live.this, r); }
                 @Override public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { b.url = url; }
                 @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { // mémoire reprise par le téléphone : on recommence un peu plus tard
                     drop();
@@ -83,7 +83,7 @@ public class Live extends Service {
                     return true;
                 }
             });
-            w.loadUrl(MainActivity.HOME);
+            w.loadUrl(Home.HOME);
         } catch (Exception e) { wv = null; android.util.Log.i("Burger", "page cachée : " + e); }
     }
     private void drop() { if (wv != null) { WebView w = wv; wv = null; if (Music.page == w) Music.page = null; w.destroy(); } }

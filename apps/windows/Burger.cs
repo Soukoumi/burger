@@ -27,7 +27,7 @@ namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.14";
+        public const string Version = "1.4.15";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
         static string OldDir { get { return Path.Combine(Path.GetDirectoryName(InstallDir), "Burger"); } }
@@ -158,6 +158,21 @@ namespace Burger
             MessageBox.Show("Burger est désinstallé.", "Burger");
         }
 
+        // raccourcis de Burger encore là (menu Démarrer, Bureau, barre des tâches) : ils prennent l'icône choisie
+        public static void IconLinks()
+        {
+            List<string> l = new List<string>();
+            if (Test != "") l.Add(Path.Combine(Test, "Burger.lnk"));
+            else if (Store.On) return;
+            else
+            {
+                l.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Burger.lnk"));
+                l.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Burger.lnk"));
+                l.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\Burger.lnk"));
+            }
+            foreach (string f in l) if (File.Exists(f)) { Shortcut(f, Application.ExecutablePath); Icone.Refresh(f); }
+        }
+
         static void Shortcut(string lnk, string target)
         {
             try
@@ -169,6 +184,7 @@ namespace Burger
                 st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
                 st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(target) });
                 st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "Burger : messagerie" });
+                st.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { Icone.FileName == Application.ExecutablePath ? target + ",0" : Icone.FileName + ",0" });
                 st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
             }
             catch { }
@@ -195,7 +211,7 @@ namespace Burger
             try { if (File.Exists(P("settings.json"))) settings = js.Deserialize<Dictionary<string, object>>(File.ReadAllText(P("settings.json"), Encoding.UTF8)) ?? settings; } catch { }
 
             tray = new NotifyIcon();
-            tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            tray.Icon = Icone.Get(true);
             tray.Text = "Burger";
             tray.Visible = true;
             tray.BalloonTipClicked += delegate { ShowWin(clickHash); };
@@ -312,6 +328,13 @@ namespace Burger
             ui.Post(delegate { if (hash != "" && hash == clickHash) { clickHash = ""; Badge.ClearBalloon(tray); } }, null);
         }
         // nombre de messages non lus : sur l'icône à côté de l'horloge et sur le bouton de la barre des tâches
+        public string SetIcon(string c)
+        {
+            Icone.Set(c);
+            int n = badge; baseIcon = Icone.Get(true); badge = -1; SetBadge(n);
+            if (form != null && !form.IsDisposed) form.Icon = Icone.Get(false);
+            return Icone.Color;
+        }
         int badge; Icon baseIcon, badgeIcon;
         public int BadgeCount { get { return badge; } }
         public void SetBadge(int n)

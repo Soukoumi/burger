@@ -66,7 +66,7 @@ namespace Burger
         public Splash()
         {
             FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.CenterScreen; Size = new Size(280, 320);
-            BackColor = ColorTranslator.FromHtml("#0a0a0c"); DoubleBuffered = true; Text = "Burger"; Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            BackColor = ColorTranslator.FromHtml("#0a0a0c"); DoubleBuffered = true; Text = "Burger"; Icon = Icone.Get(false);
             if (Program.Test != "") { StartPosition = FormStartPosition.Manual; Location = new Point(-5000, -5000); ShowInTaskbar = false; }
             try { using (FileStream f = File.OpenRead(Path.Combine(Program.UiDir, "icon-512.png"))) using (Image i = Image.FromStream(f)) img = new Bitmap(i); } catch { }
             using (GraphicsPath p = new GraphicsPath())

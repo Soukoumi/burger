@@ -29,14 +29,14 @@ namespace Burger
         const string BridgeJs = @"(()=>{let n=0;const p={};
  window.chrome.webview.addEventListener('message',e=>{const d=e.data;if(d&&d.rid&&p[d.rid]){p[d.rid](d.res);delete p[d.rid]}});
  const call=(cmd,...a)=>new Promise(r=>{const rid='r'+(++n);p[rid]=r;window.chrome.webview.postMessage(JSON.stringify({rid,cmd,a}))});
- window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),clear:h=>call('clear',String(h)),game:l=>call('game',l),music:k=>call('music',String(k||'')),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
+ window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),icon:c=>call('icon',String(c||'')),clear:h=>call('clear',String(h)),game:l=>call('game',l),music:k=>call('music',String(k||'')),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
 
         public MainForm(AppCtx c, string hash)
         {
             ctx = c; startHash = hash ?? "";
             js.MaxJsonLength = 20 * 1024 * 1024;
             Text = "Burger";
-            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            Icon = Icone.Get(false);
             BackColor = ColorTranslator.FromHtml("#0a0a0c");
             StartPosition = FormStartPosition.CenterScreen;
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
@@ -182,7 +182,7 @@ namespace Burger
                 {
                     List<int> pids = new List<int>();
                     foreach (CoreWebView2ProcessInfo p in cw.Environment.GetProcessInfos()) pids.Add(p.ProcessId);
-                    string exe = Application.ExecutablePath;
+                    string exe = Icone.FileName;
                     await Task.Run(() => Volume.Label(pids, "Burger", exe));
                 }
                 catch { }
@@ -234,7 +234,8 @@ namespace Burger
             object[] a = m.ContainsKey("a") && m["a"] is System.Collections.ArrayList ? ((System.Collections.ArrayList)m["a"]).ToArray() : new object[0];
             try
             {
-                if (cmd == "status") res = new Dictionary<string, object> { { "app", "windows" }, { "v", Program.Version }, { "autostart", ctx.IsAuto() }, { "store", Store.On } };
+                if (cmd == "status") res = new Dictionary<string, object> { { "app", "windows" }, { "v", Program.Version }, { "autostart", ctx.IsAuto() }, { "store", Store.On }, { "icon", Icone.Color } };
+                else if (cmd == "icon") res = new Dictionary<string, object> { { "ok", true }, { "icon", ctx.SetIcon(a[0].ToString()) } };
                 else if (cmd == "notify") { ctx.Notify(a[0].ToString(), a[1].ToString(), a[2].ToString(), a.Length > 3 && a[3] is bool && (bool)a[3]); res = true; }
                 else if (cmd == "badge") { ctx.SetBadge(Math.Max(0, Convert.ToInt32(a[0]))); res = true; }
                 else if (cmd == "fullscreen") { SetFull(a.Length > 0 && a[0] is bool ? (bool)a[0] : !full); res = full; }

@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** L'interface de Burger est embarquée dans l'appli (assets/www), servie sur https://appassets.androidplatform.net/. */
-public class MainActivity extends Activity {
+public class Home extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String HOME = "https://" + HOST + "/index.html";
     static final String BG = "#0a0a0c";
@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
             }
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                return asset(MainActivity.this, r);
+                return asset(Home.this, r);
             }
             @Override
             public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { bridge.url = url; }
@@ -260,6 +260,16 @@ public class MainActivity extends Activity {
     protected void onResume() { super.onResume(); Sched.appOpen = true; }
     @Override
     protected void onPause() { super.onPause(); Sched.appOpen = false; }
+
+    /** Nouvelle couleur d'icône : posée quand on sort de l'appli, sauf pendant un appel, un choix de photo ou si l'écran s'éteint. */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (fileCb != null || pendingPerm != null || isChangingConfigurations()) return;
+        if (((AudioManager) getSystemService(AUDIO_SERVICE)).getMode() != AudioManager.MODE_NORMAL) return;
+        if (!((android.os.PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
+        Bridge.putIcon(getApplicationContext());
+    }
 
     @Override
     protected void onDestroy() { super.onDestroy(); if (isFinishing() || !isChangingConfigurations()) { Live.window = false; if (Music.page == wv) Music.page = null; wv.destroy(); Live.sync(this); } }

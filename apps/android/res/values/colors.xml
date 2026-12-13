@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_noir">#0a0a0c</color>
+    <color name="ic_rouge">#e8323f</color>
+    <color name="ic_orange">#ff7a30</color>
+    <color name="ic_jaune">#ffc72c</color>
+    <color name="ic_vert">#2fae6b</color>
+    <color name="ic_turquoise">#17b3b8</color>
+    <color name="ic_bleu">#2f7dff</color>
+    <color name="ic_violet">#7c4dff</color>
+    <color name="ic_rose">#ff5fa2</color>
+    <color name="ic_blanc">#ffffff</color>
+</resources>

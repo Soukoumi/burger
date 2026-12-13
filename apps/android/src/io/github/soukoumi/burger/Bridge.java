@@ -15,7 +15,7 @@ class Bridge {
 
     @JavascriptInterface
     public String status() {
-        if (!MainActivity.ours(url)) return "{}";
+        if (!Home.ours(url)) return "{}";
         int v = 1;
         try { v = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionCode; } catch (Exception ignored) { }
         boolean n = ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled();
@@ -24,14 +24,43 @@ class Bridge {
 
     @JavascriptInterface
     public void update() {
-        if (!MainActivity.ours(url)) return;
+        if (!Home.ours(url)) return;
         try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://soukoumi.github.io/burger/download/Burger.apk")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+    }
+
+    static final String[] COL = {"noir", "rouge", "orange", "jaune", "vert", "turquoise", "bleu", "violet", "rose", "blanc"};
+    private static android.content.ComponentName alias(Context c, String k) { return new android.content.ComponentName(c, "io.github.soukoumi.burger." + (k.equals("noir_blanc") ? "MainActivity" : "Icone_" + k)); }
+    static final int ON = android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, OFF = android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, KEEP = android.content.pm.PackageManager.DONT_KILL_APP;
+    private static String active(Context c) {
+        for (String f : COL) for (String b : COL) if (!f.equals(b) && c.getPackageManager().getComponentEnabledSetting(alias(c, f + "_" + b)) == ON) return f + "_" + b;
+        return "noir_blanc";
+    }
+
+    /** Couleurs de l'icône, « fond_burger » : "" demande seulement laquelle est choisie. Elle est posée en sortant de l'appli (Android ferme la fenêtre à ce moment-là). */
+    @JavascriptInterface
+    public String icon(String k) {
+        if (!Home.ours(url)) return "";
+        String[] x = k.split("_");
+        if (x.length == 2 && !x[0].equals(x[1]) && java.util.Arrays.asList(COL).containsAll(java.util.Arrays.asList(x))) Sched.prefs(c).edit().putString("ico", k).apply();
+        String w = Sched.prefs(c).getString("ico", "");
+        return w.isEmpty() ? active(c) : w;
+    }
+    static synchronized void putIcon(Context c) {
+        String k = Sched.prefs(c).getString("ico", "");
+        if (k.isEmpty()) return;
+        String cur = active(c);
+        if (!k.equals(cur)) {
+            android.content.pm.PackageManager pm = c.getPackageManager();
+            pm.setComponentEnabledSetting(alias(c, k), ON, KEEP); // la nouvelle d'abord : il y a toujours une icône
+            pm.setComponentEnabledSetting(alias(c, cur), OFF, KEEP);
+        }
+        Sched.prefs(c).edit().remove("ico").apply();
     }
 
     /** Connexion (gardée dans l'appli seulement) pour vérifier les nouveaux messages appli fermée. Vide = déconnecté. */
     @JavascriptInterface
     public void social(String json) {
-        if (!MainActivity.ours(url)) return;
+        if (!Home.ours(url)) return;
         android.content.SharedPreferences p = Sched.prefs(c);
         if (json == null || json.isEmpty()) p.edit().remove("acc").apply();
         else {
@@ -48,13 +77,13 @@ class Bridge {
     /** Discussion lue : sa notification s'enlève. */
     @JavascriptInterface
     public void clearNotif(String hash) {
-        if (!MainActivity.ours(url) || hash == null || !hash.startsWith("#/c/")) return;
+        if (!Home.ours(url) || hash == null || !hash.startsWith("#/c/")) return;
         ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(Sched.chatCode(hash));
     }
 
     @JavascriptInterface
     public void showNotif(String title, String text, String hash) {
-        if (!MainActivity.ours(url)) return;
+        if (!Home.ours(url)) return;
         boolean chat = hash != null && hash.startsWith("#/c/");
         if (chat) Sched.seen(c, hash.substring(4)); // déjà annoncé : la vérification régulière ne le redira pas
         Sched.show(c, chat ? Sched.chatCode(hash) : 3000 + Math.abs((title + text).hashCode() % 1000), title, text, hash);
@@ -62,7 +91,7 @@ class Bridge {
 
     /** Musique en cours dans Spotify (JSON, ou « null »). */
     @JavascriptInterface
-    public String music() { return MainActivity.ours(url) ? Music.json() : "null"; }
+    public String music() { return Home.ours(url) ? Music.json() : "null"; }
 
     /** Page cachée qui ne sert qu'à recevoir les messages. */
     @JavascriptInterface
@@ -75,7 +104,7 @@ class Bridge {
     /** Recevoir les messages tout de suite, appli fermée : oui ou non. */
     @JavascriptInterface
     public void live(boolean on) {
-        if (!MainActivity.ours(url)) return;
+        if (!Home.ours(url)) return;
         Sched.prefs(c).edit().putBoolean("live", on).apply();
         Live.sync(c);
     }
@@ -84,7 +113,7 @@ class Bridge {
     /** Question d'Android : laisser Burger travailler en arrière-plan. C'est la personne qui répond. */
     @JavascriptInterface
     public void askFree() {
-        if (!MainActivity.ours(url) || hidden || free()) return;
+        if (!Home.ours(url) || hidden || free()) return;
         try { c.startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + c.getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
     }
 }
