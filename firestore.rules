@@ -159,6 +159,19 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 't', 'at']);
     }
 
+    // bibliothèque commune : chacun peut ajouter un jeu trouvé (un seul à la fois), sans rien changer ni enlever
+    match /games/{g} {
+      function d() { return request.resource.data; }
+      function old() { return resource == null ? {} : resource.data.g; }
+      function add() { return d().keys().hasOnly(['g', 'last']) && d().last.keys().hasOnly(['k', 'at'])
+        && d().g.diff(old()).affectedKeys() == [d().last.k].toSet() && d().g.diff(old()).addedKeys().size() == 1
+        && d().last.k.size() <= 60 && d().g[d().last.k].keys().hasOnly(['n', 'c'])
+        && d().g[d().last.k].n.size() > 0 && d().g[d().last.k].n.size() <= 60
+        && d().g[d().last.k].c.size() <= 240 && d().g[d().last.k].c.matches('e|[0-9]{1,8}(/[0-9a-zA-Z_./-]+)?|@[A-Za-z]+[0-9]*/v4/[0-9a-zA-Z_./-]+'); }
+      allow get: if signed();
+      allow create, update: if g == 'all' && (admin() || (ok() && add()));
+    }
+
     match /reports/{r} {
       allow create: if ok() && request.resource.data.by == me();
       allow read, delete: if admin();
