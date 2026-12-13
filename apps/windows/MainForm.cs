@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
@@ -102,7 +103,7 @@ namespace Burger
                 {
                     if (!loader) { CoreWebView2Environment.SetLoaderDllFolderPath(Program.BinDir); loader = true; } // une seule fois par lancement
                     CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.DataDir, "WebView2"),
-                        new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required")); // la sonnerie d'un appel part toute seule
+                        new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required --disable-renderer-backgrounding")); // la sonnerie d'un appel part toute seule ; Burger reste fluide derrière un jeu
                     await wv.EnsureCoreWebView2Async(env);
                     break;
                 }
@@ -277,12 +278,32 @@ namespace Burger
             {
                 c.PostSharedBufferToScript(capMem, CoreWebView2SharedBufferAccess.ReadOnly, "{\"cap\":1}");
                 cap = mine = new Capture(id, sound, capMem.Buffer, post);
+                Boost(c, true);
                 return new Dictionary<string, object> { { "ok", true }, { "sound", mine.HasSound } };
             }
             catch (Exception e) { Program.TestLog("partage : " + e.Message); CapStop(); return false; }
         }
+        // pendant un partage : un jeu qui prend tout le processeur ne doit pas figer l'image envoyée
+        [StructLayout(LayoutKind.Sequential)] struct THROTTLE { public int Version, Control, State; }
+        [DllImport("kernel32.dll")] static extern bool SetProcessInformation(IntPtr p, int kind, ref THROTTLE t, int size);
+        static void Boost(CoreWebView2 c, bool on)
+        {
+            List<int> L = new List<int>(); L.Add(Process.GetCurrentProcess().Id);
+            try { foreach (CoreWebView2ProcessInfo i in c.Environment.GetProcessInfos()) if (i.Kind != CoreWebView2ProcessKind.Gpu) L.Add(i.ProcessId); } catch { }
+            foreach (int id in L)
+                try
+                {
+                    using (Process p = Process.GetProcessById(id))
+                    {
+                        p.PriorityClass = on ? ProcessPriorityClass.AboveNormal : ProcessPriorityClass.Normal;
+                        THROTTLE t = new THROTTLE(); t.Version = 1; t.Control = on ? 1 : 0; SetProcessInformation(p.Handle, 4, ref t, 12); // pas de mode économie
+                    }
+                }
+                catch { }
+        }
         void CapStop()
         {
+            CoreWebView2 w = cap != null ? Core : null; if (w != null) Boost(w, false);
             Capture k = cap; cap = null; bool free = k == null || k.Stop();
             if (capMem != null && free) try { capMem.Dispose(); } catch { }
             capMem = null;

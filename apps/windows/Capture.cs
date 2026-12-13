@@ -173,7 +173,8 @@ namespace Burger
                 Ok(D3D11CreateDevice(IntPtr.Zero, 1, IntPtr.Zero, 0x820, IntPtr.Zero, 0, 7, out dev, IntPtr.Zero, out ctx));
                 IntPtr mt = Qi(dev, "9B7E4E00-342C-4106-A19F-4F2704F689F0"); Fn<F_Prot>(mt, 5)(mt, 1); Free(ref mt);
                 vdev = Qi(dev, "10EC4D5B-975A-4689-B9E4-D0AAC30FE333"); vctx = Qi(ctx, "61F21C45-3C0E-4A74-9CEA-67100D9AD5E4");
-                IntPtr dx = Qi(dev, "54EC77FA-1377-44E6-8C32-88FD5F44C84C"), p; Ok(CreateDirect3D11DeviceFromDXGIDevice(dx, out p)); Free(ref dx);
+                IntPtr dx = Qi(dev, "54EC77FA-1377-44E6-8C32-88FD5F44C84C"), p; Fn<F_Prot>(dx, 10)(dx, 7); // passe avant le jeu sur la carte graphique
+                 Ok(CreateDirect3D11DeviceFromDXGIDevice(dx, out p)); Free(ref dx);
                 rt = (IDirect3DDevice)Marshal.GetObjectForIUnknown(p); Free(ref p);
                 IItemInterop f = (IItemInterop)WindowsRuntimeMarshal.GetActivationFactory(typeof(GraphicsCaptureItem));
                 Guid iid = new Guid("79C3F95B-31F7-4EC2-A464-632EF5D30760");
@@ -185,14 +186,18 @@ namespace Burger
                 pool.FrameArrived += delegate { wake.Set(); };
                 session = pool.CreateCaptureSession(item);
                 Build();
+                try { Vite(session); } catch { } // Windows plus ancien : il reste au rythme normal
                 session.StartCapture();
             }
             catch { Clean(); throw; }
-            video = new Thread(Run); video.IsBackground = true; video.Start();
+            video = new Thread(Run); video.IsBackground = true; video.Priority = ThreadPriority.Highest; video.Start();
             // écran entier : tout le son du PC sauf celui de Burger (les amis s'entendraient en double) ; fenêtre : seulement le sien
             if (withSound) try { sound = new LoopSound(win == IntPtr.Zero ? Process.GetCurrentProcess().Id : Sources.Pid(win), win != IntPtr.Zero, IntPtr.Add(mem, Slot * Slots), Sound, post); } catch (Exception e) { Program.TestLog("son du partage : " + e.Message); }
         }
         public bool HasSound { get { return sound != null; } }
+        // sans ça, un écran 144 Hz ne donne que 48 images par seconde
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static void Vite(GraphicsCaptureSession s) { s.MinUpdateInterval = TimeSpan.FromMilliseconds(4); }
         public void Done(int slot) { if (slot >= 0 && slot < Slots) busy[slot] = false; }
         /// <summary>Renvoie true quand plus rien n'écrit dans la mémoire partagée : elle peut être rendue.</summary>
         public bool Stop()
@@ -218,7 +223,7 @@ namespace Burger
         }
         void Run()
         {
-            timeBeginPeriod(1); Stopwatch sw = Stopwatch.StartNew(); double next = 0; string end = "";
+            timeBeginPeriod(1); Stopwatch sw = Stopwatch.StartNew(); double next = 0; int bad = 0;
             try
             {
                 while (!stop)
@@ -226,28 +231,36 @@ namespace Burger
                     bool got = wake.WaitOne(500); if (stop) break;
                     if (win != IntPtr.Zero && !IsWindow(win)) break; // fenêtre fermée
                     if (!got) continue;
-                    double left = next - sw.Elapsed.TotalMilliseconds; if (left > 1) Thread.Sleep((int)left); // 60 images par seconde au plus
+                    double left = next - sw.Elapsed.TotalMilliseconds; if (left > 4) Thread.Sleep((int)left); // 60 images par seconde au plus
                     int s = -1; for (int n = 0; n < 200 && !stop; n++) { s = Array.IndexOf(busy, false); if (s >= 0) break; Thread.Sleep(5); } // la page n'a pas fini de lire
                     if (s < 0) { wake.Set(); continue; }
                     Direct3D11CaptureFrame f = null;
                     for (; ; ) { Direct3D11CaptureFrame g = pool.TryGetNextFrame(); if (g == null) break; if (f != null) f.Dispose(); f = g; }
                     if (f == null) continue;
-                    next = Math.Max(next + 16.6, sw.Elapsed.TotalMilliseconds);
+                    next = Math.Max(next + 16.4, sw.Elapsed.TotalMilliseconds - 12);
                     using (f)
                     {
                         SizeInt32 z = f.ContentSize;
+                        try
+                        {
                         if (z.Width != inW || z.Height != inH)
                         {
                             if (z.Width < 2 || z.Height < 2) continue;
-                            inW = z.Width; inH = z.Height; Build(); pool.Recreate(rt, DirectXPixelFormat.B8G8R8A8UIntNormalized, 2, z); continue;
+                            inW = z.Width; inH = z.Height; pool.Recreate(rt, DirectXPixelFormat.B8G8R8A8UIntNormalized, 2, z); Build(); continue;
                         }
-                        Draw(f, s);
+                        Draw(f, s); bad = 0;
+                        }
+                        catch (Exception e) // une image ratée (jeu qui change de taille ou passe en plein écran) : on prend la suivante
+                        {
+                            Program.TestLog("image " + e.Message); if (++bad > 120) throw;
+                            inW = 0; Thread.Sleep(15); continue;
+                        }
                     }
                     busy[s] = true;
                     post("{\"cap\":\"v\",\"s\":" + s + ",\"w\":" + outW + ",\"h\":" + outH + "}");
                 }
             }
-            catch (Exception e) { end = e.Message; Program.TestLog("partage : " + e.Message); }
+            catch (Exception e) { Program.TestLog("partage : " + e.Message); }
             timeEndPeriod(1); bool asked = stop; stop = true;
             if (sound != null) sound.Stop();
             Clean();
@@ -255,12 +268,12 @@ namespace Burger
         }
         void Draw(Direct3D11CaptureFrame f, int slot)
         {
-            Guid iid = new Guid("6F15AAF2-D208-4E89-9AB4-489535D34F9C"); IDirect3DSurface sf = f.Surface;
+            Guid iid = new Guid("6F15AAF2-D208-4E89-9AB4-489535D34F9C"); IDirect3DSurface sf = f.Surface; Direct3DSurfaceDescription sd = sf.Description;
             IntPtr tex = ((IDxgiAccess)(object)sf).GetInterface(ref iid), view = IntPtr.Zero;
             try
             {
                 Ok(Fn<F_View>(vdev, 8)(vdev, tex, en, new uint[] { 0, 1, 0, 0 }, out view));
-                Fn<F_Rect>(vctx, 30)(vctx, vp, 0, 1, new int[] { 0, 0, inW, inH });
+                Fn<F_Rect>(vctx, 30)(vctx, vp, 0, 1, new int[] { 0, 0, Math.Min(inW, sd.Width), Math.Min(inH, sd.Height) }); // l'image peut encore être à l'ancienne taille
                 STREAM s = new STREAM(); s.Enable = 1; s.Surface = view;
                 Ok(Fn<F_Blt>(vctx, 53)(vctx, vp, nvView, 0, 1, ref s));
                 Fn<F_CopyRes>(ctx, 47)(ctx, st, nv);
