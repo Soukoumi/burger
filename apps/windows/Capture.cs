@@ -187,6 +187,7 @@ namespace Burger
                 session = pool.CreateCaptureSession(item);
                 Build();
                 try { Vite(session); } catch { } // Windows plus ancien : il reste au rythme normal
+                try { SansCadre(session); } catch { } // Windows 10 : le cadre jaune reste, on n'y peut rien
                 session.StartCapture();
             }
             catch { Clean(); throw; }
@@ -198,6 +199,23 @@ namespace Burger
         // sans ça, un écran 144 Hz ne donne que 48 images par seconde
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         static void Vite(GraphicsCaptureSession s) { s.MinUpdateInterval = TimeSpan.FromMilliseconds(4); }
+        // Windows 11 : pas de cadre jaune autour de ce qu'on partage
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static void SansCadre(GraphicsCaptureSession s)
+        {
+            s.IsBorderRequired = false;
+            // l'accord de Windows peut prendre du temps : demandé à côté, puis on redit « sans cadre » une fois qu'il est donné
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                try
+                {
+                    var q = GraphicsCaptureAccess.RequestAccessAsync(GraphicsCaptureAccessKind.Borderless); int i = 0; for (; i < 600 && (int)q.Status == 0; i++) Thread.Sleep(100);
+                    Program.TestLog("accord sans cadre : " + q.Status + ((int)q.Status == 1 ? " " + q.GetResults() : "") + " après " + i * 100 + " ms");
+                    s.IsBorderRequired = false; Program.TestLog("cadre jaune : " + s.IsBorderRequired);
+                }
+                catch (Exception e) { Program.TestLog("accord sans cadre : " + e.Message); }
+            });
+        }
         public void Done(int slot) { if (slot >= 0 && slot < Slots) busy[slot] = false; }
         /// <summary>Renvoie true quand plus rien n'écrit dans la mémoire partagée : elle peut être rendue.</summary>
         public bool Stop()
