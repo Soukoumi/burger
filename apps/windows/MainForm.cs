@@ -277,7 +277,7 @@ namespace Burger
             try
             {
                 c.PostSharedBufferToScript(capMem, CoreWebView2SharedBufferAccess.ReadOnly, "{\"cap\":1}");
-                cap = mine = new Capture(id, sound, capMem.Buffer, post);
+                cap = mine = new Capture(id, sound, capMem.Buffer, post, (int)c.BrowserProcessId);
                 Boost(c, true);
                 return new Dictionary<string, object> { { "ok", true }, { "sound", mine.HasSound } };
             }

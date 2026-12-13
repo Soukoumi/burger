@@ -165,7 +165,7 @@ namespace Burger
         int inW, inH, outW, outH;
 
         // mem : mémoire partagée avec la page ; post : petit message JSON pour la page
-        public Capture(string id, bool withSound, IntPtr mem, Action<string> post)
+        public Capture(string id, bool withSound, IntPtr mem, Action<string> post, int voix)
         {
             this.mem = mem; this.post = post;
             try
@@ -192,7 +192,7 @@ namespace Burger
             catch { Clean(); throw; }
             video = new Thread(Run); video.IsBackground = true; video.Priority = ThreadPriority.Highest; video.Start();
             // écran entier : tout le son du PC sauf celui de Burger (les amis s'entendraient en double) ; fenêtre : seulement le sien
-            if (withSound) try { sound = new LoopSound(win == IntPtr.Zero ? Process.GetCurrentProcess().Id : Sources.Pid(win), win != IntPtr.Zero, IntPtr.Add(mem, Slot * Slots), Sound, post); } catch (Exception e) { Program.TestLog("son du partage : " + e.Message); }
+            if (withSound) try { sound = /* voix : le moteur web, c'est lui qui joue la voix des autres ; exclure Burger.exe ne suffit pas */ new LoopSound(win == IntPtr.Zero ? voix : Sources.Pid(win), win != IntPtr.Zero, IntPtr.Add(mem, Slot * Slots), Sound, post); } catch (Exception e) { Program.TestLog("son du partage : " + e.Message); }
         }
         public bool HasSound { get { return sound != null; } }
         // sans ça, un écran 144 Hz ne donne que 48 images par seconde
