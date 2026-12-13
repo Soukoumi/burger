@@ -90,12 +90,16 @@ service cloud.firestore {
 
     match /posts/{p} {
       allow read: if signed();
-      allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0;
+      allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0 && request.resource.data.get('vu', 0) == 0;
       allow update: if ok() && ((resource.data.by == me() && only(['t'])) || admin()
         || (only(['lk']) && (request.resource.data.lk - resource.data.lk) in [1, -1])
         || (only(['cm']) && (request.resource.data.cm - resource.data.cm) in [1, -1])
+        // une vue par personne : la preuve (vw) est créée en même temps
+        || (only(['vu']) && request.resource.data.vu == resource.data.get('vu', 0) + 1
+          && !exists(/databases/$(database)/documents/posts/$(p)/vw/$(me())) && existsAfter(/databases/$(database)/documents/posts/$(p)/vw/$(me())))
         || (only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
       allow delete: if signed() && (resource.data.by == me() || admin());
+      match /vw/{u} { allow get: if signed() && me() == u; allow create: if ok() && me() == u; }
       match /lk/{u} { allow read: if signed(); allow create, delete: if ok() && me() == u; }
       match /cm/{x} {
         allow read: if signed();
@@ -105,12 +109,16 @@ service cloud.firestore {
     }
     match /clips/{p} {
       allow read: if signed();
-      allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0;
+      allow create: if ok() && request.resource.data.by == me() && request.resource.data.lk == 0 && request.resource.data.cm == 0 && request.resource.data.rep == 0 && request.resource.data.get('vu', 0) == 0;
       allow update: if ok() && ((resource.data.by == me() && only(['t'])) || admin()
         || (only(['lk']) && (request.resource.data.lk - resource.data.lk) in [1, -1])
         || (only(['cm']) && (request.resource.data.cm - resource.data.cm) in [1, -1])
+        // une vue par personne : la preuve (vw) est créée en même temps
+        || (only(['vu']) && request.resource.data.vu == resource.data.get('vu', 0) + 1
+          && !exists(/databases/$(database)/documents/clips/$(p)/vw/$(me())) && existsAfter(/databases/$(database)/documents/clips/$(p)/vw/$(me())))
         || (only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
       allow delete: if signed() && (resource.data.by == me() || admin());
+      match /vw/{u} { allow get: if signed() && me() == u; allow create: if ok() && me() == u; }
       match /lk/{u} { allow read: if signed(); allow create, delete: if ok() && me() == u; }
       match /cm/{x} {
         allow read: if signed();
