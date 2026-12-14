@@ -23,9 +23,11 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/names/$(request.resource.data.h)).data.uid == me();
       // adm : « -admin » affiché après le pseudo, seulement pour un compte présent dans admins
       allow update: if (ok() && me() == u && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['ban', 'h'])
-          && (request.resource.data.get('adm', 0) in [0, resource.data.get('adm', 0)] || admin()))
+          && (request.resource.data.get('adm', 0) in [0, resource.data.get('adm', 0)] || admin())
+          // del : compte supprimé, restaurable 30 jours. Supprimé par la modération (dby), il ne peut pas être restauré par la personne
+          && (resource.data.get('dby', '') != 'adm' || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['del', 'dby'])))
         // un admin peut suspendre, et retirer une photo ou une bannière (jamais en mettre une autre)
-        || (over(u) && only(['ban', 'av', 'ban2', 'adm'])
+        || (over(u) && only(['ban', 'av', 'ban2', 'adm', 'del', 'dby'])
           && (request.resource.data.get('adm', 0) in [0, resource.data.get('adm', 0)] || isAdm(u))
           && request.resource.data.get('av', '') in ['', resource.data.get('av', '')]
           && request.resource.data.get('ban2', '') in ['', resource.data.get('ban2', '')]);
@@ -49,6 +51,16 @@ service cloud.firestore {
       allow create: if over(request.resource.data.to) && request.resource.data.by == me() && request.resource.data.t.size() <= 600;
       allow update: if signed() && ((resource.data.to == me() && only(['ack'])) || (over(resource.data.to) && only(['end', 'due'])));
       allow delete: if over(resource.data.to);
+    }
+    // aide et contact : ouvert aussi aux comptes suspendus. Seuls l'auteur et les admins peuvent lire
+    match /tickets/{t} {
+      allow read: if signed() && (resource.data.by == me() || admin());
+      allow create: if signed() && request.resource.data.by == me() && request.resource.data.st == 'o'
+        && request.resource.data.keys().hasOnly(['by', 'h', 'k', 't', 'at', 'v', 'img', 'st'])
+        && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 1500
+        && request.resource.data.h.size() <= 20 && request.resource.data.k.size() <= 8 && request.resource.data.v.size() <= 80 && request.resource.data.img.size() <= 400;
+      allow update: if admin() && only(['st', 'rep', 'rat']);
+      allow delete: if signed() && (resource.data.by == me() || admin());
     }
     match /bans/{u} { allow read: if signed() && (me() == u || admin()); allow write: if over(u); }
 
