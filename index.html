@@ -207,6 +207,7 @@ body.c2nd .msgs:not(.lines) .m:not(.mine):not(.own):not(.del) .bub:not([class*=b
 .m .bub.bare .when{display:none}
 .m .txt{white-space:pre-wrap;overflow-wrap:anywhere;display:inline}.m .txt a{text-decoration:underline;color:inherit}
 .m .big{font-size:40px;line-height:1.1}
+.m .bub:has(>.media){max-width:min(100%,346px)}.m .bub.bare:has(>.media){max-width:min(100%,320px)}.m.mine .bub.bare>.media{margin-left:auto}
 .m img.media,.m video.media{display:block;max-width:min(320px,100%);max-height:380px;border-radius:16px;background:#000;cursor:pointer}
 .m .snd{display:inline-flex;align-items:center;gap:8px;font-size:14px}
 .m .snd button{border:0;background:#ffffff26;color:inherit;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
@@ -585,7 +586,7 @@ body:not(.dk) #dock{display:none}#rail:empty{background:none}
 <div id="toast"></div>
 <script>
 // mise à jour sans fermer l'appli : si une page plus récente (déjà vérifiée) a été prise pendant cette session, c'est elle qui s'affiche
-(function(){var BV="1.7.10",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
+(function(){var BV="1.7.11",k="b_ui",u;try{u=JSON.parse(sessionStorage.getItem(k)||"null");if(!u)return;
   var a=BV.split("."),b=String(u.v).split("."),n=0;for(var i=0;i<3&&!n;i++)n=(+b[i]||0)-(+a[i]||0);
   if(window.__ui===u.v)return;if(n<=0){sessionStorage.removeItem(k);return}
   window.__ui=u.v;document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){document.open();document.write(u.h);document.close()},0)},{once:true});
@@ -620,7 +621,7 @@ const CLD={cloud:"l6xgzgdt",preset:"burger",maxVid:100e6,maxRaw:10e6};
 const sizeLbl=b=>b>=1e9?(b/1e9).toFixed(1).replace(".",DEC)+" Go":b>=1e6?(b/1e6).toFixed(1).replace(".",DEC)+" Mo":Math.max(1,b/1e3|0)+" Ko";
 const BADEXT=/\.(exe|msi|bat|cmd|com|scr|pif|vbs|vbe|js|jse|ws|wsf|ps1|jar|apk|dll|lnk|reg|hta|cpl|msc|sh)$/i;
 const cldMsg=m=>/too large|file size/i.test(m||"")?"Fichier trop lourd pour l'hébergement actuel.":m||"Envoi impossible";
-const VERSION="1.7.10";
+const VERSION="1.7.11";
 
 // ---------- petits outils
 const $=s=>document.querySelector(s),app=$("#app");
