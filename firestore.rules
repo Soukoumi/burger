@@ -3,7 +3,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
     function me() { return request.auth.uid; }
-    function ok() { return signed() && !exists(/databases/$(database)/documents/bans/$(me())); }
+    // suspension : définitive, ou jusqu'à « until »
+    function until() { return get(/databases/$(database)/documents/bans/$(me())).data.get('until', 0); }
+    function ok() { return signed() && (!exists(/databases/$(database)/documents/bans/$(me())) || (until() > 0 && request.time.toMillis() > until())); }
     function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(me())); }
     function isAdm(u) { return exists(/databases/$(database)/documents/admins/$(u)); }
     // responsable : admin créé à la main dans la console (sans « by »). Les autres admins sont ajoutés par lui depuis l'appli
@@ -17,10 +19,16 @@ service cloud.firestore {
     match /users/{u} {
       allow read: if signed();
       // le pseudo doit être celui réservé par cette personne dans names (donc unique), et il ne change plus ensuite
-      allow create: if ok() && verif() && me() == u && request.resource.data.get('ban', '') == ''
+      allow create: if ok() && verif() && me() == u && request.resource.data.get('ban', '') == '' && request.resource.data.get('adm', 0) == 0
         && get(/databases/$(database)/documents/names/$(request.resource.data.h)).data.uid == me();
-      allow update: if (ok() && me() == u && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['ban', 'h']))
-        || (over(u) && only(['ban']));
+      // adm : « -admin » affiché après le pseudo, seulement pour un compte présent dans admins
+      allow update: if (ok() && me() == u && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['ban', 'h'])
+          && (request.resource.data.get('adm', 0) in [0, resource.data.get('adm', 0)] || admin()))
+        // un admin peut suspendre, et retirer une photo ou une bannière (jamais en mettre une autre)
+        || (over(u) && only(['ban', 'av', 'ban2', 'adm'])
+          && (request.resource.data.get('adm', 0) in [0, resource.data.get('adm', 0)] || isAdm(u))
+          && request.resource.data.get('av', '') in ['', resource.data.get('av', '')]
+          && request.resource.data.get('ban2', '') in ['', resource.data.get('ban2', '')]);
       allow delete: if signed() && (me() == u || over(u));
     }
     match /names/{n} {
@@ -34,6 +42,13 @@ service cloud.firestore {
       allow read: if signed() && (me() == u || admin());
       allow create: if chef() && u != me() && request.resource.data.by == me() && request.resource.data.keys().hasOnly(['by', 'at']);
       allow delete: if chef() && u != me() && 'by' in resource.data;
+    }
+    // avertissements : écrits par un admin, la personne peut seulement dire qu'elle a lu
+    match /warns/{w} {
+      allow read: if signed() && (resource.data.to == me() || admin());
+      allow create: if over(request.resource.data.to) && request.resource.data.by == me() && request.resource.data.t.size() <= 600;
+      allow update: if signed() && ((resource.data.to == me() && only(['ack'])) || (over(resource.data.to) && only(['end', 'due'])));
+      allow delete: if over(resource.data.to);
     }
     match /bans/{u} { allow read: if signed() && (me() == u || admin()); allow write: if over(u); }
 
