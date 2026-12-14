@@ -25,7 +25,7 @@ class Bridge {
     @JavascriptInterface
     public void update() {
         if (!Home.ours(url)) return;
-        try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://soukoumi.github.io/burger/download/Burger.apk")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+        try { c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://burgerchatapp.com/download/Burger.apk")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
     }
 
     static final String[] COL = {"noir", "rouge", "orange", "jaune", "vert", "turquoise", "bleu", "violet", "rose", "blanc"};

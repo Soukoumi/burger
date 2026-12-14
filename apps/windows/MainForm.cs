@@ -314,7 +314,7 @@ namespace Burger
         static bool DownloadUpdate()
         {
             if (Store.On) return false; // le Store s'en occupe
-            try { Process.Start(new ProcessStartInfo("https://soukoumi.github.io/burger/download/Burger.exe") { UseShellExecute = true }); return true; }
+            try { Process.Start(new ProcessStartInfo("https://burgerchatapp.com/download/Burger.exe") { UseShellExecute = true }); return true; }
             catch { return false; }
         }
 

@@ -174,10 +174,13 @@ service cloud.firestore {
         allow delete: if signed() && (resource.data.by == me() || get(/databases/$(database)/documents/clips/$(p)).data.by == me() || admin());
       }
     }
+    // une story est pour tout le monde (pub), ou seulement pour les personnes de « vis » (amis et abonnés, ou celles choisies)
     match /stories/{p} {
-      allow read: if signed();
-      allow create: if ok() && request.resource.data.by == me() && request.resource.data.rep == 0;
-      allow update: if ok() && (admin() || (only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
+      allow read: if signed() && (resource.data.by == me() || resource.data.pub == true || me() in resource.data.vis || admin());
+      allow create: if ok() && request.resource.data.by == me() && request.resource.data.rep == 0
+        && request.resource.data.vis is list && me() in request.resource.data.vis && request.resource.data.vis.size() <= 5001;
+      allow update: if ok() && (admin() || (resource.data.by == me() && only(['vis']))
+        || ((resource.data.pub == true || me() in resource.data.vis) && only(['rep']) && request.resource.data.rep == resource.data.rep + 1));
       allow delete: if signed() && (resource.data.by == me() || admin());
     }
 

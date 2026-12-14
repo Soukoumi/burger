@@ -16,7 +16,7 @@ import java.security.MessageDigest;
  * Le fichier est vérifié (SHA-256 annoncé dans version.json). Hors ligne : l'appli s'ouvre avec la version qu'elle a déjà.
  */
 class UiUpdate {
-    static final String SITE = "https://soukoumi.github.io/burger/";
+    static final String SITE = "https://burgerchatapp.com/";
 
     static String embedded(Context c) {
         try { return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName; } catch (Exception e) { return "0"; }
@@ -55,7 +55,7 @@ class UiUpdate {
             String ui = v.optString("ui"), sha = v.optString("sha");
             if (ui.isEmpty() || sha.isEmpty() || !newer(current(c), ui)) return;
             downloading.run();
-            byte[] b = get(SITE + "index.html?v=" + ui + "-" + System.currentTimeMillis(), 15000);
+            byte[] b = get(SITE + "?v=" + ui + "-" + System.currentTimeMillis(), 15000);
             StringBuilder h = new StringBuilder();
             for (byte x : MessageDigest.getInstance("SHA-256").digest(b)) h.append(String.format("%02x", x));
             if (!h.toString().equals(sha)) return; // pas encore complètement en ligne : au prochain lancement

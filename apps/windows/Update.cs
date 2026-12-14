@@ -19,7 +19,7 @@ namespace Burger
         static readonly object Lk = new object();
         static string Site
         {
-            get { string t = Program.Test != "" ? Environment.GetEnvironmentVariable("BURGER_TEST_SITE") : null; return string.IsNullOrEmpty(t) ? "https://soukoumi.github.io/burger/" : t; }
+            get { string t = Program.Test != "" ? Environment.GetEnvironmentVariable("BURGER_TEST_SITE") : null; return string.IsNullOrEmpty(t) ? "https://burgerchatapp.com/" : t; }
         }
         static string VFile { get { return Path.Combine(Program.BinDir, "ui-version.txt"); } }
         public static string Current { get { try { if (File.Exists(VFile)) return File.ReadAllText(VFile).Trim(); } catch { } return Program.Version; } }
@@ -44,7 +44,7 @@ namespace Burger
                     Dictionary<string, object> v = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(Encoding.UTF8.GetString(Get(Site + "version.json?t=" + DateTime.UtcNow.Ticks, 5000)));
                     if (!v.ContainsKey("ui") || !v.ContainsKey("sha") || !Newer(Current, (string)v["ui"])) return false;
                     say("Mise à jour " + v["ui"] + "…");
-                    byte[] b = Get(Site + "index.html?v=" + v["ui"] + "-" + DateTime.UtcNow.Ticks, 20000);
+                    byte[] b = Get(Site + "?v=" + v["ui"] + "-" + DateTime.UtcNow.Ticks, 20000);
                     string h; using (SHA256 sha = SHA256.Create()) h = BitConverter.ToString(sha.ComputeHash(b)).Replace("-", "").ToLowerInvariant();
                     if (h != (string)v["sha"]) return false; // pas encore complètement en ligne : au prochain lancement
                     string f = Path.Combine(Program.UiDir, "index.html"), n = f + ".new";

@@ -1,0 +1,3 @@
+# les applis PC et Android lisent ce fichier pour savoir s'il y a une mise à jour
+/version.json
+  Access-Control-Allow-Origin: *

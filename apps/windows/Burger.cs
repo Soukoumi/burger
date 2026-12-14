@@ -18,7 +18,7 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Burger")]
 [assembly: AssemblyProduct("Burger")]
 [assembly: AssemblyCompany("Saucissonuwu")]
-[assembly: AssemblyCopyright("Saucissonuwu - https://soukoumi.github.io/burger/")]
+[assembly: AssemblyCopyright("Saucissonuwu - https://burgerchatapp.com/")]
 [assembly: AssemblyDescription("Burger : messagerie")]
 [assembly: AssemblyVersion("1.4.9.0")]
 [assembly: AssemblyFileVersion("1.4.9.0")]
@@ -27,7 +27,7 @@ namespace Burger
 {
     static class Program
     {
-        public const string Version = "1.4.18";
+        public const string Version = "1.4.19";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
         static string OldDir { get { return Path.Combine(Path.GetDirectoryName(InstallDir), "Burger"); } }
