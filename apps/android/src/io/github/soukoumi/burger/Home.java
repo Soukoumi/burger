@@ -303,7 +303,9 @@ public class Home extends Activity {
         if (asking) return;
         Share.stop();
         shH = Math.max(360, Math.min(1080, h)); shF = Math.max(10, Math.min(60, fps)); shB = Math.max(500000, Math.min(12000000, br)); shS = snd;
-        try { asking = true; startActivityForResult(((android.media.projection.MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE)).createScreenCaptureIntent(), 8); }
+        android.media.projection.MediaProjectionManager m = (android.media.projection.MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+        try { asking = true; // toujours tout l'écran : Android 14 et plus proposait sinon de choisir une seule appli
+            startActivityForResult(Build.VERSION.SDK_INT >= 34 ? m.createScreenCaptureIntent(android.media.projection.MediaProjectionConfig.createConfigForDefaultDisplay()) : m.createScreenCaptureIntent(), 8); }
         catch (Exception e) { asking = false; shared("{}"); }
     }
     /** Réponse à la page : {"k":clé,"snd":son} si ça marche, {"no":1} si la personne a refusé, {} sinon. */

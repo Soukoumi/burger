@@ -1,4 +1,6 @@
 {
+"a quitté l'appel.": "left the call.",
+"Connexion perdue.": "Connection lost.",
 "Aucune autre caméra trouvée.": "No other camera found.",
 "Choisir une couleur": "Choose a color",
 "Teinte": "Hue",
@@ -455,7 +457,7 @@
 "Annuler": "Cancel",
 "Connexion trop longue, réessaie.": "Login took too long, try again.",
 "Connexion expirée, réessaie.": "Login expired, try again.",
-"Connexion…": "Logging in…",
+"Connexion…": "Connecting…",
 "C'est bon !": "All good!",
 "Tu peux fermer cette page.": "You can close this page.",
 "Lien invalide.": "Invalid link.",
