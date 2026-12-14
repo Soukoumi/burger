@@ -127,6 +127,7 @@ namespace Burger
             cw.SetVirtualHostNameToFolderMapping(Host, Program.UiDir, CoreWebView2HostResourceAccessKind.Allow);
             cw.Settings.AreDevToolsEnabled = Program.Test != "";
             cw.Settings.IsStatusBarEnabled = false;
+            cw.Settings.IsZoomControlEnabled = false; cw.Settings.IsPinchZoomEnabled = false; // une appli, pas un site : pas de zoom de page
             cw.Settings.AreDefaultContextMenusEnabled = Program.Test != "";
             await cw.AddScriptToExecuteOnDocumentCreatedAsync(BridgeJs);
             // liens externes : dans le navigateur
