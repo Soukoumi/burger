@@ -30,7 +30,7 @@ namespace Burger
         const string BridgeJs = @"(()=>{let n=0;const p={};
  window.chrome.webview.addEventListener('message',e=>{const d=e.data;if(d&&d.rid&&p[d.rid]){p[d.rid](d.res);delete p[d.rid]}});
  const call=(cmd,...a)=>new Promise(r=>{const rid='r'+(++n);p[rid]=r;window.chrome.webview.postMessage(JSON.stringify({rid,cmd,a}))});
- window.burgerDesktop={status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),icon:c=>call('icon',String(c||'')),clear:h=>call('clear',String(h)),game:l=>call('game',l),music:k=>call('music',String(k||'')),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
+ window.burgerDesktop={pip:()=>call('pip'),status:()=>call('status'),autostart:o=>call('autostart',!!o),update:()=>call('update'),notify:(t,x,h,q)=>call('notify',String(t),String(x),String(h),!!q),badge:n=>call('badge',+n||0),fullscreen:o=>o===undefined?call('fullscreen'):call('fullscreen',!!o),social:o=>call('social',!!o),icon:c=>call('icon',String(c||'')),clear:h=>call('clear',String(h)),game:l=>call('game',l),music:k=>call('music',String(k||'')),share:{can:()=>call('cap?'),list:()=>call('caplist'),start:(i,s)=>call('capstart',String(i),!!s),stop:()=>call('capstop'),done:s=>window.chrome.webview.postMessage(JSON.stringify({cmd:'capok',a:[s]}))}};})();";
 
         public MainForm(AppCtx c, string hash)
         {
@@ -242,6 +242,7 @@ namespace Burger
                 else if (cmd == "fullscreen") { SetFull(a.Length > 0 && a[0] is bool ? (bool)a[0] : !full); res = full; }
                 else if (cmd == "social") { ctx.SetFlag("social", (bool)a[0]); res = true; }
                 else if (cmd == "autostart") { ctx.SetAuto((bool)a[0]); res = ctx.IsAuto(); }
+                else if (cmd == "pip") res = await Pipette.Pick();
                 else if (cmd == "clear") { ctx.ClearNotif(a[0].ToString()); res = true; }
                 else if (cmd == "game")
                 {
