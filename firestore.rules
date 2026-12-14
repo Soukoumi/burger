@@ -77,14 +77,20 @@ service cloud.firestore {
 
     match /chats/{c} {
       function fr(fp) { return get(/databases/$(database)/documents/friends/$(fp)).data; }
-      allow read: if signed() && me() in resource.data.m;
+      // un admin voit les groupes (nom, photo, membres), jamais les discussions privées ni les messages
+      allow read: if signed() && (me() in resource.data.m || (resource.data.type == 'group' && admin()));
       allow create: if ok() && me() in request.resource.data.m && (
         (request.resource.data.type == 'group' && request.resource.data.owner == me() && request.resource.data.m.size() <= 50) ||
         (request.resource.data.type == 'dm' && c == 'dm_' + request.resource.data.fp && fr(request.resource.data.fp).st == 'ok'
           && request.resource.data.m.toSet() == fr(request.resource.data.fp).m.toSet()));
       allow update: if ok() && me() in resource.data.m && (
         (resource.data.type == 'group' && request.resource.data.m.size() <= 50) || only(['last', 'at', 'read', 'typ', 'bl', 'dlv']));
-      allow delete: if signed() && resource.data.type == 'group' && resource.data.owner == me();
+      // un admin peut enlever la photo ou le nom d'un groupe, ou en sortir un compte supprimé (jamais ajouter quelqu'un)
+      allow update: if resource.data.type == 'group' && admin() && (
+        (over(resource.data.owner) && only(['name', 'photo']) && request.resource.data.get('photo', '') in ['', resource.data.get('photo', '')]
+          && request.resource.data.name in ['', resource.data.name]) ||
+        (only(['m']) && resource.data.m.toSet().hasAll(request.resource.data.m.toSet())));
+      allow delete: if signed() && resource.data.type == 'group' && (resource.data.owner == me() || over(resource.data.owner));
       match /msgs/{x} {
         function chat() { return get(/databases/$(database)/documents/chats/$(c)).data; }
         allow read: if signed() && me() in chat().m;
