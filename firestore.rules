@@ -5,34 +5,47 @@ service cloud.firestore {
     function me() { return request.auth.uid; }
     function ok() { return signed() && !exists(/databases/$(database)/documents/bans/$(me())); }
     function admin() { return signed() && exists(/databases/$(database)/documents/admins/$(me())); }
+    function isAdm(u) { return exists(/databases/$(database)/documents/admins/$(u)); }
+    // responsable : admin créé à la main dans la console (sans « by »). Les autres admins sont ajoutés par lui depuis l'appli
+    function chef() { return admin() && !('by' in get(/databases/$(database)/documents/admins/$(me())).data); }
+    // un admin ne peut rien contre un autre admin, ni contre lui-même ; le responsable peut agir sur les autres admins
+    function over(u) { return admin() && me() != u && (!isAdm(u) || chef()); }
     // e-mail confirmé (toujours vrai avec Google) : demandé pour ouvrir un nouveau compte
     function verif() { return request.auth.token.email_verified == true; }
     function only(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
 
     match /users/{u} {
       allow read: if signed();
-      allow create: if ok() && verif() && me() == u;
-      allow update: if (ok() && me() == u && !('ban' in request.resource.data.diff(resource.data).affectedKeys())) || admin();
-      allow delete: if signed() && (me() == u || admin());
+      // le pseudo doit être celui réservé par cette personne dans names (donc unique), et il ne change plus ensuite
+      allow create: if ok() && verif() && me() == u && request.resource.data.get('ban', '') == ''
+        && get(/databases/$(database)/documents/names/$(request.resource.data.h)).data.uid == me();
+      allow update: if (ok() && me() == u && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['ban', 'h']))
+        || (over(u) && only(['ban']));
+      allow delete: if signed() && (me() == u || over(u));
     }
     match /names/{n} {
       allow read: if signed();
-      allow create: if ok() && verif() && request.resource.data.uid == me();
-      allow delete: if signed() && resource.data.uid == me();
+      // un pseudo déjà pris ne peut pas être repris : seule la création est possible, jamais la modification
+      allow create: if ok() && verif() && request.resource.data.uid == me() && n.matches('[a-z0-9_.]{3,20}');
+      allow delete: if signed() && (resource.data.uid == me() || over(resource.data.uid));
     }
-    match /priv/{u} { allow read, write: if signed() && me() == u; }
-    match /admins/{u} { allow read: if signed() && me() == u; }
-    match /bans/{u} { allow read: if signed() && (me() == u || admin()); allow write: if admin(); }
+    match /priv/{u} { allow read, write: if signed() && me() == u; allow delete: if over(u); }
+    match /admins/{u} {
+      allow read: if signed() && (me() == u || admin());
+      allow create: if chef() && u != me() && request.resource.data.by == me() && request.resource.data.keys().hasOnly(['by', 'at']);
+      allow delete: if chef() && u != me() && 'by' in resource.data;
+    }
+    match /bans/{u} { allow read: if signed() && (me() == u || admin()); allow write: if over(u); }
 
     match /friends/{f} {
-      allow read: if signed() && (me() in resource.data.m || resource.data.st == 'ok');
+      allow read: if signed() && (me() in resource.data.m || resource.data.st == 'ok' || admin());
       allow create: if ok() && request.resource.data.from == me() && request.resource.data.st == 'wait'
         && request.resource.data.m.size() == 2 && me() in request.resource.data.m
         && request.resource.data.m[0] < request.resource.data.m[1]
         && f == request.resource.data.m[0] + '_' + request.resource.data.m[1];
       allow update: if ok() && me() in resource.data.m && me() != resource.data.from
         && only(['st', 'at']) && request.resource.data.st == 'ok';
-      allow delete: if signed() && me() in resource.data.m;
+      allow delete: if signed() && (me() in resource.data.m || admin());
     }
 
     match /chats/{c} {
@@ -56,10 +69,12 @@ service cloud.firestore {
     }
 
     match /servers/{s} {
-      allow read: if signed() && (me() in resource.data.m || resource.data.pub == true);
+      allow read: if signed() && (me() in resource.data.m || resource.data.pub == true || admin());
       allow create: if ok() && request.resource.data.owner == me() && request.resource.data.m == [me()];
       allow update: if ok() && (
         resource.data.owner == me() ||
+        // compte supprimé par un admin : il sort du serveur (un admin ne peut jamais ajouter quelqu'un)
+        (admin() && only(['m']) && resource.data.m.toSet().hasAll(request.resource.data.m.toSet())) ||
         (me() in resource.data.m && only(['la'])) ||
         (me() in resource.data.m && only(['m']) && resource.data.m.toSet().difference(request.resource.data.m.toSet()) == [me()].toSet()
           && request.resource.data.m.toSet().difference(resource.data.m.toSet()).size() == 0) ||
@@ -150,7 +165,7 @@ service cloud.firestore {
       allow read: if signed();
       allow create: if ok() && request.resource.data.from == me() && request.resource.data.to != me()
         && f == me() + '_' + request.resource.data.to;
-      allow delete: if signed() && (resource.data.from == me() || resource.data.to == me());
+      allow delete: if signed() && (resource.data.from == me() || resource.data.to == me() || admin());
     }
 
     match /links/{c} {
