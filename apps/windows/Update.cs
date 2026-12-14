@@ -43,7 +43,7 @@ namespace Burger
                     ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
                     Dictionary<string, object> v = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(Encoding.UTF8.GetString(Get(Site + "version.json?t=" + DateTime.UtcNow.Ticks, 5000)));
                     if (!v.ContainsKey("ui") || !v.ContainsKey("sha") || !Newer(Current, (string)v["ui"])) return false;
-                    say("Mise à jour " + v["ui"] + "…");
+                    say("Mise à jour…");
                     byte[] b = Get(Site + "?v=" + v["ui"] + "-" + DateTime.UtcNow.Ticks, 20000);
                     string h; using (SHA256 sha = SHA256.Create()) h = BitConverter.ToString(sha.ComputeHash(b)).Replace("-", "").ToLowerInvariant();
                     if (h != (string)v["sha"]) return false; // pas encore complètement en ligne : au prochain lancement

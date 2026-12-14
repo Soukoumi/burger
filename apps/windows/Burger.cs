@@ -27,6 +27,7 @@ namespace Burger
 {
     static class Program
     {
+        public const string Vue = "1.0.0"; // version affichée ; Version est le numéro interne, qui doit monter à chaque nouvel exe
         public const string Version = "1.4.20";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
@@ -118,7 +119,7 @@ namespace Burger
                 using (RegistryKey k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Burger"))
                 {
                     k.SetValue("DisplayName", "Burger");
-                    k.SetValue("DisplayVersion", Version);
+                    k.SetValue("DisplayVersion", Vue);
                     k.SetValue("Publisher", "Saucissonuwu");
                     k.SetValue("DisplayIcon", dst);
                     k.SetValue("InstallLocation", InstallDir);
