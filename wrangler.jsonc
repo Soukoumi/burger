@@ -2,5 +2,7 @@
   // le site est publié tel quel : pas de programme, seulement des fichiers
   "name": "burgerchat",
   "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": { "directory": "./" }
 }
