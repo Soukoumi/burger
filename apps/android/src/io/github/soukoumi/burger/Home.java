@@ -72,7 +72,7 @@ public class Home extends Activity {
             @Override
             public void onPageStarted(WebView v, String url, android.graphics.Bitmap f) { bridge.url = url; }
             @Override
-            public void onPageCommitVisible(WebView v, String url) { hideSplash(300); }
+            public void onPageCommitVisible(WebView v, String url) { hideSplash(300); loaded = true; if (startHash != null && opened) { goHash(startHash); startHash = null; } }
             @Override
             public void doUpdateVisitedHistory(WebView v, String url, boolean reload) { bridge.url = url; }
         });
@@ -110,7 +110,8 @@ public class Home extends Activity {
             }
         });
 
-        startHash = getIntent().getStringExtra("hash");
+        // rouverte depuis les applis récentes : l'ancienne notification ne compte plus
+        if ((getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0 && b == null) startHash = getIntent().getStringExtra("hash");
         if (b != null) { opened = true; wv.restoreState(b); }
         else openWithUpdate();
 
@@ -147,7 +148,7 @@ public class Home extends Activity {
             root.postDelayed(new Runnable() { public void run() {
                 if (isFinishing() || isDestroyed()) return;
                 opened = true;
-                wv.loadUrl(HOME + (startHash != null ? startHash : ""));
+                wv.loadUrl(HOME + (startHash != null ? startHash : "")); startHash = null;
                 hideSplash(9000); // au pire, si la page ne finit pas de charger
             } }, left);
         } }).start();
@@ -243,9 +244,12 @@ public class Home extends Activity {
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         String hash = i.getStringExtra("hash");
-        if (hash != null && !opened) startHash = hash;
-        else if (hash != null) wv.evaluateJavascript("location.hash=" + org.json.JSONObject.quote(hash), null);
+        if (hash == null || hash.isEmpty()) return;
+        if (!opened || !loaded) startHash = hash; // Android avait fermé l'appli : la discussion s'ouvre dès que la page est là
+        else goHash(hash);
     }
+    private boolean loaded;
+    private void goHash(String hash) { wv.evaluateJavascript("location.hash=" + org.json.JSONObject.quote(hash), null); }
     /** Boutons de volume : le son normal du téléphone ; celui des appels seulement pendant un appel (ou quand le micro sert). */
     @Override
     public boolean dispatchKeyEvent(android.view.KeyEvent e) {
