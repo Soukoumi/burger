@@ -202,6 +202,7 @@ public class Home extends Activity {
     static WebResourceResponse asset(android.content.Context c, WebResourceRequest r) {
         Uri u = r.getUrl();
         if (!HOST.equals(u.getHost())) return null;
+        if ("/_partage".equals(u.getPath())) return Share.take(u.getQueryParameter("k"));
         String path = u.getPath() == null || u.getPath().equals("/") ? "/index.html" : u.getPath();
         try {
             InputStream in = path.equals("/index.html") && UiUpdate.useDownloaded(c)
@@ -269,14 +270,14 @@ public class Home extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-        if (fileCb != null || pendingPerm != null || isChangingConfigurations()) return;
+        if (fileCb != null || pendingPerm != null || asking || Share.me != null || isChangingConfigurations()) return;
         if (((AudioManager) getSystemService(AUDIO_SERVICE)).getMode() != AudioManager.MODE_NORMAL) return;
         if (!((android.os.PowerManager) getSystemService(POWER_SERVICE)).isInteractive()) return;
         Bridge.putIcon(getApplicationContext());
     }
 
     @Override
-    protected void onDestroy() { super.onDestroy(); if (isFinishing() || !isChangingConfigurations()) { Live.window = false; if (Music.page == wv) Music.page = null; wv.destroy(); Live.sync(this); } }
+    protected void onDestroy() { super.onDestroy(); if (isFinishing() || !isChangingConfigurations()) { Live.window = false; Share.stop(); if (Music.page == wv) Music.page = null; wv.destroy(); Live.sync(this); } }
 
     @Override
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); wv.saveState(b); }
@@ -284,8 +285,29 @@ public class Home extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         if (req == 7 && fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data)); fileCb = null; return; }
+        if (req == 8) {
+            asking = false;
+            if (res != RESULT_OK || data == null) { shared("{\"no\":1}"); return; }
+            Share.home = this;
+            try { startForegroundService(new Intent(this, Share.class).putExtra("ok", data).putExtra("h", shH).putExtra("fps", shF).putExtra("br", shB).putExtra("snd", shS)); }
+            catch (Exception e) { android.util.Log.i("Burger", "partage : " + e); shared("{}"); }
+            return;
+        }
         super.onActivityResult(req, res, data);
     }
+
+    // ---- partage d'écran
+    private boolean asking, shS;
+    private int shH, shF, shB;
+    void askShare(int h, int fps, int br, boolean snd) {
+        if (asking) return;
+        Share.stop();
+        shH = Math.max(360, Math.min(1080, h)); shF = Math.max(10, Math.min(60, fps)); shB = Math.max(500000, Math.min(12000000, br)); shS = snd;
+        try { asking = true; startActivityForResult(((android.media.projection.MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE)).createScreenCaptureIntent(), 8); }
+        catch (Exception e) { asking = false; shared("{}"); }
+    }
+    /** Réponse à la page : {"k":clé,"snd":son} si ça marche, {"no":1} si la personne a refusé, {} sinon. */
+    void shared(final String json) { runOnUiThread(new Runnable() { public void run() { if (!isDestroyed()) wv.evaluateJavascript("window.BurgerShare&&BurgerShare(" + json + ")", null); } }); }
 
     @Override
     public void onBackPressed() {

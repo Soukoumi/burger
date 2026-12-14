@@ -109,6 +109,18 @@ class Bridge {
         Live.sync(c);
     }
 
+    /** Partage d'écran pendant un appel : Android demande d'abord à la personne si elle est d'accord. Réponse à la page par BurgerShare(…). */
+    @JavascriptInterface
+    public void shareStart(final int h, final int fps, final int br, final boolean snd) {
+        if (!Home.ours(url) || hidden || !(c instanceof Home)) return;
+        ((Home) c).runOnUiThread(new Runnable() { public void run() { ((Home) c).askShare(h, fps, br, snd); } });
+    }
+    @JavascriptInterface
+    public void shareStop() { if (Home.ours(url) && !hidden) Share.stop(); }
+    /** La page a perdu le fil : une image complète, vite. */
+    @JavascriptInterface
+    public void shareKey() { if (Home.ours(url) && !hidden) Share.key(); }
+
     private boolean free() { return ((android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(c.getPackageName()); }
     /** Question d'Android : laisser Burger travailler en arrière-plan. C'est la personne qui répond. */
     @JavascriptInterface

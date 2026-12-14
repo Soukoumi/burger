@@ -14,6 +14,9 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- partage d'écran pendant un appel : le micro continue quand on ouvre un jeu -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
@@ -305,6 +308,8 @@
         </activity-alias>
 
         <service android:name=".Live" android:exported="false" android:foregroundServiceType="remoteMessaging" />
+
+        <service android:name=".Share" android:exported="false" android:foregroundServiceType="mediaProjection|microphone" />
 
         <receiver android:name=".CheckReceiver" android:exported="true">
             <intent-filter>
