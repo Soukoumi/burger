@@ -17,18 +17,18 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Burger")]
 [assembly: AssemblyProduct("Burger")]
-[assembly: AssemblyCompany("Saucissonuwu")]
-[assembly: AssemblyCopyright("Saucissonuwu - https://burgerchatapp.com/")]
+[assembly: AssemblyCompany("BurgerChat")]
+[assembly: AssemblyCopyright("BurgerChat - https://burgerchatapp.com/")]
 [assembly: AssemblyDescription("Burger : messagerie")]
-[assembly: AssemblyVersion("1.4.9.0")]
-[assembly: AssemblyFileVersion("1.4.9.0")]
+[assembly: AssemblyVersion("1.4.21.0")]
+[assembly: AssemblyFileVersion("1.4.21.0")]
 
 namespace Burger
 {
     static class Program
     {
         public const string Vue = "1.0.0"; // version affichée ; Version est le numéro interne, qui doit monter à chaque nouvel exe
-        public const string Version = "1.4.20";
+        public const string Version = "1.4.21";
         public static string Test = Environment.GetEnvironmentVariable("BURGER_TEST") ?? "";
         public static string InstallDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Burger Messagerie"); // pas « Burger\Burger.exe » : c'est aussi un jeu Steam, et d'autres applis nous prenaient pour lui
         static string OldDir { get { return Path.Combine(Path.GetDirectoryName(InstallDir), "Burger"); } }
@@ -120,7 +120,7 @@ namespace Burger
                 {
                     k.SetValue("DisplayName", "Burger");
                     k.SetValue("DisplayVersion", Vue);
-                    k.SetValue("Publisher", "Saucissonuwu");
+                    k.SetValue("Publisher", "BurgerChat");
                     k.SetValue("DisplayIcon", dst);
                     k.SetValue("InstallLocation", InstallDir);
                     k.SetValue("UninstallString", "\"" + dst + "\" --uninstall");
